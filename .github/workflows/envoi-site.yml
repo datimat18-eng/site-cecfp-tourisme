@@ -1,0 +1,79 @@
+# Envoi automatique du site cecfp-tourisme.com vers le serveur Oxahost.
+# - Chaque modification du dossier site/ sur la branche main est envoyée par FTP sécurisé (FTPS).
+# - Seuls les fichiers ajoutés ou modifiés sont envoyés. Aucun fichier n'est jamais supprimé sur le serveur.
+# - Les identifiants FTP sont rangés dans le coffre GitHub (Settings > Secrets and variables > Actions) :
+#   FTP_HOTE, FTP_UTILISATEUR, FTP_MOT_DE_PASSE. Le compte FTP a pour dossier racine public_html.
+name: Envoi du site
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**']
+  workflow_dispatch:
+    inputs:
+      tout:
+        description: "Renvoyer tous les fichiers du dossier site/ (sinon : seulement le dernier changement)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: envoi-site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Liste des fichiers à envoyer
+        id: liste
+        env:
+          AVANT: ${{ github.event.before }}
+          TOUT: ${{ inputs.tout }}
+        run: |
+          set -euo pipefail
+          if [ "${TOUT:-false}" = "true" ] || [ -z "${AVANT:-}" ] || ! git cat-file -e "${AVANT}^{commit}" 2>/dev/null; then
+            git ls-files site > liste.txt
+          else
+            git diff --name-only --diff-filter=AMR "$AVANT" HEAD -- site > liste.txt
+          fi
+          echo "Fichiers à envoyer :"; cat liste.txt
+          echo "nombre=$(grep -c . liste.txt || true)" >> "$GITHUB_OUTPUT"
+
+      - name: Envoi par FTP sécurisé
+        if: steps.liste.outputs.nombre != '0'
+        env:
+          FTP_HOTE: ${{ secrets.FTP_HOTE }}
+          FTP_UTILISATEUR: ${{ secrets.FTP_UTILISATEUR }}
+          FTP_MOT_DE_PASSE: ${{ secrets.FTP_MOT_DE_PASSE }}
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update && sudo apt-get -qq install -y lftp >/dev/null
+          {
+            echo "set ftp:ssl-force true"
+            echo "set ftp:ssl-protect-data true"
+            echo "set net:max-retries 3"
+            echo "set net:timeout 30"
+            while IFS= read -r f; do
+              [ -n "$f" ] || continue
+              cible="${f#site/}"
+              dossier="$(dirname "$cible")"
+              [ "$dossier" = "." ] || echo "mkdir -p -f \"$dossier\""
+              echo "put \"$f\" -o \"$cible\""
+            done < liste.txt
+          } > commandes.lftp
+          LFTP_PASSWORD="$FTP_MOT_DE_PASSE" lftp --env-password -u "$FTP_UTILISATEUR" "ftp://$FTP_HOTE" -f commandes.lftp
+          echo "Envoi terminé : ${{ steps.liste.outputs.nombre }} fichier(s)."
+
+      - name: Vérification du site en ligne
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://www.cecfp-tourisme.com/)
+          echo "Page d'accueil : HTTP $code"
+          [ "$code" = "200" ]
