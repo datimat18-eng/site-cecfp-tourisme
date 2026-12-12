@@ -2216,7 +2216,8 @@ const candForm=o=>`<form class="form" data-form="candidatures" data-offre="${esc
   <div data-step="2" hidden style="display:grid;gap:14px">
     <div class="g2"><label>Années d'expérience *<input name="annees_experience" type="number" min="0" max="50" required></label><label>Dernier diplôme *<input name="dernier_diplome" required placeholder="Ex. BTS, Licence, Master…"></label></div>
     <div class="g2"><label>Autres langues parlées *<input name="langues" required placeholder="Ex. anglais, baoulé, dioula…"></label><label>Prétention salariale *<input name="pretention_salariale" required></label></div>
-    <div class="g2"><label>Disponibilité *<select name="disponibilite" required><option>Maintenant</option><option>Sous 15 jours</option><option>Sous 1 mois</option><option>À convenir</option></select></label><label>CV (PDF/DOC/DOCX) *<input name="cv" type="file" accept=".pdf,.doc,.docx" required></label></div>
+    <label>Disponibilité *<select name="disponibilite" required><option>Maintenant</option><option>Sous 15 jours</option><option>Sous 1 mois</option><option>À convenir</option></select></label>
+    <div class="g2"><label>Votre CV (PDF, Word ou photo) * — obligatoire<input name="cv" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required></label><label>Photo de vous en pied (facultative)<input name="photo" type="file" accept="image/*"></label></div>
     <label>Message / motivation *<textarea name="motivation" rows="4" required></textarea></label>
     <label class="consent"><input type="checkbox" name="accord" required>J'accepte que le Cabinet CECFP traite mes données pour ce recrutement et les conserve dans son vivier de candidats.</label>
     <div class="acts"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-gold" type="submit">Envoyer ma candidature</button></div>
