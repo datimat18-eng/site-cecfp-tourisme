@@ -1284,7 +1284,7 @@ footer .wrap{padding-block:44px 90px}
   <div class="fcols">
     <div><span class="flogo"><img src="assets/logo.png" alt="Logo CECFP"></span><p>Cabinet d'expertise en tourisme, hôtellerie et restauration. Conseil, audit, gestion, recrutement, formation et digital depuis 2011.</p></div>
     <div><h4>Expertises</h4><div id="foot-services"></div></div>
-    <div><h4>Le site</h4><a href="#cabinet">Le Cabinet</a><a href="#formations">Formations</a><a href="#offres">Offres d'emploi</a><a href="#vivier-extras">Devenir extra</a><a href="#entreprises">Espace entreprises</a><a href="#rendez-vous">Rendez-vous</a><a href="#actualites">Actualités</a><a href="#mediatheque">Médiathèque</a><a href="#telechargements">Plaquettes et catalogues</a><a href="#paiement">Paiement en ligne (Wave)</a><a href="#faq">Questions fréquentes</a><a href="#newsletter" data-nl-go><b>✉ S'abonner à la newsletter</b></a></div>
+    <div><h4>Le site</h4><a href="#accueil">Accueil</a><a href="#cabinet">Le Cabinet</a><a href="#formations">Formations</a><a href="#offres">Offres d'emploi</a><a href="#vivier-extras">Devenir extra</a><a href="#entreprises">Espace entreprises</a><a href="#rendez-vous">Rendez-vous</a><a href="#actualites">Actualités</a><a href="#mediatheque">Médiathèque</a><a href="#telechargements">Plaquettes et catalogues</a><a href="#paiement">Paiement en ligne (Wave)</a><a href="#faq">Questions fréquentes</a><a href="#newsletter" data-nl-go><b>✉ S'abonner à la newsletter</b></a></div>
     <div><h4>Contact</h4><p>Cocody Angré 7<sup>e</sup> Tranche, Abidjan</p><p>Tél. (+225) 27 35 99 14 88</p><p>WhatsApp (+225) 07 79 00 68 79</p><p>infocecfp.tourisme@gmail.com</p><div class="socials" data-socials aria-label="Réseaux sociaux"></div><p>www.cecfp-tourisme.com</p><p><a href="https://www.facebook.com/cecfpci" target="_blank" rel="noopener">Facebook : facebook.com/cecfpci</a></p></div>
   </div>
   <div class="visites" id="visites" hidden></div>
@@ -2126,7 +2126,7 @@ const newsCard=n=>`<figure class="post"><button class="zoom" data-zoom="${n.img}
 
 function renderStatic(){
   const links=MENU.map(([h,l])=>`<a href="#${h}" data-nav="${h}">${l}</a>`).join('')+'<a href="/lettre/">La Lettre</a>';
-  $('#menu').innerHTML=links;
+  $('#menu').innerHTML='<a href="#accueil" data-nav="accueil">Accueil</a>'+links;
   $('#drawer-nav').innerHTML='<a href="#accueil" data-nav="accueil">Accueil</a>'+links+'<a href="#actualites">Actualités</a><a href="#rendez-vous" class="cta">Prendre rendez-vous</a><a href="#paiement">Payer avec Wave</a><a href="#vivier-extras">Devenir extra</a><a href="#telechargements">Plaquettes et catalogues</a><a href="#faq">Questions fréquentes</a><a href="#mentions">Mentions légales</a>';
   $('#home-services').innerHTML=SERVICES.slice(0,5).map(svcCard).join('')+`<a class="svc-card all" href="#expertises"><h3>Toutes nos expertises</h3><p>RH, projets hôteliers, logiciels, digital, équipements…</p><span class="more">Voir les 13 expertises →</span></a>`;
   $('#all-services').innerHTML=SERVICES.map(svcCard).join('');
