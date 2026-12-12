@@ -1,13 +1,13 @@
 # Site cecfp-tourisme.com – dossier privé
 
-Copie de travail du site du Cabinet CECFP. Toute modification enregistrée ici dans `site/` est envoyée
-automatiquement sur le serveur (Oxahost) par FTP sécurisé. Plus besoin de cPanel pour mettre le site à jour.
+Copie de travail du site du Cabinet CECFP. Toute modification enregistrée ici dans `site/` est mise en ligne
+automatiquement : toutes les 10 minutes, le serveur Oxahost vient chercher la dernière version (clé de lecture seule). Plus besoin de cPanel pour mettre le site à jour.
 
 ## Ce qu'il y a dedans
 - `site/` : les fichiers du site tels qu'ils sont sur le serveur (pages, styles, traductions anglaises).
 - `pages/` : pour chaque page (Formations, Emplois, Expertises…), son titre, sa description et son aperçu réseaux sociaux.
 - `outils/generer_pages.py` : refait toutes les pages à partir de la page d'accueil, pour qu'elles soient toujours à jour.
-- `.github/workflows/envoi-site.yml` : l'envoi automatique.
+- `outils/deployer.sh` : la mise en ligne, lancée par une tâche planifiée du serveur (journal : ~/depot-site.log).
 
 ## Ce qui n'est PAS ici (reste uniquement sur le serveur)
 - Les fichiers secrets et les données des visiteurs : `demandes-data/` (demandes, CV, mot de passe de l'espace administrateur, clé de l'assistant), `compteur-data/`.
@@ -15,7 +15,7 @@ automatiquement sur le serveur (Oxahost) par FTP sécurisé. Plus besoin de cPan
 - Les photos, vidéos et plaquettes déjà en ligne. Une nouvelle photo ajoutée dans `site/` sera envoyée.
 
 ## Règles de l'envoi
-- Seuls les fichiers ajoutés ou modifiés sont envoyés. Aucun fichier n'est jamais supprimé sur le serveur.
-- Retour en arrière : revenir à la version précédente dans GitHub (« Revert »), l'envoi remet l'ancienne version en ligne.
-- Accès FTP rangé dans le coffre GitHub (Settings > Secrets and variables > Actions) : `FTP_HOTE`, `FTP_UTILISATEUR`, `FTP_MOT_DE_PASSE`.
-  Le compte FTP est créé dans cPanel avec pour dossier `public_html`.
+- Seuls les fichiers ajoutés ou modifiés sont copiés. Aucun fichier n'est jamais supprimé sur le serveur.
+- Chaque fichier remplacé est d'abord sauvegardé dans ~/depot-sauvegardes/<date-heure>/ (hors du site public).
+- Retour en arrière : revenir à la version précédente dans GitHub (« Revert ») ; elle est remise en ligne dans les 10 minutes.
+- Accès : clé ~/.ssh/depot_github sur le serveur ; sa partie publique est déclarée dans GitHub comme clé de déploiement en lecture seule. Aucun mot de passe.
