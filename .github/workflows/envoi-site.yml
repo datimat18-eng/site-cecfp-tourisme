@@ -8,7 +8,7 @@ name: Envoi du site
 on:
   push:
     branches: [main]
-    paths: ['site/**']
+    paths: ['site/**', 'pages/**', 'outils/**']
   workflow_dispatch:
     inputs:
       tout:
@@ -44,6 +44,12 @@ jobs:
           else
             git diff --name-only --diff-filter=AMR "$AVANT" HEAD -- site > liste.txt
           fi
+          # Pages fabriquées à partir de l'accueil : on les refait et on ajoute celles qui changent.
+          python3 outils/generer_pages.py >> liste.txt
+          if grep -qx 'site/index.html' liste.txt || git diff --name-only "${AVANT:-HEAD~1}" HEAD -- pages 2>/dev/null | grep -q .; then
+            git ls-files 'site/*/index.html' | while read -r f; do b="${f#site/}"; b="${b%/index.html}"; if [ -f "pages/${b//\//__}.json" ]; then echo "$f"; fi; done >> liste.txt
+          fi
+          sort -u liste.txt -o liste.txt
           echo "Fichiers à envoyer :"; cat liste.txt
           echo "nombre=$(grep -c . liste.txt || true)" >> "$GITHUB_OUTPUT"
 
@@ -55,6 +61,10 @@ jobs:
           FTP_MOT_DE_PASSE: ${{ secrets.FTP_MOT_DE_PASSE }}
         run: |
           set -euo pipefail
+          if [ -z "${FTP_HOTE}" ] || [ -z "${FTP_UTILISATEUR}" ] || [ -z "${FTP_MOT_DE_PASSE}" ]; then
+            echo "::error::Accès FTP absent du coffre GitHub (FTP_HOTE, FTP_UTILISATEUR, FTP_MOT_DE_PASSE). Rien n'a été envoyé."
+            exit 1
+          fi
           sudo apt-get -qq update && sudo apt-get -qq install -y lftp >/dev/null
           {
             echo "set ftp:ssl-force true"

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /compteur-data/
+Disallow: /demandes-data/
+Disallow: /ia-data/
+Disallow: /assistant.php
+Disallow: /admin.php
+Disallow: /verif.php
+
+Sitemap: https://www.cecfp-tourisme.com/sitemap.xml
