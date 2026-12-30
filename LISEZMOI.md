@@ -8,6 +8,7 @@ automatiquement : toutes les 10 minutes, le serveur Oxahost vient chercher la de
 - `pages/` : pour chaque page (Formations, Emplois, Expertises…), son titre, sa description et son aperçu réseaux sociaux.
 - `outils/generer_pages.py` : refait toutes les pages à partir de la page d'accueil, pour qu'elles soient toujours à jour.
 - `outils/deployer.sh` : la mise en ligne, lancée par une tâche planifiée du serveur (journal : ~/depot-site.log).
+- `outils/brevo/` : ajoute les abonnés de la newsletter à la liste Brevo (voir INSTALLATION.md). Clé et adresses restent dans ~/brevo-liaison/ sur le serveur.
 
 ## Ce qui n'est PAS ici (reste uniquement sur le serveur)
 - Les fichiers secrets et les données des visiteurs : `demandes-data/` (demandes, CV, mot de passe de l'espace administrateur, clé de l'assistant), `compteur-data/`.
