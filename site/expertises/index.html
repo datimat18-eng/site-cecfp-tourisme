@@ -75,6 +75,10 @@ p{margin:0}
 .nav .wrap{max-width:1440px}
 .brand b,.brand small{white-space:nowrap}
 @media (max-width:640px){.brand span{display:none}}
+/* Menu avec « Accueil » : bascule en menu repliable sous 1240 px ; logo seul jusqu'à 1500 px pour éviter les chevauchements */
+@media (max-width:1240px){.menu{display:none}.burger{display:grid}}
+@media (min-width:1241px){.brand small{display:none}.brand{flex-shrink:0}.menu a{padding-inline:7px}}
+@media (max-width:1500px) and (min-width:1241px){.brand span{display:none}}
 .drawer{position:fixed;inset:0;z-index:40;background:rgba(6,32,57,.55)}
 .drawer nav{position:absolute;right:0;top:0;bottom:0;width:min(340px,88vw);background:#fff;color:#0d2b47;padding:calc(18px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) 18px 18px;display:grid;align-content:start;gap:2px;overflow:auto}
 .drawer nav a{text-decoration:none;font-weight:700;padding:12px 10px;border-bottom:1px solid #eef2f6}
@@ -216,6 +220,15 @@ img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webk
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero-media{position:relative;min-width:0}
 .hero-media img{width:100%;aspect-ratio:16/11;object-fit:cover;display:block;border:4px solid rgba(255,255,255,.15)}
+.hero-prix-titre{font-family:var(--display);font-weight:800;color:var(--lime);font-size:1.05rem;margin:0 0 12px;letter-spacing:.01em}
+.hero-prix-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero-prix figure{margin:0;background:#fff;color:#0b3a63;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.hero-prix-grid img{aspect-ratio:1/1;object-position:center 30%;border:0}
+.hero-prix figcaption{padding:10px 12px 12px;font-size:.8rem;font-weight:700;line-height:1.35}
+.hero-prix figcaption b{display:block;font-family:var(--display);font-weight:800;font-size:1.15rem;color:#2f8a2d;line-height:1.1;margin-bottom:3px}
+.hero-prix figcaption small{display:block;margin-top:4px;font-weight:400;font-size:.7rem;color:#5b6b7a}
+@media (max-width:560px){.hero-prix-grid{grid-template-columns:1fr}.hero-prix-grid img{aspect-ratio:4/3}}
+.form-photo{width:100%;max-height:420px;aspect-ratio:16/9;object-fit:cover;display:block;margin:0 0 28px;border:4px solid rgba(255,255,255,.15)}
 .badge{position:absolute;left:-14px;bottom:-14px;background:#fff;color:#0b3a63;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:80%}
 .badge b{font-family:var(--display);font-weight:800;font-size:1.05rem;color:#2f8a2d;display:block;line-height:1.2}
 .badge span{font-size:.82rem;font-weight:700}
@@ -627,9 +640,12 @@ footer .wrap{padding-block:44px 90px}
           <a class="btn btn-line" href="#offres">Je cherche un emploi, un stage ou des missions</a>
         </div>
       </div>
-      <div class="hero-media">
-        <img src="assets/g/apprenantes-2.jpg" alt="Apprenantes de la formation qualifiante au Cabinet CECFP">
-        <div class="badge"><b>Prix National d'Excellence 2022</b><span>Prix du meilleur hôtelier de l'année, décerné à M. Mathieu DATI, fondateur du cabinet</span></div>
+      <div class="hero-media hero-prix">
+        <p class="hero-prix-titre">Deux distinctions nationales : 2022 et 2026</p>
+        <div class="hero-prix-grid">
+          <figure><img src="assets/g/prix-president.jpg" alt="M. Mathieu DATI avec S.E.M. Alassane OUATTARA, Président de la République de Côte d'Ivoire, lors de la remise du Prix du meilleur hôtelier de l'année 2022"><figcaption><b>2022</b><span>Prix du meilleur hôtelier de l'année, reçu des mains du Président de la République</span></figcaption></figure>
+          <figure><img src="assets/g/prix-sublimes-2026-remise.jpg" alt="Le Cabinet CECFP reçoit le Prix spécial 2026 des Sublimes du Tourisme"><figcaption><b>2026</b><span>Prix spécial des Sublimes du Tourisme, décerné au Cabinet CECFP</span><small>Photo © Le Grouilleur 3.0</small></figcaption></figure>
+        </div>
       </div>
     </div>
   </section>
@@ -723,16 +739,21 @@ footer .wrap{padding-block:44px 90px}
     <div>
       <p class="eyebrow">Notre histoire</p>
       <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem);margin:10px 0 14px">Une expertise construite à la réception, en salle et en direction</h2>
-      <p class="muted">Le cabinet est né de plus de vingt-cinq ans de terrain hôtelier de son fondateur, en France, au Togo, au Sénégal et en Côte d'Ivoire. Il met cette expérience au service des promoteurs, des directeurs et des équipes.</p>
+      <p class="muted">Le cabinet est né de plus de vingt-cinq ans de terrain hôtelier de son fondateur, en France, au Bénin, au Togo, au Sénégal et en Côte d'Ivoire. Il met cette expérience au service des promoteurs, des directeurs et des équipes. En décembre 2026, le ministère du Tourisme et des Loisirs lui a décerné le Prix spécial des Sublimes du Tourisme.</p>
       <div class="mission"><p><b>Notre mission :</b> soutenir les hôtels en difficulté ou en perte de vitesse en leur apportant des solutions concrètes, durables et personnalisées, afin de restaurer leur rentabilité, leur attractivité et leur viabilité économique. Le cabinet conjugue expérience terrain, savoir-faire managérial et réseau international pour repositionner les établissements sur la voie du succès.</p></div>
       <div class="timeline">
         <div class="tl"><span class="yr">Formation</span><p>Études hôtelières à Poitiers, en France.</p></div>
-        <div class="tl"><span class="yr">Terrain</span><p>Expériences hôtelières au Togo, au Sénégal puis à Abidjan.</p></div>
-        <div class="tl"><span class="yr">2000</span><p>Direction d'un hôtel au Plateau, à Abidjan.</p></div>
-        <div class="tl"><span class="yr">2009</span><p>Direction hôtelière à Grand-Bassam.</p></div>
+        <div class="tl"><span class="yr">2000</span><p>Direction d'un hôtel à Cotonou (Bénin).</p></div>
+        <div class="tl"><span class="yr">2003</span><p>Direction d'un hôtel à Lomé (Togo).</p></div>
+        <div class="tl"><span class="yr">2006</span><p>Entrée dans le groupe Accor, au Mercure Sarakawa à Lomé.</p></div>
+        <div class="tl"><span class="yr">2008</span><p>Retour en Côte d'Ivoire avec Accor : contrôleur au Novotel Abidjan.</p></div>
+        <div class="tl"><span class="yr">2009</span><p>Direction d'un groupe hôtelier à Grand-Bassam.</p></div>
         <div class="tl"><span class="yr">2011</span><p>Création du Cabinet CECFP, le 23 mars.</p></div>
-        <div class="tl"><span class="yr">2022</span><p>Prix National d'Excellence : le fondateur reçoit le Prix du meilleur hôtelier de l'année.</p></div>
+        <div class="tl"><span class="yr">2012</span><p>Délégué de l'AMFORHT pour la Côte d'Ivoire.</p></div>
+        <div class="tl"><span class="yr">2015-2023</span><p>Consultant pour le cabinet français François Tourisme Consultants.</p></div>
+        <div class="tl"><span class="yr">2022</span><p>Prix du meilleur hôtelier de l'année, reçu des mains du Président de la République.</p></div>
         <div class="tl"><span class="yr">2026</span><p>Première édition du FIFTHA à Abidjan, dont M. DATI est Commissaire Général.</p></div>
+        <div class="tl"><span class="yr">2026</span><p>Prix spécial des Sublimes du Tourisme, décerné au Cabinet.</p></div>
       </div>
     </div>
   </div></section>
@@ -779,7 +800,7 @@ footer .wrap{padding-block:44px 90px}
     <div class="inst">
       <div><b>FOPTLCI</b><span>Présidence de la Fédération des organisations professionnelles du tourisme et des loisirs de Côte d'Ivoire</span></div>
       <div><b>AMFORHT</b><span>Délégation nationale Côte d'Ivoire</span></div>
-      <div><b>FIFTHA</b><span>Commissariat général du forum. 1<sup>re</sup> édition du 13 au 15 mai 2026 au Pullman Hôtel d'Abidjan : plus de 500 participants venus de 8 pays et adoption de la Déclaration d'Abidjan 2026. 2<sup>e</sup> édition du 11 au 13 mai 2027 à l'Hôtel Président de Yamoussoukro, sur le thème « Gastronomie & tourisme culturel africain »</span></div>
+      <div><b>FIFTHA</b><span>Commissariat général du forum. 1<sup>re</sup> édition du 13 au 15 mai 2026 au Pullman Hôtel d'Abidjan : plus de 500 participants venus de 8 pays et adoption de la Déclaration d'Abidjan 2026. 2<sup>e</sup> édition du 27 au 29 mai 2027 à l'Hôtel Président de Yamoussoukro, sur le thème « Gastronomie & tourisme culturel africain »</span></div>
       <div><b>CNT</b><span>Conseil national du tourisme</span></div>
       <div><b>FDFP</b><span>Fonds de développement de la formation professionnelle</span></div>
       <div><b>Branche THR</b><span>Participation aux travaux de la branche professionnelle</span></div>
@@ -817,6 +838,7 @@ footer .wrap{padding-block:44px 90px}
   <div class="phead"><div class="wrap"><p class="crumbs"><a href="#accueil">Accueil</a> / Formations</p><h1>Formations hôtelières</h1><p>Former aujourd'hui les professionnels dont vos hôtels ont besoin demain.</p></div></div>
   <section class="dark"><div class="wrap">
     <div class="head"><div><p class="eyebrow" style="color:var(--lime)">Formation qualifiante · 6 mois</p><h2>Quatre métiers, un stage en hôtel partenaire</h2></div><p>Trois mois de pratique au cabinet, puis trois mois de stage dans un hôtel partenaire. Nos apprenants arrivent opérationnels.</p></div>
+    <img class="form-photo" src="assets/g/apprenantes-2.jpg" alt="Apprenantes de la formation qualifiante au Cabinet CECFP" loading="lazy">
     <div class="trades">
       <div class="trade"><img src="assets/m/metier-reception.jpg" alt="Réceptionniste d'hôtel" loading="lazy"><h3>Réceptionniste d'hôtel</h3><p>Accueil, réservations, check-in et check-out, caisse et main courante.</p></div>
       <div class="trade"><img src="assets/m/metier-serveur.jpg" alt="Serveur professionnel" loading="lazy"><h3>Serveur professionnel</h3><p>Mise en place, service à table, bar et relation client.</p></div>
@@ -1226,4 +1248,1350 @@ footer .wrap{padding-block:44px 90px}
     <ul class="nl-ben">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span><b>Offres d'emploi & extras</b>Les postes en hôtels et restaurants, dès leur publication.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span><b>Rentrées de formation</b>Dates, places disponibles et pré-inscriptions.</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span><b>Événements & invitations</b>FIFTHA, ateliers, séminaires et rencontres pros.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2Z"/></svg><span><b>Conseils d'experts</b>Gestion hôtelière, accueil, qualité et digital.</span></li>
+    </ul>
+    <div class="nl-trust"><span>100 % gratuit</span><span>Désabonnement à tout moment</span><span>Vos données restent au cabinet</span></div>
+  </div>
+  <div class="nl-card">
+    <h3>Je m'abonne en 20 secondes</h3>
+    <p class="s">Rejoignez les candidats, étudiants et hôteliers qui suivent le Cabinet CECFP.</p>
+    <form data-form="newsletter">
+      <div class="two"><input name="nom" type="text" placeholder="Nom et prénoms" aria-label="Nom et prénoms" autocomplete="name"><input name="whatsapp" type="tel" placeholder="WhatsApp (facultatif)" aria-label="Numéro WhatsApp (facultatif)" autocomplete="tel"></div>
+      <input name="email" type="email" required placeholder="Votre adresse e-mail *" aria-label="Votre adresse e-mail" autocomplete="email">
+      <select name="profil" aria-label="Vous êtes"><option value="">Vous êtes…</option><option>Candidat / chercheur d'emploi</option><option>Extra / saisonnier</option><option>Étudiant / stagiaire</option><option>Hôtelier / restaurateur / employeur</option><option>Partenaire / institution</option></select>
+      <label class="ok"><input type="checkbox" name="accord" required> J'accepte de recevoir la newsletter du Cabinet CECFP. Désabonnement possible à tout moment.</label>
+      <button class="btn" type="submit">Je m'abonne gratuitement →</button>
+      <div class="result" role="status"></div>
+    </form>
+    <div class="nl-count"><span class="av"><span style="background:#3c9b3a">H</span><span style="background:#0b3a63">R</span><span style="background:#4aa8e3">É</span><span style="background:#e0a800">T</span></span>Hôtellerie · Restauration · Étudiants · Tourisme</div>
+  </div>
+</div></section>
+<aside class="nl-pop" id="nl-pop" aria-label="Abonnement à la newsletter" hidden>
+  <button class="x" type="button" aria-label="Fermer">×</button>
+  <div class="top"><b>Ne manquez plus aucune offre d'emploi</b><span>Offres, formations et événements CECFP, gratuitement par e-mail.</span></div>
+  <form data-form="newsletter">
+    <input name="email" type="email" required placeholder="Votre adresse e-mail *" aria-label="Votre adresse e-mail" autocomplete="email">
+    <select name="profil" aria-label="Vous êtes"><option value="">Vous êtes…</option><option>Candidat / chercheur d'emploi</option><option>Extra / saisonnier</option><option>Étudiant / stagiaire</option><option>Hôtelier / restaurateur / employeur</option><option>Partenaire / institution</option></select>
+    <input type="hidden" name="accord" value="oui">
+    <button class="btn" type="submit">Je m'abonne gratuitement</button>
+    <small>Gratuit · désabonnement à tout moment</small>
+    <div class="result" role="status"></div>
+  </form>
+</aside>
+
+<section class="chiffres" aria-label="Le cabinet en chiffres"><div class="wrap">
+  <div class="ch-head"><p class="eyebrow" style="color:var(--lime)">Le Cabinet CECFP en chiffres</p><h2>Depuis 2011, au service de l'hospitalité</h2></div>
+  <div class="ch-grid" id="chiffres"></div>
+</div></section>
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><span class="flogo"><img src="assets/logo.png" alt="Logo CECFP"></span><p>Cabinet d'expertise en tourisme, hôtellerie et restauration. Conseil, audit, gestion, recrutement, formation et digital depuis 2011.</p></div>
+    <div><h4>Expertises</h4><div id="foot-services"></div></div>
+    <div><h4>Le site</h4><a href="#accueil">Accueil</a><a href="#cabinet">Le Cabinet</a><a href="#formations">Formations</a><a href="#offres">Offres d'emploi</a><a href="#vivier-extras">Devenir extra</a><a href="#entreprises">Espace entreprises</a><a href="#rendez-vous">Rendez-vous</a><a href="#actualites">Actualités</a><a href="#mediatheque">Médiathèque</a><a href="#telechargements">Plaquettes et catalogues</a><a href="#paiement">Paiement en ligne (Wave)</a><a href="#faq">Questions fréquentes</a><a href="#newsletter" data-nl-go><b>✉ S'abonner à la newsletter</b></a></div>
+    <div><h4>Contact</h4><p>Cocody Angré 7<sup>e</sup> Tranche, Abidjan</p><p>Tél. (+225) 27 35 99 14 88</p><p>WhatsApp (+225) 07 79 00 68 79</p><p>infocecfp.tourisme@gmail.com</p><div class="socials" data-socials aria-label="Réseaux sociaux"></div><p>www.cecfp-tourisme.com</p><p><a href="https://www.facebook.com/cecfpci" target="_blank" rel="noopener">Facebook : facebook.com/cecfpci</a></p></div>
+  </div>
+  <div class="visites" id="visites" hidden></div>
+  <div class="legalbar"><span>© 2011–2026 CECFP Tourisme, Hôtellerie et Services · RCCM CI-GRDBSM-2011-A-1736 · Capital 1 000 000 FCFA</span><a href="#mentions">Mentions légales et confidentialité</a></div>
+</div></footer>
+
+<button class="cb-launch" id="cb-launch" type="button" aria-label="Discuter avec l'assistant du Cabinet CECFP" aria-controls="cb" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6" stroke-linecap="round"/></svg><span class="dot" id="cb-dot">1</span></button>
+<div class="cb-hello" id="cb-hello" hidden><button type="button" aria-label="Masquer">×</button><b>Bonjour 👋</b>Une question sur nos offres d'emploi, formations ou services ? Je vous réponds tout de suite.</div>
+<section class="cb" id="cb" role="dialog" aria-label="Assistant du Cabinet CECFP" hidden>
+  <div class="cb-head"><span class="cb-av"><img src="assets/logo.png" alt=""></span><div><b>Assistant CECFP</b><small>En ligne · réponse immédiate</small></div><button class="x" type="button" aria-label="Fermer la discussion">×</button></div>
+  <div class="cb-body" id="cb-body" aria-live="polite"></div>
+  <div class="cb-foot">
+    <form class="cb-form" id="cb-form" autocomplete="off"><input id="cb-in" type="text" maxlength="300" placeholder="Écrivez votre question…" aria-label="Votre question"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg></button></form>
+    <button class="cb-live" id="cb-live" type="button" hidden>💬 Discuter en direct avec un conseiller</button>
+    <a class="cb-wa" id="cb-wa" href="https://wa.me/2250779006879" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.7 11.7 0 0 1-4.6-4.1c-.4-.5-1-1.5-1-2.6s.6-1.7.9-2c.2-.2.5-.3.6-.3h.5c.1 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6a9 9 0 0 0 1.7 2.1 8 8 0 0 0 2.4 1.5c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>Parler à un conseiller sur WhatsApp</a>
+  </div>
+</section>
+
+<script id="offres-data" type="application/json">
+[
+    {
+        "id": "extras-hotellerie-plateau",
+        "titre": "Recrutement urgent de personnel extra en hôtellerie",
+        "contrat": "Journalier",
+        "ville": "Abidjan – Plateau et Marcory",
+        "etablissement": "Hôtels de haut standing",
+        "affiche": "assets/affiche-extras-plateau.jpg",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte de ses clients, des hôtels de haut standing situés au Plateau et à Marcory (Abidjan), du personnel extra pour des missions ponctuelles selon les besoins des établissements.",
+        "missions": [
+            "Extras réceptionnistes : accueil et orientation des clients, participation aux opérations de réception, suivi des réservations et des séjours",
+            "Extras serveurs en restauration : mise en place de la salle, accueil et service des clients, respect des règles d'hygiène et de qualité de service",
+            "Extras femmes et valets de chambre (housekeeping) : entretien et mise en état des chambres et des espaces communs, normes d'hygiène, de propreté et de présentation"
+        ],
+        "profil": [
+            "Expérience requise : avoir déjà effectué un ou plusieurs stages en hôtellerie ou justifier d'une expérience dans le poste visé (débutants : voir nos offres de stage et la formation qualifiante)",
+            "Être étudiant(e), stagiaire ou professionnel(le) du secteur hôtelier",
+            "Bonne présentation et comportement professionnel",
+            "Dynamique, ponctuel(le), discipliné(e) et disponible",
+            "Sens du service, de l'accueil et du travail en équipe",
+            "Capable de respecter les procédures et standards d'un hôtel de haut standing"
+        ],
+        "postes": 11,
+        "service": "Réception, restauration, étages",
+        "limite": "",
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "responsable-exploitation-hoteliere",
+        "titre": "Responsable d'exploitation hôtelière",
+        "service": "Direction / exploitation",
+        "contrat": "Emploi",
+        "ville": "Côte d'Ivoire",
+        "postes": 1,
+        "limite": "",
+        "etablissement": "Hôtel de haut standing",
+        "affiche": "assets/job-resp-exploitation-hotel.jpg",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un hôtel de haut standing, un(e) responsable d'exploitation hôtelière.",
+        "missions": [],
+        "profil": [
+            "Expérience confirmée en exploitation hôtelière",
+            "Leadership et management d'équipe",
+            "Sens du service et orientation résultats"
+        ],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "responsable-exploitation",
+        "titre": "Responsable d'exploitation",
+        "service": "Exploitation",
+        "contrat": "Emploi",
+        "ville": "Côte d'Ivoire",
+        "postes": 1,
+        "limite": "",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "assets/job-resp-exploitation.jpg",
+        "epod_url": "",
+        "intro": "Vous êtes un leader opérationnel, rigoureux et orienté résultats ? Le Cabinet CECFP recrute un(e) responsable d'exploitation pour piloter la performance des activités.",
+        "missions": [
+            "Planifier, organiser et superviser les activités d'exploitation",
+            "Veiller à l'atteinte des objectifs de performance, de qualité, de coûts et de délais",
+            "Manager et motiver les équipes sur le terrain",
+            "Assurer le suivi des indicateurs et rendre compte des résultats",
+            "Garantir le respect des règles de sécurité, d'hygiène et de l'environnement",
+            "Identifier les axes d'amélioration et mettre en place des actions correctives",
+            "Coordonner les ressources humaines, matérielles et financières"
+        ],
+        "profil": [
+            "Formation Bac+3/5 en logistique, génie industriel, management ou équivalent",
+            "Expérience d'au moins 3 ans à un poste similaire",
+            "Excellentes capacités de leadership, d'organisation et de prise de décision",
+            "Maîtrise des outils de gestion et des indicateurs de performance (KPI)",
+            "Bonne connaissance des normes QHSE",
+            "Sens des responsabilités, rigueur et orientation résultats",
+            "Maîtrise des outils informatiques (Excel, ERP…)"
+        ],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "stagiaires-housekeeping-cocody",
+        "titre": "Stagiaires housekeeping (femmes de chambre)",
+        "service": "Étages",
+        "contrat": "Stage",
+        "ville": "Abidjan – Cocody",
+        "postes": 3,
+        "limite": "2027-01-31",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 3 personnes pour un stage : Stagiaires housekeeping (femmes de chambre) (Étages, Abidjan – Cocody). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "stagiaires-serveurs-cocody",
+        "titre": "Stagiaires en restauration (serveurs)",
+        "service": "Restauration",
+        "contrat": "Stage",
+        "ville": "Abidjan – Cocody",
+        "postes": 2,
+        "limite": "2027-01-30",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 2 personnes pour un stage : Stagiaires en restauration (serveurs) (Restauration, Abidjan – Cocody). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "stagiaires-receptionnistes-cocody",
+        "titre": "Stagiaires réceptionnistes",
+        "service": "Réception",
+        "contrat": "Stage",
+        "ville": "Abidjan – Cocody",
+        "postes": 2,
+        "limite": "2027-01-31",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 2 personnes pour un stage : Stagiaires réceptionnistes (Réception, Abidjan – Cocody). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "raf-cocody",
+        "titre": "Responsable administratif et financier (H/F)",
+        "service": "Direction",
+        "contrat": "CDD",
+        "ville": "Abidjan – Cocody",
+        "postes": 1,
+        "limite": "2026-11-15",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Responsable administratif et financier (H/F) (Direction, Abidjan – Cocody).",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "gouvernante-generale-abengourou",
+        "titre": "Gouvernante générale d'hôtel (H/F)",
+        "service": "Hébergement",
+        "contrat": "CDD",
+        "ville": "Abengourou",
+        "postes": 1,
+        "limite": "2027-01-31",
+        "etablissement": "Hôtel de haut standing",
+        "affiche": "assets/job-gouvernante-abengourou.jpg",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Gouvernante générale d'hôtel (H/F) (Hébergement, Abengourou). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [
+            "Expérience confirmée en hôtellerie, idéalement à un poste similaire",
+            "Organisation, rigueur et sens du management"
+        ],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "chef-de-partie",
+        "titre": "Chef de partie de cuisine (H/F)",
+        "service": "Restauration",
+        "contrat": "CDD",
+        "ville": "Adiaké",
+        "postes": 1,
+        "limite": "2026-11-14",
+        "etablissement": "Hôtel de haut standing",
+        "affiche": "assets/job-chef.jpg",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Chef de partie de cuisine (H/F) (Restauration, Adiaké).",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "gouvernante-abidjan",
+        "titre": "Gouvernante d'hôtel (H/F)",
+        "service": "Étages (housekeeping)",
+        "contrat": "CDD",
+        "ville": "Abidjan",
+        "postes": 1,
+        "limite": "2027-01-31",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "assets/job-gouvernante-adjame.jpg",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Gouvernante d'hôtel (H/F) (Étages (housekeeping), Abidjan). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "stagiaire-receptionniste-abengourou",
+        "titre": "Stagiaire réceptionniste (H/F)",
+        "service": "Réception",
+        "contrat": "Stage",
+        "ville": "Abengourou",
+        "postes": 1,
+        "limite": "2026-12-31",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un stage : Stagiaire réceptionniste (H/F) (Réception, Abengourou).",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "stage-agritourisme-bingerville",
+        "titre": "Stage professionnel – Tourisme, hôtellerie & loisirs",
+        "service": "Agritourisme",
+        "contrat": "Stage",
+        "ville": "Bingerville",
+        "postes": 1,
+        "limite": "2026-11-30",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un stage : Stage professionnel – Tourisme, hôtellerie & loisirs (Agritourisme, Bingerville).",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "controleur-recettes-couts",
+        "titre": "Contrôleur recettes & coûts (H/F)",
+        "service": "Comptabilité",
+        "contrat": "CDD",
+        "ville": "Abidjan – Cocody",
+        "postes": 1,
+        "limite": "2026-11-30",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Contrôleur recettes & coûts (H/F) (Comptabilité, Abidjan – Cocody).",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "chef-de-reception-cocody",
+        "titre": "Chef de réception",
+        "service": "Réception",
+        "contrat": "CDD",
+        "ville": "Abidjan – Cocody",
+        "postes": 1,
+        "limite": "2027-01-31",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Chef de réception (Réception, Abidjan – Cocody). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "sous-chef-cuisine-cocody",
+        "titre": "Sous-chef de cuisine (H/F)",
+        "service": "Restauration",
+        "contrat": "CDD",
+        "ville": "Abidjan – Cocody",
+        "postes": 1,
+        "limite": "2026-11-04",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Sous-chef de cuisine (H/F) (Restauration, Abidjan – Cocody).",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "femme-de-chambre-angre",
+        "titre": "Femme de chambre / ménagère",
+        "service": "Hébergement",
+        "contrat": "Période d'essai",
+        "ville": "Abidjan – Cocody Angré",
+        "postes": 1,
+        "limite": "2026-12-30",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste avec période d'essai : Femme de chambre / ménagère (Hébergement, Abidjan – Cocody Angré).",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "stage-receptionniste-concierge-angre",
+        "titre": "Stage professionnel – Réceptionniste / concierge résident(e)",
+        "service": "Hébergement",
+        "contrat": "Stage",
+        "ville": "Abidjan – Cocody Angré",
+        "postes": 1,
+        "limite": "2026-11-08",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un stage : Stage professionnel – Réceptionniste / concierge résident(e) (Hébergement, Abidjan – Cocody Angré).",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "chef-de-cuisine-cocody",
+        "titre": "Chef de cuisine",
+        "service": "Restauration",
+        "contrat": "CDD",
+        "ville": "Abidjan – Cocody",
+        "postes": 1,
+        "limite": "2026-11-05",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Chef de cuisine (Restauration, Abidjan – Cocody).",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "gouvernante-professionnelle-cocody",
+        "titre": "Gouvernante professionnelle",
+        "service": "Housekeeping",
+        "contrat": "CDD",
+        "ville": "Abidjan – Cocody",
+        "postes": 1,
+        "limite": "2027-01-31",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Gouvernante professionnelle (Housekeeping, Abidjan – Cocody). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "stage-housekeeping-port-bouet",
+        "titre": "Stage professionnel – Housekeeping (étages)",
+        "service": "Housekeeping (étages)",
+        "contrat": "Stage",
+        "ville": "Abidjan – Port-Bouët",
+        "postes": 5,
+        "limite": "2026-12-30",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 5 personnes pour un stage : Stage professionnel – Housekeeping (étages) (Housekeeping (étages), Abidjan – Port-Bouët).",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "commercial-terrain-cocody",
+        "titre": "Commercial(e) terrain hôtellerie",
+        "service": "Direction",
+        "contrat": "CDD",
+        "ville": "Abidjan – Cocody",
+        "postes": 1,
+        "limite": "2026-11-30",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "assets/job-commercial-terrain.jpg",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Commercial(e) terrain hôtellerie (Direction, Abidjan – Cocody).",
+        "missions": [
+            "Prospecter de nouveaux clients sur le terrain et développer le portefeuille",
+            "Présenter et promouvoir les produits et services",
+            "Identifier les besoins des clients et proposer des solutions adaptées",
+            "Négocier les offres et conclure les ventes",
+            "Assurer le suivi et la fidélisation des clients",
+            "Réaliser un reporting régulier de l'activité et des résultats"
+        ],
+        "profil": [
+            "Formation Bac+2/3 en commerce, marketing ou équivalent",
+            "Expérience d'au moins 1 à 2 ans dans un poste similaire",
+            "Excellente aisance relationnelle et sens de la négociation",
+            "Autonomie, rigueur et sens de l'organisation",
+            "Permis de conduire B obligatoire",
+            "Motivé(e) par les objectifs et le travail sur le terrain"
+        ],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "stagiaires-caissieres-serveuses-abengourou",
+        "titre": "Stagiaires caissières / serveuses d'hôtel",
+        "service": "Restaurant",
+        "contrat": "Stage",
+        "ville": "Abengourou",
+        "postes": 5,
+        "limite": "2027-01-31",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 5 personnes pour un stage : Stagiaires caissières / serveuses d'hôtel (Restaurant, Abengourou). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "stage-receptionniste-abengourou",
+        "titre": "Stage professionnel – Réceptionniste d'hôtel",
+        "service": "Réception",
+        "contrat": "Stage",
+        "ville": "Abengourou",
+        "postes": 5,
+        "limite": "2027-02-28",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 5 personnes pour un stage : Stage professionnel – Réceptionniste d'hôtel (Réception, Abengourou). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "commercial-terrain-abengourou",
+        "titre": "Commercial terrain",
+        "service": "Direction",
+        "contrat": "CDD",
+        "ville": "Abengourou",
+        "postes": 1,
+        "limite": "2026-11-28",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Commercial terrain (Direction, Abengourou).",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "gouvernante-agnibilekrou",
+        "titre": "Gouvernante",
+        "service": "Housekeeping",
+        "contrat": "CDD",
+        "ville": "Agnibilékrou",
+        "postes": 1,
+        "limite": "2027-01-31",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Gouvernante (Housekeeping, Agnibilékrou). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "stages-salle-lagune",
+        "titre": "Stages professionnels en salle (serveurs et serveuses)",
+        "service": "Salle",
+        "contrat": "Stage",
+        "ville": "Abidjan",
+        "postes": 5,
+        "limite": "2027-02-28",
+        "etablissement": "Hôtel en bordure de lagune",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 5 personnes pour un stage : Stages professionnels en salle (serveurs et serveuses) (Salle, Abidjan). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "stages-cuisine-lagune",
+        "titre": "Stages professionnels en cuisine",
+        "service": "Cuisine",
+        "contrat": "Stage",
+        "ville": "Abidjan",
+        "postes": 5,
+        "limite": "2027-02-28",
+        "etablissement": "Hôtel en bordure de lagune",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 5 personnes pour un stage : Stages professionnels en cuisine (Cuisine, Abidjan). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "receptionniste-bilingue-cocody",
+        "titre": "Réceptionniste bilingue",
+        "service": "Réception",
+        "contrat": "CDD",
+        "ville": "Abidjan – Cocody",
+        "postes": 1,
+        "limite": "2027-01-31",
+        "etablissement": "Établissement client du cabinet",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Le Cabinet CECFP recrute, pour le compte d'un établissement client, 1 personne pour un poste en CDD : Réceptionniste bilingue (Réception, Abidjan – Cocody). Contacts du Cabinet : WhatsApp (+225) 07 79 00 68 79 – Tél. (+225) 27 35 99 14 88 – infocecfp.tourisme@gmail.com.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    },
+    {
+        "id": "recrutement-libre",
+        "titre": "Recrutement libre – tous profils de l'hôtellerie",
+        "service": "Ressources humaines",
+        "contrat": "CDD",
+        "ville": "Côte d'Ivoire",
+        "postes": 99,
+        "limite": "",
+        "etablissement": "Hôtels et restaurants partenaires",
+        "affiche": "",
+        "epod_url": "",
+        "intro": "Vous ne trouvez pas l'offre qui vous correspond ? Déposez votre candidature : le Cabinet CECFP recrute en continu, pour ses établissements partenaires, des profils de tous les métiers de l'hôtellerie et de la restauration, partout en Côte d'Ivoire.",
+        "missions": [],
+        "profil": [],
+        "publie": "2026-11-01"
+    }
+]
+</script>
+
+<script>
+/* ===== Configuration =====
+   EPOD_API : adresse de l'API EPOD. Vide = repli par WhatsApp.
+   GET  {EPOD_API}/offres       -> offres publiées
+   POST {EPOD_API}/{module}     -> candidatures, extras, recrutement, devis, rendez-vous, preinscription, contact, newsletter (multipart/form-data) */
+const EPOD_API = "";
+const HOSTED = !!window.CECFP_HOSTED;            /* vrai sur www.cecfp-tourisme.com */
+const FORM_URL = HOSTED ? "/envoi.php" : "";     /* réception des formulaires sur le serveur */
+const toPath=r=>{if(!r||r==='accueil')return '/';if(r==='offres')return '/emplois/';if(r.startsWith('offre-'))return '/emplois/'+r.slice(6)+'/';if(r.startsWith('service-'))return '/expertises/'+r.slice(8)+'/';if(r.startsWith('entreprises-'))return '/entreprises/'+r.slice(12)+'/';return '/'+r+'/'};
+const fromPath=p=>{const s=p.replace(/^\/+|\/+$/g,'').replace(/index\.html$/,'').replace(/\/$/,'');if(!s)return 'accueil';const [a,b]=s.split('/');if(a==='emplois')return b?'offre-'+b:'offres';if(a==='expertises'&&b)return 'service-'+b;if(a==='entreprises'&&b)return 'entreprises-'+b;return a};
+const curRoute=()=>{if(HOSTED){if(location.hash.length>1){const r=decodeURIComponent(location.hash.slice(1));history.replaceState(null,'',toPath(r));return r}return fromPath(location.pathname)}return decodeURIComponent(location.hash.slice(1))||'accueil'};
+const link=r=>HOSTED?SITE+toPath(r):SITE+'/#'+r;
+const SITE = "https://www.cecfp-tourisme.com";
+const WA = "2250779006879";
+const EXTRAS_WA_GROUP = "https://chat.whatsapp.com/DhtGJW0yfRmH8J5pcxvnY0";
+const waGroupBox=()=>`<div class="wa-group"><div><b>Groupe WhatsApp des jobs d'extras</b><span>Rejoignez le groupe : vous y suivez les missions disponibles, participez à l'animation de la plateforme et pouvez être retenu(e) pour un job d'extra.</span><span class="wa-warn"><b>Obligatoire :</b> avant de vous présenter sur un site hôtelier, vous devez d'abord vous inscrire sur le site et remplir le formulaire d'extra. Sans inscription, aucune mission ne peut vous être confirmée.</span></div><a class="btn btn-wa" href="${EXTRAS_WA_GROUP}" target="_blank" rel="noopener">Rejoindre le groupe WhatsApp des extras</a></div>`;
+const OFFRES_EPOD_URL = ""; /* 10/12/2026 : candidature sur le site, relayée à CECFP RECRUTEMENT */ /* plateforme EPOD des offres : seul moyen de postuler */
+const VIVIER_EPOD_URL = ""; /* 10/12/2026 : formulaire du site, relayé à CECFP 360 */ /* lien du formulaire EPOD « Inscription au vivier d'extras » : s'il est renseigné, le site y renvoie directement */
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const MENU=[["cabinet","Le Cabinet"],["expertises","Expertises"],["formations","Formations"],["offres","Emplois & extras"],["entreprises","Entreprises"],["mediatheque","Médiathèque"],["contact","Contact"]];
+
+const SERVICES=[
+ {id:"audit",n:"101",t:"Audit, contrôle & accompagnement",a:"Relance 90 jours : un programme de redressement de 3 mois",r:"Programme de redressement de 3 mois pour les hôtels et restaurants en difficulté de gestion.",img:"assets/g/formation-salle.jpg",
+  intro:"Une difficulté de gestion n'est pas une fatalité : c'est un signal. Derrière la baisse des résultats se cachent presque toujours des causes précises : procédures inexistantes, contrôles absents, effectifs mal répartis, stocks non suivis, offre commerciale dépassée. Nous les identifions, nous les corrigeons avec vos équipes, et nous restons à vos côtés jusqu'à ce que les nouvelles pratiques soient ancrées.",
+  signes:["Baisse de fréquentation et du chiffre d'affaires","Charges et coûts qui dérapent","Pertes en stock, caisse ou ventes non tracées","Personnel démotivé, procédures absentes"],
+  phases:[["Mois 1","Auditer","Semaines 1 à 4","Comprendre l'établissement et poser le diagnostic",["Collecte des documents de gestion et réglementaires","Visite complète du site et des locaux","Diagnostic des 9 services opérationnels","Revue du logiciel et du suivi d'exploitation","Entretiens avec la direction et le personnel","Analyse des comptes d'exploitation"],"Rapport de diagnostic et plan de redressement validé avec vous"],
+          ["Mois 2","Contrôler","Semaines 5 à 8","Restructurer et installer les outils de contrôle",["Mise en place des procédures par service","Contrôle des ventes, caisses et débiteurs","Gestion des stocks boissons et cuisine","Réorganisation des effectifs, fiches de poste","Révision de la carte et des coûts matière","Tableau de bord hebdomadaire de gestion"],"Fuites stoppées, responsabilités clarifiées, chiffres fiables"],
+          ["Mois 3","Accompagner","Semaines 9 à 12","Former, coacher et rendre l'équipe autonome",["Formation du personnel sur site","Coaching de la direction et des chefs de service","Suivi des indicateurs et ajustements","Relance commerciale et visibilité en ligne","Contrôle de l'application des procédures","Bilan final et passation à la direction"],"Une gestion maîtrisée, pilotée par vos propres équipes"]],
+  revue:["Manuel de procédures, organigramme, règlement intérieur","Agrément technique, licence, conformité ONPC, Mairie, INHP","Logiciel de gestion hôtelière et suivi d'exploitation","Hygiène corporelle et vestimentaire du personnel","Agencement des locaux et « marche en avant »","Sorties de secours, évacuation, normes de sécurité"],
+  neuf:[["Réception","Accueil et prise en charge client, documents de travail, débiteurs, effectif"],["Étages","Entretien des chambres, linge et buanderie, matériel, effectif"],["Cuisine","Procédures et fiches de travail, hygiène, organisation de la brigade"],["Bar","Mise en place, contrôle des ventes, stock de boissons, matériel"],["Restaurant / salle","Service, analyse de la carte, ventes et stocks, effectif"],["Room service","Prise de commande, documents des serveurs, matériel, effectif"],["Maintenance","Entretien des locaux, traitement des pannes, outillage"],["Contrôle de gestion","Gestion des coûts, débiteurs, archivage, efficacité du contrôleur"],["Commercial","Politique tarifaire, canaux de vente et OTA, image en ligne, fidélisation"]],
+  points:["Rapport d'audit et diagnostic par service","Plan de redressement priorisé et chiffré","Manuel de procédures révisé et actualisé","Organigramme et fiches de poste","Outils de contrôle : stocks, caisses, ventes, débiteurs","Tableau de bord des indicateurs clés","Sessions de formation et coaching sur site","Rapport de clôture et passation à la direction"],
+  pointsTitre:"Des livrables concrets, utilisables dès demain",
+  quote:"Pour chaque écart constaté : une recommandation concrète, un responsable désigné, un délai, puis la mise en œuvre accompagnée pendant les mois 2 et 3."},
+ {id:"mice",n:"102",t:"CECFP MICE & Business Events",a:"Séminaires, formations et événements professionnels : un seul interlocuteur, de la demande de devis à l'évaluation",r:"Organisation complète de vos séminaires, ateliers et formations : hôtels, salles, transport, tourisme et satisfaction des participants.",img:"assets/atelier1.jpg",mice:true,
+  intro:"Vous planifiez un séminaire résidentiel, un atelier de formation ou une rencontre professionnelle ? Confiez-nous l'organisation et la coordination complète de votre activité. Grâce à notre expertise du tourisme et de l'hôtellerie, et à notre réseau d'établissements hôteliers partenaires, nous préparons, réalisons et évaluons vos activités partout en Côte d'Ivoire et dans la sous-région ouest-africaine.",
+  points:["Un interlocuteur unique pour simplifier votre organisation","Un réseau hôtelier partenaire pour trouver des solutions adaptées","Une coordination professionnelle des réservations et des prestations","Des propositions construites selon vos objectifs et votre budget","Un suivi opérationnel avant, pendant et après votre activité","Une couverture nationale et des interventions dans la sous-région"],
+  pointsTitre:"Pourquoi choisir CECFP MICE & Business Events ?",
+  quote:"Vous définissez vos objectifs, nous coordonnons les moyens pour les atteindre."},
+ {id:"client-mystere",n:"102",t:"Audit client mystère",a:"L'expérience client, évaluée de l'intérieur",r:"Un auditeur anonyme vit le parcours de vos clients, de la réservation au départ.",img:"assets/m/svc-mystere.jpg",
+  intro:"Un auditeur du cabinet se présente comme un client ordinaire. Il réserve, séjourne, dîne et règle sa note sans jamais révéler son identité. Vos équipes travaillent naturellement : nous voyons ce que voit votre client.",
+  points:["Accueil : premier contact et prise en charge","Réservation : téléphone, e-mail, en ligne","Chambre : délais, présentation, propreté","Restauration : service, plats, temps d'attente","Encaissement : facture, ticket, exactitude","Hôtels, résidences, restaurants, maquis, bars et lounges"],
+  steps:[["Préparation","Objectifs et grille d'évaluation définis avec la direction."],["Visite mystère","Passage anonyme, de la réservation jusqu'au départ."],["Analyse","Notation par critère et constats documentés : photos, temps d'attente, tickets."],["Rapport","Rapport détaillé, restitution à la direction et recommandations."]],
+  quote:"Un client mécontent ne se plaint pas toujours. Souvent, il ne revient simplement pas.",video:"assets/client-mystere"},
+ {id:"gestion",n:"103",t:"Gestion hôtelière",a:"Confier son exploitation en confiance",r:"Location-gérance, mandat de gestion ou accompagnement de votre direction.",img:"assets/m/svc-gestion.jpg",
+  intro:"Après un audit organisationnel, nous vous proposons la formule qui correspond à votre projet de propriétaire.",
+  points:["Location-gérance de l'établissement","Mandat de gestion avec reporting régulier au propriétaire","Accompagnement de la direction en place","Mise en place des procédures, du contrôle et des outils de gestion"],
+  steps:[["Audit organisationnel","État des lieux et potentiel de l'établissement."],["Choix de la formule","Location-gérance, mandat ou accompagnement."],["Reprise en main","Équipes, procédures, logiciels, commercialisation."],["Reporting","Résultats partagés régulièrement avec le propriétaire."]]},
+ {id:"recrutement",n:"104",t:"Recrutement & placement",a:"Le bon profil, au bon poste",r:"CDI, CDD et stagiaires pour hôtels et restaurants, en Côte d'Ivoire et dans la sous-région.",img:"assets/m/equipe-hotel.jpg",form:"#entreprises-recrutement",
+  intro:"Nous identifions, sélectionnons et présentons les profils adaptés à votre établissement, quel que soit le poste.",
+  points:["Recrutement sur mesure : CDI, CDD, stagiaires","Évaluation et sélection rigoureuses","Shortlist de 4 à 5 candidats présélectionnés","Côte d'Ivoire, Guinée, Mali, Burkina Faso, Togo, Bénin, Sénégal","Conseils RH pour l'intégration"],
+  steps:[["Formulaire de besoins","Vous décrivez le poste et le profil."],["Diffusion","Offre publiée sur notre plateforme et dans notre vivier."],["Premier entretien","Les candidats sont reçus au cabinet."],["Shortlist","4 à 5 CV transmis pour votre entretien final."]]},
+ {id:"extras",n:"105",t:"Intérim, extras & journaliers",a:"Du renfort en quelques heures",r:"Mise à disposition d'extras qualifiés pour vos pics d'activité et vos événements.",img:"assets/m/extras-service.jpg",form:"#entreprises-extras",
+  intro:"Nous sélectionnons, formons et mettons à disposition des extras pour vos besoins ponctuels et saisonniers, y compris à très court délai.",
+  points:["Réception, service en salle, cuisine, housekeeping, banquets et événements","Dossier de sécurité pour chaque extra : pièce d'identité, CV, casier judiciaire, photo","Journées de 8 heures, en équipe du matin ou du soir","Pointage quotidien par un agent du cabinet","Extras payés par le cabinet, une seule facture mensuelle pour vous"],
+  steps:[["Formulaire de demande","Postes, nombre d'extras, période et horaires."],["Devis","Un devis détaillé dans les meilleurs délais."],["Mobilisation","Après validation du devis, les profils adaptés sont mobilisés."],["Suivi","Pointage quotidien et facture en fin de mois."]]},
+ {id:"rh",n:"106",t:"Ressources humaines & social",a:"Un cadre social solide",r:"Contrats, avenants, procédures disciplinaires et paie conformes au droit ivoirien.",img:"assets/m/rh-manager.jpg",
+  intro:"Nous produisons et sécurisons vos documents RH selon le Code du travail ivoirien et les usages de la branche.",
+  points:["Contrats de travail, avenants et conventions de stage","Procédures disciplinaires conformes","Méthodologie de paie : ITS, CMU, indemnité de transport","Grilles salariales et organigrammes"],
+  steps:[["Revue","Analyse de vos documents et pratiques actuels."],["Mise en conformité","Rédaction et correction des documents."],["Accompagnement","Conseil sur les situations sensibles."]]},
+ {id:"projets",n:"107",t:"Projets hôteliers & agrément",a:"De la construction à l'exploitation",r:"Structuration du projet, dossiers d'agrément, recherche de financement et ouverture.",img:"assets/m/projet-hotel.jpg",
+  intro:"Avant, pendant et après l'ouverture, nous structurons votre projet pour qu'il démarre sur des bases saines.",
+  points:["Structuration du projet et étude de faisabilité","Montage des dossiers d'agrément hôtelier","Préparation des dossiers et recherche de financement","Consortium CECFP – CF+ : business plan, modélisation financière, intermédiation bancaire et suivi après financement","Construction, rénovation, réhabilitation ou extension d'établissements","Procédures d'exploitation","Recrutement et formation des équipes","Outils de contrôle et lancement"],
+  steps:[["Cadrage","Concept, capacité, positionnement et budget."],["Dossiers","Agrément, financement et autorisations."],["Préparation","Équipes, procédures, logiciels, communication."],["Ouverture","Lancement et accompagnement des premiers mois."]]},
+ {id:"logiciels",n:"108",t:"Logiciels HOTELIUM & EPOD",a:"Piloter son hôtel en temps réel",r:"Logiciel hôtelier tout-en-un et progiciel de gestion intégré, en location ou à la vente.",img:"assets/m/logiciel-tablette.jpg",
+  intro:"HOTELIUM simplifie la gestion quotidienne de votre hôtel ; EPOD pilote l'ensemble de votre entreprise.",
+  points:["Réservations, check-in et check-out","Gestion des chambres et taux d'occupation","Facturation et paiements sécurisés","Fichier clients et suivi","Planning et performance du personnel","Rapports et statistiques en temps réel","Installation, paramétrage et formation des équipes","Location ou vente"],
+  steps:[["Démonstration","Présentation adaptée à votre établissement."],["Paramétrage","Chambres, tarifs, utilisateurs, documents."],["Formation","Formation des managers et des équipes."],["Support","Assistance technique réactive."]]},
+ {id:"digital",n:"109",t:"Accompagnement digital",a:"Être vu, être choisi",r:"Réseaux sociaux, contenus, community management, site web et plateformes de réservation.",img:"assets/m/digital-tournage.jpg",
+  intro:"Un seul interlocuteur pour votre visibilité, votre image de marque et vos réservations en ligne.",
+  points:["Création et optimisation des pages Facebook, Instagram, TikTok et LinkedIn","Calendrier éditorial aligné sur votre stratégie commerciale","Production de visuels : chambres, offres spéciales, événements, stories","Réponse aux messages et modération","Création et animation de sites web","Intégration et suivi sur les plateformes de réservation (OTA)","Suivi et reporting"],
+  steps:[["Diagnostic","Audit de votre présence en ligne."],["Mise en place","Pages, charte, calendrier éditorial."],["Animation","Publications, stories, réponses aux clients."],["Reporting","Résultats mesurés et partagés."]]},
+ {id:"equipements",n:"110",t:"Amenities & équipements hôteliers",a:"L'essentiel du confort hôtelier",r:"Gamme H d'amenities hôteliers, savonnettes, serrures à carte et économiseurs d'énergie.",img:"assets/m/amenities-1.jpg",
+  intro:"Le Cabinet CECFP distribue la gamme H d'amenities hôteliers : des produits d'accueil aux formules douces et au design sobre et élégant, adaptés aux hôtels, résidences et auberges de Côte d'Ivoire.",
+  points:["Tubes de 20 ml : lait corporel, shampooing, gel douche, après-shampooing","Flacon de shampooing 20 ml et savon de 20 g","Kit dentaire, kit de beauté, bonnet de douche, peigne","Chaussons en éponge","Savonnettes hôtelières de 15 g, en carton de 500 pièces","Serrures à carte et économiseurs d'énergie, avec notre partenaire LED Tech","Conseil en équipement des chambres"],
+  pointsTitre:"La gamme",
+  steps:[["Besoin","Produits, quantités et fréquence de livraison."],["Proposition","Devis et délais."],["Livraison","Livraison et, pour les équipements, installation."]]},
+ {id:"reseaux",n:"111",t:"Réseaux, vidéosurveillance & téléphonie",a:"Un hôtel connecté et sécurisé",r:"Réseaux informatiques, caméras de vidéosurveillance et systèmes téléphoniques hôteliers.",img:"assets/m/svc-reseaux.jpg",
+  intro:"Votre partenaire complet pour l'équipement technique de l'hôtel : des solutions fiables, modernes et sur mesure, installées par un seul interlocuteur.",
+  points:["Installation de réseaux informatiques performants (câblage, baies, Wi-Fi clients et personnel)","Mise en place de caméras de vidéosurveillance pour une sécurité optimale","Installation de systèmes téléphoniques hôteliers, adaptés à vos besoins","Raccordement au logiciel hôtelier HOTELIUM","Serrures à carte et économiseurs d'énergie, avec notre partenaire LED Tech","Maintenance et assistance"],
+  steps:[["Visite technique","Relevé des besoins sur place."],["Proposition","Solution et devis adaptés."],["Installation","Pose, configuration et tests."],["Suivi","Maintenance et assistance."]]},
+ {id:"collectivites",n:"112",t:"Collectivités, institutions & événementiel",a:"Valoriser un territoire, réussir un événement",r:"Accompagnement des collectivités et institutions, séminaires, événementiel et services traiteur.",img:"assets/g/rencontre-branche.jpg",
+  intro:"Le cabinet met son expertise touristique au service des collectivités, des institutions et de leurs partenaires, et organise vos séminaires et événements professionnels.",
+  points:["Accompagnement des collectivités (mairies, préfectures, chefferies traditionnelles) dans leurs projets touristiques","Appui aux institutions et organismes (associations, ONG, coopératives) et à leurs partenaires","Valorisation et développement durable des patrimoines","Séminaires et ateliers clés en main avec CECFP MICE & Business Events","Événementiel et services traiteur","Étude et montage des dossiers d'agrément et de licence d'exploitation"],
+  steps:[["Écoute","Comprendre le projet et ses acteurs."],["Conception","Programme, budget et calendrier."],["Réalisation","Organisation et coordination sur le terrain."],["Bilan","Compte rendu et suites à donner."]]}
+];
+
+const NEWS=[
+ {img:"assets/g/prix-sublimes-2026-remise.jpg",tag:"Distinction",t:"Le Cabinet CECFP reçoit le Prix spécial 2026 des Sublimes du Tourisme",p:"Le 9 décembre 2026, lors de la 5e édition des Sublimes du Tourisme au Sofitel Abidjan Hôtel Ivoire, le ministère du Tourisme et des Loisirs a décerné au Cabinet CECFP – Tourisme, Hôtellerie et Services le Prix spécial 2026. Quatre ans après le Prix du meilleur hôtelier de l'année 2022 remis à son fondateur, c'est le Cabinet tout entier qui est distingué. Photo © Le Grouilleur 3.0.",href:"#mediatheque",lbl:"Voir les photos"},
+ {img:"assets/affiche-reseau-extras.jpg",tag:"Extras",t:"Extras : rejoignez notre groupe WhatsApp des jobs",p:"Missions disponibles et consignes en temps réel. Important : inscrivez-vous d'abord sur le site en remplissant le formulaire d'extra, c'est obligatoire avant de vous présenter sur un site hôtelier.",href:"#vivier-extras",lbl:"S'inscrire puis rejoindre le groupe"},
+ {img:"assets/logos/fiftha.jpg",tag:"Événement",t:"Cap sur le FIFTHA 2027 !",p:"Le Forum International de la Formation Touristique et Hôtelière en Afrique revient du 27 au 29 mai 2027 à l'Hôtel Président de Yamoussoukro. Thème de la 2e édition : « Gastronomie & tourisme culturel africain : leviers de développement et d'identité ». Ensemble, préparons l'avenir du tourisme et de l'hôtellerie en Afrique !",href:"#contact",lbl:"Participer au FIFTHA 2027"},
+ {img:"assets/g/amforht-50ans.jpg",tag:"Institutionnel",t:"Convention Ministère du Tourisme – AMFORHT : signature le 9 décembre 2026",p:"La convention de partenariat renouvelée entre le Ministère du Tourisme et des Loisirs de Côte d'Ivoire et l'AMFORHT sera signée le 9 décembre 2026 au Sofitel Abidjan Hôtel Ivoire, en marge de la cérémonie « Les Sublimes du Tourisme » (à partir de 20h00) : une nouvelle étape pour la formation, la professionnalisation et le rayonnement du tourisme africain.",href:"#cabinet",lbl:"Le cabinet et l'AMFORHT",cover:1},
+ {img:"assets/affiche-mice.jpg",tag:"Nouveau",t:"CECFP MICE & Business Events : vos séminaires clés en main",p:"Hôtels, salles, transport, navettes, tourisme et évaluation : confiez l'organisation complète de vos séminaires et formations à un interlocuteur unique.",href:"#service-mice",lbl:"Demander un devis"},
+ {img:"assets/affiche-senegal-1.jpg",tag:"Nouveau",t:"Le Cabinet CECFP s'implante au Sénégal",p:"Ouverture prochaine du bureau CECFP Sénégal à Saly : formation, recrutement, audit, assistance à l'ouverture d'hôtels et accompagnement des investisseurs en Afrique de l'Ouest.",href:"#contact",lbl:"Nous contacter"},
+ {img:"assets/affiche-cf-plus.jpg",tag:"Partenariat",t:"Consortium CECFP – CF+ : financez vos projets hôteliers",p:"Construction, rénovation, réhabilitation, expansion : diagnostic, business plan, intermédiation bancaire et suivi après financement.",href:"#service-projets",lbl:"Découvrir l'offre"},
+ {img:"assets/affiche-mediation-hoteliere.jpg",tag:"Formation",t:"La médiation hôtelière avec le Prof. Pascal ADJOUA",p:"Prévenir, résoudre, préserver : un module pour gérer les conflits avec clients, équipes et partenaires, animé par un médiateur professionnel et arbitre.",href:"#formations",lbl:"En savoir plus"},
+ {img:"assets/affiche-icfap-passerelle-2026.jpg",tag:"Études en France",t:"Programme Passerelle 2026 avec l'ICFAP Paris",p:"Bacheliers et étudiants en BTS : études en alternance en France, niveaux 4 à 7, accompagnement Campus France.",href:"#formations",lbl:"Constituer mon dossier"},
+ {img:"assets/job-resp-exploitation-hotel.jpg",tag:"Emploi",t:"Responsable d'exploitation hôtelière, hôtel de haut standing",p:"Expérience confirmée, leadership et sens du résultat.",href:"#offre-responsable-exploitation-hoteliere",lbl:"Voir l'offre"},
+ {img:"assets/job-maitre-nageur.jpg",tag:"Emploi",t:"Maître nageur pour un établissement hôtelier",p:"BEESAN ou BNSSA à jour, vigilance et sens du service.",href:"#offre-maitre-nageur",lbl:"Voir l'offre"},
+ {img:"assets/affiche-projet-casa.jpg",tag:"Secteur",t:"Projet CASA : recensement des besoins en personnel qualifié",p:"La FOPTLCI invite les hôtels et restaurants à se faire recenser pour accueillir des apprenants et orienter les formations, avec la CCI-CI, la Fondation Arbre de Vie et la coopération italienne.",href:"#entreprises-recrutement",lbl:"Exprimer mes besoins"},
+ {img:"assets/affiche-foptlci-afshci.jpg",tag:"Institutionnel",t:"Protocole d'accord FOPTLCI – AFSHCI",p:"Signé le 27 juin 2026 à l'Hôtel Président de Yamoussoukro entre M. Mathieu DATI, Président de la FOPTLCI, et Mme DOSSO Djénéba, Présidente de l'Association des femmes du secteur de l'hôtellerie de Côte d'Ivoire.",href:"#cabinet",lbl:"Le cabinet"},
+ {img:"assets/hotelium-brochure.jpg",tag:"Logiciel",t:"HOTELIUM : simplifiez, gérez, optimisez",p:"La solution de gestion hôtelière tout-en-un pour piloter réservations, réception, facturation et statistiques.",href:"#service-logiciels",lbl:"Découvrir HOTELIUM"},
+ {img:"assets/m/equipe-hotel.jpg",tag:"Emploi",t:"Nouvelles offres d'emploi et de stage",p:"Réception, cuisine, salle, étages, direction, comptabilité : CDD et stages à Abidjan, Abengourou, Adiaké, Agnibilékrou et Bingerville.",href:"#offres",lbl:"Voir les offres"},
+ {img:"assets/affiche-reseaux-securite.jpg",tag:"Nouveau",t:"Réseaux, vidéosurveillance et téléphonie hôtelière",p:"Un seul partenaire pour équiper votre hôtel : réseaux informatiques, caméras de sécurité et systèmes téléphoniques.",href:"#service-reseaux",lbl:"Découvrir l'offre"},
+ {img:"assets/g/dg-bureau.jpg",tag:"Offert",t:"Pré-diagnostic gratuit de votre établissement",p:"Trente minutes sur place avec un expert du cabinet pour identifier vos priorités d'amélioration, sans engagement.",href:"#rendez-vous",lbl:"Prendre rendez-vous"},
+ {img:"assets/cqp.jpg",tag:"Formation",t:"CQP Réceptionniste d'hôtel : rentrée le 19 novembre 2026",p:"Les inscriptions sont ouvertes pour la prochaine session de formation qualifiante.",href:"#preinscription",lbl:"Je me pré-inscris"},
+ {img:"assets/affiche-extras-plateau.jpg",tag:"Urgent",t:"Personnel extra en hôtellerie – Plateau et Marcory",p:"Extras réceptionnistes, serveurs en restauration, femmes et valets de chambre pour des hôtels de haut standing.",href:"#offre-extras-hotellerie-plateau",lbl:"Voir l'offre"},
+ {img:"assets/m/metier-reception.jpg",tag:"Nouveau",t:"Catalogue des formations 2026 – 2027",p:"11 filières, 84 modules et 4 parcours qualifiants pour former toutes vos équipes, de la réception à la direction.",href:"#catalogue",lbl:"Consulter le catalogue"},
+ {img:"assets/affiche-reseau-extras.jpg",tag:"Recrutement",t:"Intégrez notre réseau d'extras hôteliers",p:"Étudiants, stagiaires et professionnels : réception, salle, cuisine, housekeeping, banquets et événements. Inscrivez-vous au vivier d'extras du cabinet.",href:"#vivier-extras",lbl:"Je m'inscris"},
+ {img:"assets/extras.jpg",tag:"Entreprises",t:"Recrutez vos extras qualifiés en toute sécurité",p:"Réception, salle, cuisine et housekeeping : transmettez vos besoins ponctuels et saisonniers.",href:"#entreprises-extras",lbl:"Demander des extras"},
+ {img:"assets/job-gouvernante-abengourou.jpg",tag:"Emploi",t:"Gouvernante générale d'hôtel à Abengourou (CDD)",p:"Expérience confirmée, organisation et sens du management. Date limite : 15 novembre 2026.",href:"#offre-gouvernante-generale-abengourou",lbl:"Voir l'offre"},
+ {img:"assets/hotelium.jpg",tag:"Logiciel",t:"HOTELIUM, la gestion hôtelière tout-en-un",p:"Réservations, chambres, facturation, clients, personnel et statistiques, en location ou à la vente.",href:"#service-logiciels",lbl:"Découvrir"},
+ {img:"assets/recrutement.jpg",tag:"Recrutement",t:"Votre partenaire recrutement et placement",p:"Des talents compétents pour des établissements performants.",href:"#service-recrutement",lbl:"En savoir plus"},
+ {img:"assets/m/amenities-2.jpg",tag:"Nouveau",t:"Gamme H d'amenities hôteliers",p:"Lait corporel, shampooing, gel douche, savon, kits dentaire et beauté, chaussons… L'essentiel du confort hôtelier, distribué par le cabinet.",href:"#service-equipements",lbl:"Découvrir la gamme",cover:1},
+ {img:"assets/savonnette.jpg",tag:"Fournitures",t:"Savonnettes hôtelières en carton de 500",p:"Une touche de propreté et de confort pour vos clients.",href:"#contact",lbl:"Commander",subject:"Amenities, savonnettes et équipements"},
+ {img:"assets/job-chef.jpg",tag:"Emploi",t:"Chef de partie de cuisine à Adiaké (CDD)",p:"Hôtel de haut standing. Date limite : 14 novembre 2026.",href:"#offre-chef-de-partie",lbl:"Voir l'offre"},
+ {img:"assets/atelier1.jpg",tag:"Secteur",t:"Le cabinet aux travaux de la branche Tourisme-Hôtellerie-Restauration",p:"Le Cabinet CECFP participe aux réflexions sur l'avenir des métiers et de la formation du secteur.",href:"#cabinet",lbl:"Le cabinet",cover:1}
+];
+const GROUPES={
+"Panel de l'AFSHCI – Journée internationale des droits des femmes 2026":"M. Mathieu DATI, Président de la FOPTLCI, invité au panel organisé par l'Association des femmes du secteur de l'hôtellerie de Côte d'Ivoire (AFSHCI) à l'Hôtel HP Resort, salle Morofé, le 11 mars 2026, sur le thème « Justice pour toutes : agir pour les femmes de l'hôtellerie de Côte d'Ivoire ».",
+"Formation qualifiante au cabinet":"Six mois pour apprendre un métier de l'hôtellerie : cours pratiques au cabinet, examens et stage en hôtel partenaire.",
+"Remises d'attestations":"À l'issue de chaque session, les participants reçoivent leur attestation de formation délivrée par le Cabinet CECFP.",
+"Formation des hôteliers et des professionnels":"Sessions de formation continue animées par le cabinet pour les hôteliers, managers et équipes en poste.",
+"Logiciels HOTELIUM & EPOD":"Présentation et déploiement de nos logiciels de gestion auprès des établissements.",
+ "Distinctions":"Le fondateur du cabinet et son savoir-faire, reconnus au plus haut niveau national.",
+ "Rayonnement international":"Délégué national de l'AMFORHT, M. DATI représente la Côte d'Ivoire dans les grandes rencontres internationales de la formation hôtelière et touristique.",
+ "Mission à Lyon et Bocuse d'Or":"En 2019, mission de coopération dans le domaine du tourisme et de l'hôtellerie au siège de la Région Auvergne-Rhône-Alpes, à Lyon, région jumelle de la région du Bélier, aux côtés de l'ancien député-maire de la région du Bélier. La délégation a visité le Lycée hôtelier François Rabelais et participé au Bocuse d'Or, le prestigieux concours mondial de gastronomie, au Sirha de Lyon.",
+ "Conférences et partenariats":"Le cabinet partage son expertise lors de conférences, de forums d'investissement et des travaux de la branche professionnelle.",
+ "Formation du groupe hôtelier Samandje":"En 2022, le cabinet a formé le personnel des trois hôtels du groupe Samandje à Grand-Bassam : Golden Palace Hôtel, Suprême Hôtel et Regent Hotel. Au programme : gestion du personnel et du temps, management de l'hygiène, et remise des attestations de formation.",
+"Formation du personnel de restauration de la SAPH":"En 2019, le cabinet a formé le personnel de restauration des sites de la SAPH (Société Africaine de Plantations d'Hévéas) à Bongo et à Toupah, avec un module consacré aux techniques de service au restaurant.",
+"Formations et accompagnement":"Formations continues, ateliers et remises d'attestations : le cabinet accompagne au quotidien les professionnels et les établissements."
+};
+const PHOTOS=[
+ {g:"Distinctions",s:"assets/g/prix-sublimes-2026-remise.jpg",t:"Prix spécial 2026 – Les Sublimes du Tourisme",d:"Remise du Prix spécial 2026 au Cabinet CECFP – Tourisme, Hôtellerie et Services, le 9 décembre 2026 au Sofitel Abidjan Hôtel Ivoire. Photo © Le Grouilleur 3.0."},
+ {g:"Distinctions",s:"assets/g/prix-sublimes-2026-trophee.jpg",t:"Le trophée du Prix spécial 2026",d:"Le trophée des Sublimes du Tourisme décerné au Cabinet CECFP – Tourisme, Hôtellerie et Services."},
+ {g:"Distinctions",s:"assets/g/prix-sublimes-2026-diplome.jpg",t:"Le diplôme du Prix spécial 2026",d:"Diplôme du Prix spécial 2026 des Sublimes du Tourisme, délivré par le ministère du Tourisme et des Loisirs de Côte d'Ivoire."},
+ {g:"Distinctions",s:"assets/g/prix-sublimes-2026-ceremonie.jpg",t:"M. Mathieu DATI aux Sublimes du Tourisme",d:"M. Mathieu DATI, Directeur Général du Cabinet CECFP, lors de la cérémonie du 9 décembre 2026. Photo © Le Grouilleur 3.0."},
+ {g:"Distinctions",s:"assets/g/dg-bureau.jpg",t:"M. Mathieu DATI, Directeur Général",d:"Le fondateur et Directeur Général du Cabinet CECFP, Expert-Consultant en projet Hôtellerie, dans son bureau à Angré."},
+ {g:"Distinctions",s:"assets/g/prix-president.jpg",t:"Avec S.E.M. Alassane OUATTARA",d:"M. Mathieu DATI en compagnie de S.E.M. Alassane OUATTARA, Président de la République de Côte d\'Ivoire, lors de la remise du Prix National d\'Excellence 2022 : Prix du meilleur hôtelier de l\'année."},
+ {g:"Distinctions",s:"assets/g/sublimes-tourisme.jpg",t:"Les Sublimes du Tourisme",d:"Trophée « Les Sublimes du Tourisme », la cérémonie qui récompense les acteurs du tourisme ivoirien."},
+ {g:"Distinctions",s:"assets/g/prix-trophee.jpg",t:"Meilleur hôtelier de l'année 2022",d:"M. Mathieu DATI, fondateur du Cabinet CECFP, lauréat du Prix National d'Excellence 2022 : Prix du meilleur hôtelier de l'année."},
+ {g:"Distinctions",s:"assets/g/prix-remise.jpg",t:"Remise du Prix National d'Excellence",d:"M. Mathieu DATI aux côtés de M. Siandou FOFANA, ministre du Tourisme et des Loisirs, lors de la cérémonie officielle des Prix nationaux d'excellence 2022."},
+ {g:"Rayonnement international",s:"assets/g/amforht-50ans.jpg",t:"Colloque des 50 ans de l'AMFORHT",d:"Intervention de M. DATI au colloque « 50 ans de l'AMFORHT », à l'Hôtel de Lassay (Assemblée nationale), à Paris, le 15 mars 2019."},
+ {g:"Rayonnement international",s:"assets/g/ceremonie-drapeaux.jpg",t:"Avec le Président de l'AMFORHT",d:"M. DATI aux côtés de M. Abderahman BELGAT, élu Président de l'AMFORHT en 2023, lors des 50 ans de l'AMFORHT à l'Assemblée nationale à Paris (2019)."},
+ {g:"Rayonnement international",s:"assets/g/rencontre-paris.jpg",t:"Avec l'ancien Secrétaire général de l'OMT",d:"M. DATI aux côtés de M. Francesco FRANGIALLI, ancien Secrétaire général de l'Organisation mondiale du tourisme, à l'Assemblée nationale à Paris, lors des 50 ans de l'AMFORHT (2019)."},
+ {g:"Rayonnement international",s:"assets/g/amforht-lyfe.jpg",t:"AMFORHT 2023 à l'Institut Lyfe",d:"Assemblée générale, board et forum annuel de l'AMFORHT en 2023, à l'Institut Lyfe (ex-Institut Paul Bocuse), à Lyon, membre de l'AMFORHT, avec les membres du board."},
+ {g:"Rayonnement international",s:"assets/g/amforht-delegation.jpg",t:"Avec le board de l'AMFORHT",d:"M. DATI, délégué national AMFORHT pour la Côte d'Ivoire, avec les membres du board lors de l'AG et du forum annuel 2023 à l'Institut Lyfe."},
+ {g:"Rayonnement international",s:"assets/g/amforht-rencontre.jpg",t:"Avec M. Francesco FRANGIALLI en 2023",d:"M. DATI aux côtés de M. Francesco FRANGIALLI, ancien Secrétaire général de l'OMT et membre d'honneur de l'AMFORHT, lors de l'AG et du forum annuel 2023 à l'Institut Lyfe, à Lyon."},
+ {g:"Mission à Lyon et Bocuse d'Or",s:"assets/g/region-ara.jpg",t:"Au siège de la Région Auvergne-Rhône-Alpes",d:"Mission de coopération dans le domaine du tourisme et de l'hôtellerie, au siège de la Région Auvergne-Rhône-Alpes à Lyon, région jumelle de la région du Bélier."},
+ {g:"Mission à Lyon et Bocuse d'Or",s:"assets/g/competition-culinaire.jpg",t:"Le Bocuse d'Or 2019",d:"Dans les tribunes du Bocuse d'Or, le prestigieux concours mondial de gastronomie, au Sirha de Lyon en 2019."},
+ {g:"Mission à Lyon et Bocuse d'Or",s:"assets/g/catering-cup.jpg",t:"International Catering Cup 2019",d:"En marge du Bocuse d'Or, à la table de l'International Catering Cup 2019, à Lyon."},
+ {g:"Mission à Lyon et Bocuse d'Or",s:"assets/g/rabelais-proviseur.jpg",t:"Au Lycée hôtelier François Rabelais",d:"M. Mathieu DATI avec M. Daniel GORRINDO, ancien proviseur du Lycée hôtelier François Rabelais, lors de la visite de l'établissement à Lyon en 2019."},
+ {g:"Mission à Lyon et Bocuse d'Or",s:"assets/g/rabelais-visite.jpg",t:"Visite des laboratoires du lycée",d:"Avec Mme Anne-Sophie DOUZA, chargée de mission « Francophonie économique et Partenariats Côte d'Ivoire » à la Direction des Relations internationales de la Région Auvergne-Rhône-Alpes, organisatrice de la visite, et M. Daniel GORRINDO."},
+ {g:"Mission à Lyon et Bocuse d'Or",s:"assets/g/rabelais-patisserie.jpg",t:"Atelier de pâtisserie",d:"Les élèves du Lycée hôtelier François Rabelais en travaux pratiques de pâtisserie, découverts lors de la visite de 2019."},
+ {g:"Mission à Lyon et Bocuse d'Or",s:"assets/g/rabelais-cuisine.jpg",t:"Cuisine pédagogique",d:"Élèves en tenue de cuisinier dans la cuisine pédagogique du lycée : un modèle de formation par la pratique pour les métiers de l'hôtellerie."},
+ {g:"Panel de l'AFSHCI – Journée internationale des droits des femmes 2026",s:"assets/g/panel-afshci-7.jpg",t:"Panéliste du jour",d:"M. Mathieu DATI, Président de la FOPTLCI, sur le plateau du panel de l'AFSHCI."},
+ {g:"Panel de l'AFSHCI – Journée internationale des droits des femmes 2026",s:"assets/g/panel-afshci-8.jpg",t:"Le panel en séance",d:"Les panélistes échangent sur le thème « Justice pour toutes : agir pour les femmes de l'hôtellerie de Côte d'Ivoire »."},
+ {g:"Panel de l'AFSHCI – Journée internationale des droits des femmes 2026",s:"assets/g/panel-afshci-5.jpg",t:"Avec les organisatrices du panel",d:"M. Mathieu DATI, Président de la FOPTLCI, aux côtés des responsables de l'AFSHCI, le 11 mars 2026."},
+ {g:"Panel de l'AFSHCI – Journée internationale des droits des femmes 2026",s:"assets/g/panel-afshci-6.jpg",t:"Photo de famille",d:"Les femmes de l'hôtellerie de Côte d'Ivoire, les invités et la FOPTLCI réunis à l'issue du panel."},
+ {g:"Panel de l'AFSHCI – Journée internationale des droits des femmes 2026",s:"assets/g/panel-afshci-1.jpg",t:"Aux côtés des femmes de l'hôtellerie",d:"Avec une participante du panel de l'AFSHCI."},
+ {g:"Panel de l'AFSHCI – Journée internationale des droits des femmes 2026",s:"assets/g/panel-afshci-2.jpg",t:"Panel de l'AFSHCI",d:"Rencontre avec une invitée officielle du panel."},
+ {g:"Panel de l'AFSHCI – Journée internationale des droits des femmes 2026",s:"assets/g/panel-afshci-3.jpg",t:"Échanges avec les participantes",d:"Un moment d'échange en marge du panel."},
+ {g:"Panel de l'AFSHCI – Journée internationale des droits des femmes 2026",s:"assets/g/panel-afshci-4.jpg",t:"Soutien aux femmes du secteur",d:"Avec une panéliste, à l'Hôtel HP Resort."},
+ {g:"Conférences et partenariats",s:"assets/g/foptlci-amforht-afshci-1.jpg",t:"FOPTLCI, AMFORHT et AFSHCI réunies",d:"Séance de travail conjointe de la FOPTLCI, de l'AMFORHT et de l'Association des femmes du secteur de l'hôtellerie de Côte d'Ivoire."},
+ {g:"Conférences et partenariats",s:"assets/g/foptlci-amforht-afshci-2.jpg",t:"Travaux en commun",d:"M. Mathieu DATI aux côtés des responsables des organisations partenaires."},
+ {g:"Conférences et partenariats",s:"assets/g/reunion-travail-2.jpg",t:"Réunion de travail",d:"M. Mathieu DATI préside une séance de travail avec les acteurs du secteur."},
+ {g:"Conférences et partenariats",s:"assets/g/reunion-travail-1.jpg",t:"Photo de famille",d:"Les participants à l'issue de la réunion de travail."},
+ {g:"Conférences et partenariats",s:"assets/g/visite-ak-1.jpg",t:"Visite à Sa Majesté Affoua Niamké Odette KOUMAN",d:"Rencontre en vue d'un partenariat entre le Cabinet CECFP et l'ONG AK."},
+ {g:"Conférences et partenariats",s:"assets/g/visite-ak-2.jpg",t:"Avec la délégation du cabinet",d:"Sa Majesté Odette KOUMAN, M. Mathieu DATI et un collaborateur du cabinet."},
+ {g:"Conférences et partenariats",s:"assets/g/atelier-sectoriel.jpg",t:"Atelier de travail sectoriel",d:"Atelier de réflexion réunissant institutions et professionnels du secteur."},
+ {g:"Conférences et partenariats",s:"assets/g/seance-travail.jpg",t:"Séance de travail",d:"Échanges en salle de réunion avec les équipes et les partenaires."},
+ {g:"Conférences et partenariats",s:"assets/g/signature-protocole.jpg",t:"Lancement officiel du projet CASA",d:"Signature lors du lancement officiel du projet CASA (Coopération au Service de l'Apprentissage en Côte d'Ivoire) à la CCI Côte d'Ivoire, avec la FOPTLCI."},
+ {g:"Conférences et partenariats",s:"assets/g/rencontre-branche.jpg",t:"Rencontre des acteurs du secteur",d:"Photo de famille d'une rencontre professionnelle réunissant les acteurs du tourisme et de l'hôtellerie."},
+ {g:"Conférences et partenariats",s:"assets/g/stand-foptlci.jpg",t:"Sur le stand de la FOPTLCI",d:"M. DATI, Président de la FOPTLCI, avec les membres de la fédération sur son stand, lors d'un salon du tourisme."},
+ {g:"Conférences et partenariats",s:"assets/g/citha-2019.jpg",t:"CITHA 2019, Abidjan",d:"Participation à la Conférence sur l'investissement touristique et hôtelier africain, le 19 juin 2019 à Abidjan, sous le haut patronage du ministère du Tourisme."},
+ {g:"Conférences et partenariats",s:"assets/g/afshci.jpg",t:"Intervention à l'AFSHCI",d:"Prise de parole devant l'Association des femmes du secteur de l'hôtellerie de Côte d'Ivoire."},
+ {g:"Conférences et partenariats",s:"assets/g/excellsup-conference.jpg",t:"Lancement officiel d'Excell'Sup",d:"Allocution de M. DATI lors du lancement officiel de l'école Excell'Sup, où il représentait le Président de l'AMFORHT en qualité de délégué pays."},
+ {g:"Conférences et partenariats",s:"assets/g/excellsup-1.jpg",t:"Convention AMFORHT – Excell'Sup",d:"Signature de la convention entre l'AMFORHT et l'école Excell'Sup : M. DATI y représentait le Président de l'AMFORHT."},
+ {g:"Conférences et partenariats",s:"assets/g/excellsup-2.jpg",t:"Cérémonie de lancement d'Excell'Sup",d:"Échanges avec des professionnelles du secteur lors de la cérémonie de lancement de l'école."},
+ {g:"Conférences et partenariats",s:"assets/atelier3.jpg",t:"Atelier de la branche THR",d:"Travaux de la branche professionnelle Tourisme-Hôtellerie-Restauration."},
+ {g:"Conférences et partenariats",s:"assets/atelier1.jpg",t:"Séance de travail sectorielle",d:"Échanges avec les acteurs du secteur sur l'avenir des métiers."},
+ {g:"Formation du groupe hôtelier Samandje",s:"assets/g/samandje-golden-palace.jpg",t:"Golden Palace Hôtel, Grand-Bassam",d:"Remise d'attestation à l'issue du module « La gestion du personnel : comment optimiser la gestion du temps », du 19 au 21 juillet 2022."},
+ {g:"Formation du groupe hôtelier Samandje",s:"assets/g/samandje-promo-2.jpg",t:"Une promotion de cadres formés",d:"Les participants du groupe Samandje, attestations en main, à la fin de leur session de formation."},
+ {g:"Formation du groupe hôtelier Samandje",s:"assets/g/samandje-promo-hygiene.jpg",t:"Module « Management de l'hygiène »",d:"Le personnel du groupe, réuni pour la remise des attestations du module consacré au management de l'hygiène, 2022."},
+ {g:"Formation du groupe hôtelier Samandje",s:"assets/g/samandje-remise-1.jpg",t:"Remise des attestations",d:"Chaque participant reçoit son attestation de formation délivrée par le Cabinet CECFP."},
+ {g:"Formation du personnel de restauration de la SAPH",s:"assets/g/saph-toupah-promo.jpg",t:"Promotion du site de Toupah",d:"Le personnel de restauration de la SAPH à Toupah, attestations en main, à l'issue de la formation d'octobre 2019."},
+ {g:"Formation du personnel de restauration de la SAPH",s:"assets/g/saph-seance.jpg",t:"En séance de formation",d:"Échanges et mises en situation autour des techniques de service au restaurant."},
+ {g:"Formation du personnel de restauration de la SAPH",s:"assets/g/saph-remise.jpg",t:"Remise des attestations",d:"Attestation de formation « Les techniques de service au restaurant », délivrée par le Cabinet CECFP en octobre 2019."},
+ {g:"Formation qualifiante au cabinet",s:"assets/g/formation-salle.jpg",t:"Formation au cabinet",d:"Séance de formation animée par M. DATI pour des professionnels de l'hôtellerie."},
+ {g:"Formation des hôteliers et des professionnels",s:"assets/g/formation-pro.jpg",t:"Formation des professionnels",d:"Session de formation continue animée par M. DATI pour des équipes hôtelières."},
+ {g:"Formation des hôteliers et des professionnels",s:"assets/g/atelier-rh.jpg",t:"Formation des hôteliers",d:"M. DATI anime une session de formation destinée aux professionnels de l'hôtellerie."},
+ {g:"Remises d'attestations",s:"assets/g/attestation-1.jpg",t:"Remise d'attestation",d:"Remise d'une attestation de formation à une participante."},
+ {g:"Remises d'attestations",s:"assets/g/attestation-2.jpg",t:"Remise d'attestation",d:"Remise d'une attestation de formation continue à un professionnel du secteur."},
+ {g:"Remises d'attestations",s:"assets/g/attestation-3.jpg",t:"Remise d'attestation",d:"Fin de session de formation au management : remise de l'attestation."},
+ {g:"Remises d'attestations",s:"assets/g/attestation-5.jpg",t:"Remise d'attestation",d:"Félicitations à une participante pour sa formation réussie."},
+ {g:"Conférences et partenariats",s:"assets/g/cabinet-equipe.jpg",t:"Avec les membres de l'UNDHCI",d:"Rencontre au cabinet avec les membres de l'Union nationale des directeurs d'hôtels de Côte d'Ivoire (UNDHCI), également membres de la FOPTLCI."},
+ {g:"Formation qualifiante au cabinet",s:"assets/g/apprenantes-2.jpg",t:"Nos apprenantes réceptionnistes",d:"Apprenantes de la formation qualifiante réceptionniste d'hôtel, au cabinet."},
+ {g:"Formation qualifiante au cabinet",s:"assets/g/apprenantes-3.jpg",t:"Promotion réception",d:"Une promotion de la formation réceptionniste, en tenue professionnelle."},
+ {g:"Formation qualifiante au cabinet",s:"assets/g/examen.jpg",t:"Examen de fin de formation",d:"Les apprenants passent l'examen de fin de formation, avant leur stage en hôtel partenaire."},
+ {g:"Formation qualifiante au cabinet",s:"assets/apprenantes.jpg",t:"Nos apprenantes",d:"Une promotion de la formation qualifiante, au cabinet."},
+ {g:"Logiciels HOTELIUM & EPOD",s:"assets/epod.jpg",t:"Présentation d'EPOD",d:"Démonstration du logiciel de gestion EPOD aux équipes."}
+];
+const AFFICHES=[["assets/affiche-fiftha-2026-a.jpg","FIFTHA 2026 : 1re édition, Pullman Hôtel Abidjan"],["assets/affiche-fiftha-2026-c.jpg","FIFTHA 2026 : « Construire l'excellence hôtelière et touristique en Afrique »"],["assets/affiche-fiftha-2026-theme.jpg","FIFTHA 2026 : former aujourd'hui, bâtir le tourisme de demain"],["assets/affiche-fiftha-2026-b.jpg","FIFTHA 2026 : rencontrer, échanger, innover"],["assets/affiche-mice.jpg","CECFP MICE & Business Events : séminaires et ateliers de formation"],["assets/affiche-senegal-1.jpg","CECFP s'implante au Sénégal : bureau de Saly"],["assets/affiche-mediation-hoteliere.jpg","Module de formation : la médiation hôtelière"],["assets/affiche-cf-plus.jpg","Consortium CECFP – CF+ : financement des projets hôteliers"],["assets/affiche-icfap-passerelle-2026.jpg","Programme Passerelle 2026 : études en France en alternance"],["assets/hotelium-brochure.jpg","HOTELIUM, logiciel de gestion hôtelière"],["assets/affiche-foptlci-afshci.jpg","Protocole d'accord FOPTLCI – AFSHCI"],["assets/affiche-projet-casa.jpg","Projet CASA : formation et insertion aux métiers de l'hôtellerie"],["assets/job-resp-exploitation-hotel.jpg","Offre : responsable d'exploitation hôtelière"],["assets/job-maitre-nageur.jpg","Offre : maître nageur"],["assets/job-commercial-terrain.jpg","Offre : commercial terrain"],["assets/job-resp-exploitation.jpg","Offre : responsable d'exploitation"],["assets/affiche-reseaux-securite.jpg","Réseaux, vidéosurveillance et téléphonie hôtelière"],["assets/affiche-extras-plateau.jpg","Recrutement urgent d'extras – Plateau et Marcory"],["assets/affiche-reseau-extras.jpg","Intégrez notre réseau d'extras hôteliers"],["assets/m/amenities-1.jpg","Gamme H d'amenities hôteliers"],["assets/m/amenities-2.jpg","Gamme H : détail des produits"],["assets/affiche-vivier-extras.jpg","Recrutement de personnel extra pour les hôtels"],["assets/icfap-affiche.jpg","Études en France en alternance avec ICFAP"],["assets/econome-affiche.jpg","Formation économe – gestionnaire de stock"],["assets/job-chef-cuisine.jpg","Chef de cuisine, hôtel 3 étoiles à Cocody"],["assets/cqp.jpg","CQP Réceptionniste d'hôtel"],["assets/extras.jpg","Extras qualifiés"],["assets/recrutement.jpg","Recrutement & placement"],["assets/hotelium.jpg","HOTELIUM"],["assets/savonnette.jpg","Savonnettes hôtelières"],["assets/job-chef.jpg","Chef de partie cuisine"],["assets/job-gouvernante-abengourou.jpg","Gouvernante générale"],["assets/job-gouvernante-adjame.jpg","Gouvernante d'hôtel"],["assets/job-buandier.jpg","Buandier"],["assets/job-menage-yopougon.jpg","Agent(e) de ménage"]];
+/* Documents téléchargeables : renseigner "fichier" (ex. assets/plaquettes/client-mystere.pdf) dès que le PDF est disponible. */
+const DOCS=[
+ {id:"mice",type:"Plaquette",pages:"4 pages",t:"CECFP MICE & Business Events",d:"Organisation de séminaires, ateliers de formation et activités professionnelles : coordination de bout en bout, prestations, atouts et zone d'intervention.",fichier:"assets/plaquettes/plaquette-cecfp-mice.pdf"},
+ {id:"catalogue",type:"Catalogue",pages:"20 pages",t:"Catalogue des formations 2026 – 2027",d:"11 filières, 84 modules avec leur volume horaire, 4 parcours qualifiants détaillés et nos références depuis 2011.",fichier:""},
+ {id:"client-mystere",type:"Plaquette",pages:"4 pages",t:"Audit client mystère",d:"Offre, méthodologie, domaines d'intervention et engagements.",fichier:""},
+ {id:"recrutement",type:"Plaquette",pages:"4 pages",t:"Recrutement & placement",d:"Prestations, métiers, démarche et atouts du cabinet.",fichier:""},
+ {id:"interim",type:"Plaquette",pages:"2 pages",t:"Personnel intérimaire, extras & journaliers",d:"Mise à disposition de personnel : métiers couverts, engagements et commande.",fichier:"assets/plaquettes/interim-extras-journaliers.pdf"},
+ {id:"formation",type:"Plaquette",pages:"4 pages",t:"Formation qualifiante",d:"Public, pédagogie, modules, cas pratiques et parcours.",fichier:""},
+ {id:"digital",type:"Plaquette",pages:"4 pages",t:"Accompagnement digital hôtelier",d:"Réseaux sociaux, contenus, community management et OTA.",fichier:""},
+ {id:"amforht",type:"Dossier d'adhésion",pages:"7 pages",t:"Adhésion AMFORHT 2026 – 2027",d:"Rejoignez l'Association mondiale pour l'éducation et la formation hôtelière et touristique : présentation, catégories de membres, formulaire et démarche en 4 étapes.",fichier:"assets/plaquettes/adhesion-amforht-2026-2027.pdf"}
+];
+const PLAQUETTES=[["Audit client mystère","Offre, méthodologie, domaines d'intervention et engagements.","Audit de mon établissement"],["Recrutement & placement","Prestations, métiers, démarche et atouts du cabinet.","Recrutement / extras"],["Intérim, extras & journaliers","Formules, métiers couverts, engagements et commande.","Recrutement / extras"],["Formation qualifiante","Public, pédagogie, modules, cas pratiques et parcours.","Inscription à la formation qualifiante"],["Accompagnement digital hôtelier","Réseaux sociaux, contenus, community management et OTA.","Communication digitale"]];
+const CATS=[
+ ["Le Directeur Général et ses distinctions","Un parcours reconnu au plus haut niveau de l'État.",["Distinctions"]],
+ ["Formation professionnelle qualifiante","Former aujourd'hui les professionnels dont les hôtels ont besoin demain.",["Formation qualifiante au cabinet","Remises d'attestations"]],
+ ["Formation continue du personnel en entreprise","Le cabinet forme les équipes directement dans les établissements.",["Formation du groupe hôtelier Samandje","Formation du personnel de restauration de la SAPH","Formation des hôteliers et des professionnels"]],
+ ["Logiciels et outils de gestion","",["Logiciels HOTELIUM & EPOD"]],
+ ["Rayonnement international et coopération","AMFORHT, missions de coopération et échanges avec les écoles hôtelières.",["Rayonnement international","Mission à Lyon et Bocuse d'Or"]],
+ ["Vie institutionnelle, conférences et partenariats","Au cœur des instances et des grands rendez-vous du secteur.",["Conférences et partenariats","Panel de l\'AFSHCI – Journée internationale des droits des femmes 2026"]]
+];
+const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+const MICE_CHAIN=[["Demande de devis","Vous exprimez votre besoin : type d'activité, dates, lieu, effectif, budget."],["Recherche & devis hôteliers","Sélection des sites, collecte et analyse comparative des propositions."],["Négociation & réservations","Conditions de séjour négociées, réservations confirmées et validées."],["Transport & logistique","Billets d'avion, navettes aéroport-hôtel, transferts des participants."],["Coordination sur place","Suivi en continu du programme et des prestations, assistance opérationnelle."],["Évaluation de la satisfaction","Questionnaires, bilan de satisfaction et recommandations d'amélioration."]];
+const MICE_PRESTA=[["Séminaires et ateliers de formation",["Séminaires résidentiels et non résidentiels","Ateliers de formation, réunions et rencontres professionnelles","Journées d'études, conférences, renforcement des capacités","Recherche et sélection de sites adaptés à vos objectifs et à votre budget"]],
+["Réservations et hébergement",["Recherche d'établissements hôteliers adaptés","Demande et collecte de devis auprès des hôtels","Analyse comparative des propositions tarifaires","Négociation des conditions de séjour","Réservations, confirmations et validation des prestations"]],
+["Transport et logistique",["Assistance à la réservation des billets d'avion","Navettes aéroport-hôtel","Coordination des déplacements des participants","Transferts et transports liés à l'activité"]],
+["Coordination et suivi opérationnel",["Préparation et validation des dispositions pratiques","Coordination avec les hôtels et les prestataires","Suivi du bon déroulement pendant toute l'activité","Respect du programme et des prestations convenues"]],
+["Tourisme, loisirs et découverte",["Visites touristiques et découverte du patrimoine culturel","Activités de détente pour les participants","Formules combinant formation, tourisme et loisirs"]],
+["Évaluation et satisfaction",["Questionnaires de satisfaction","Collecte des appréciations des participants","Évaluation des prestations hôtelières et logistiques","Bilan de satisfaction et recommandations"]]];
+const MICE_CLIENTS=["Administrations publiques","Entreprises privées","ONG","Projets de développement","Institutions","Associations professionnelles","Organismes de formation"];
+const MICE_HTML=`<div class="block"><p class="eyebrow">MICE : Meetings, Incentives, Conferences & Exhibitions</p><h2>Une coordination de bout en bout</h2><p class="muted">De votre demande de devis jusqu'à l'évaluation de la satisfaction des participants, un seul interlocuteur pilote chaque étape.</p>
+<ol class="chain">${MICE_CHAIN.map(([t,d],i)=>`<li><span class="cn">${i+1}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ol></div>
+<div class="block"><h2>Nos prestations à votre service</h2><div class="mice-grid">${MICE_PRESTA.map(([t,l],i)=>`<div class="mice-card"><span class="cn">${String(i+1).padStart(2,'0')}</span><h3>${t}</h3><ul class="ticks">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div>
+<div class="block mice-doc"><button class="zoom" data-zoom="assets/affiche-mice.jpg" aria-label="Agrandir l'affiche"><img src="assets/affiche-mice.jpg" alt="Affiche CECFP MICE & Business Events" loading="lazy"></button><div><p class="eyebrow">Documentation</p><h2>Notre plaquette MICE & Business Events</h2><p class="muted">4 pages pour présenter l'offre à votre direction ou à vos partenaires : coordination de bout en bout, prestations, atouts et zone d'intervention.</p><button class="btn btn-gold" data-dl="mice" type="button">Télécharger la plaquette (PDF)</button></div></div>
+<div class="block"><h2>Ils nous confient leurs activités</h2><div class="mice-clients">${MICE_CLIENTS.map(c=>`<span>${c}</span>`).join('')}</div><p class="muted" style="margin-top:10px">Zone d'intervention : toute la Côte d'Ivoire et la sous-région ouest-africaine.</p></div>
+<form class="form block" data-form="devis-mice" id="devis-mice">
+ <h2 style="margin:0">Demandez votre devis séminaire</h2><p class="muted" style="margin:0">Réponse rapide d'un conseiller, avec une proposition adaptée à vos objectifs et à votre budget.</p>
+ <div class="g2"><label>Structure *<input name="structure" required placeholder="Entreprise, administration, ONG, projet…"></label><label>Type d'activité *<select name="type_activite" required><option value="">Choisir…</option><option>Séminaire résidentiel</option><option>Séminaire non résidentiel</option><option>Atelier de formation</option><option>Conférence / journée d'études</option><option>Réunion / rencontre professionnelle</option><option>Voyage de motivation (incentive)</option><option>Autre événement professionnel</option></select></label></div>
+ <div class="g3"><label>Dates souhaitées *<input name="dates" required placeholder="Ex. du 10 au 12 février 2027"></label><label>Nombre de participants *<input name="participants" type="number" min="1" required></label><label>Lieu souhaité<input name="lieu" placeholder="Ex. Grand-Bassam, Assinie, Yamoussoukro"></label></div>
+ <fieldset style="border:0;padding:0;margin:0;display:grid;gap:6px"><legend style="font-weight:800;font-size:.9rem;margin-bottom:6px">Prestations souhaitées</legend><div class="g2">
+ ${["Hébergement","Salle de séminaire et équipements","Restauration et pauses-café","Billets d'avion","Navettes aéroport-hôtel et transferts","Visites touristiques et loisirs","Évaluation de la satisfaction des participants","Coordination complète de bout en bout"].map(p=>`<label class="consent"><input type="checkbox" name="prestations" value="${p}"${p.startsWith('Coordination')?' checked':''}>${p}</label>`).join('')}</div></fieldset>
+ <div class="g2"><label>Budget indicatif<input name="budget" placeholder="Facultatif"></label><label>Nom et fonction *<input name="contact" required></label></div>
+ <div class="g2"><label>Téléphone / WhatsApp *<input name="telephone" type="tel" required></label><label>E-mail<input name="email" type="email"></label></div>
+ <label>Précisions<textarea name="precisions" rows="3" placeholder="Objectifs, programme, besoins particuliers…"></textarea></label>
+ <button class="btn btn-gold" type="submit" style="justify-self:start">Recevoir mon devis</button><div class="result" role="status"></div></form>`;
+const PARTNERS=[["eburnea", "Résidence Eburnea", "Cocody"], ["capitol", "Capitol Hotel", "Cocody"], ["pullman", "Pullman", "Plateau"], ["armees", "Hôtel des Armées", "Plateau"], ["robert", "Robert's Hôtel", "Cocody"], ["palmclub", "Palm Club Hotel", "Cocody"], ["bluebay", "BlueBay Hotel", "Cocody"], ["galaxy", "Hôtel Galaxy", "Cocody"], ["exclusive", "Résidence Exclusive Housing", "Cocody"], ["platinum", "Platinum Hotel Spa", "Angré"], ["bnb", "BNB Resort", "Angré"], ["familyhouse", "Family House", "Assinie"], ["samandje", "Groupe Samandje", "Grand-Bassam"], ["danton", "Les Hôtels Danton (LHD)", "Yopougon"], ["maely", "Résidence Maely", "Yamoussoukro"], ["cocotiers", "Les Cocotiers", "Abengourou"], ["chlcp", "Cour des Princes (CHLCP)", "Agnibilékrou"], ["azito", "Azito Village (RAVE)", "Azito"], ["brit", "Brit Resort", "Jacqueville"], ["wiston", "Wiston Hotel", "Adiaké"]];
+const FAQ=[
+ ["Dans quelles zones intervenez-vous ?","Partout en Côte d'Ivoire, d'Abidjan aux villes de l'intérieur, et dans la sous-région pour le recrutement : Guinée, Mali, Burkina Faso, Togo, Bénin, Sénégal."],
+ ["En combien de temps pouvez-vous fournir des extras ?","Nous traitons les demandes urgentes le jour même lorsque des extras sont disponibles. Indiquez toujours la période, l'heure de prise de poste et l'heure de fin, puis confirmez la demande par e-mail."],
+ ["Comment se déroule un recrutement ?","Vous remplissez la demande de recrutement, nous diffusons l'offre et recevons les candidats en entretien, puis nous vous transmettons une shortlist de 4 à 5 profils pour votre entretien final."],
+ ["Comment postuler à une offre d'emploi ?","Consultez nos offres, puis remplissez le formulaire de candidature en ligne sur notre plateforme de recrutement en joignant votre CV à jour. C'est le seul moyen de postuler."],
+ ["Quelles sont les conditions d'inscription à la formation qualifiante ?","Un CV, deux photos, une copie de la CNI et une copie du dernier diplôme. La formation dure 6 mois, dont 3 mois de stage en hôtel partenaire."],
+ ["Où se déroule le stage ?","Dans l'un de nos hôtels partenaires, à Abidjan ou à l'intérieur du pays, une fois le dossier et la scolarité à jour."],
+ ["Vos logiciels sont-ils disponibles en location ?","Oui, HOTELIUM est proposé en location ou à la vente, avec installation, paramétrage et formation des équipes."],
+ ["Je suis convoqué(e) à un entretien : que dois-je apporter ?","Une copie de votre CV, une pièce d'identité et les copies de vos diplômes et attestations. L'entretien et la séance d'évaluation ont lieu au cabinet, Angré 7e Tranche, non loin du terrain sportif. Merci d'être ponctuel(le)."],
+ ["Comment régler mes frais ?","Vous pouvez payer avec Wave depuis la page Paiement en ligne du site, puis envoyer la capture du paiement sur WhatsApp au (+225) 07 79 00 68 79 pour recevoir votre reçu."],
+ ["Comment obtenir un devis ?","Utilisez la demande de devis de l'Espace entreprises ou prenez rendez-vous. Nos propositions dépendent de la taille de l'établissement et de la prestation."]
+];
+const OBJETS=["Audit de mon établissement","Participation au FIFTHA 2027","Organisation d'un séminaire (MICE)","Gestion hôtelière (mandat, location-gérance)","Recrutement / extras","Projet hôtelier ou agrément","Logiciel HOTELIUM / EPOD","Communication digitale","Amenities, savonnettes et équipements","Inscription à la formation qualifiante","Orientation études en France","Autre demande"];
+
+SERVICES.forEach((s,i)=>s.n=String(101+i));
+let OFFRES=[]; try{OFFRES=JSON.parse($('#offres-data').textContent)}catch(e){}
+const AUJ=new Date().toISOString().slice(0,10);
+OFFRES=OFFRES.filter(o=>!o.limite||o.limite>=AUJ);
+const fdate=d=>d?d.split('-').reverse().join('/'):'';
+
+const svcCard=s=>`<a class="svc-card" href="#service-${s.id}"><img class="svc-thumb${s.poster?' poster':''}" src="${s.img}" alt="" loading="lazy"><span class="room">${s.n}</span><h3>${esc(s.t)}</h3><p>${esc(s.r)}</p><span class="more">Découvrir →</span></a>`;
+const newsCard=n=>`<figure class="post"><button class="zoom" data-zoom="${n.img}" aria-label="Agrandir le visuel"><img src="${n.img}" alt="${esc(n.t)}" loading="lazy"${n.cover?' style="object-fit:cover"':''}></button><figcaption class="body"><span class="tag">${esc(n.tag)}</span><h3>${esc(n.t)}</h3><p>${esc(n.p)}</p><a class="btn btn-gold" style="justify-self:start;margin-top:8px" href="${n.href}"${/^https?:/.test(n.href)?' target="_blank" rel="noopener"':''}${n.subject?` data-subject="${esc(n.subject)}"`:''}>${esc(n.lbl)}</a></figcaption></figure>`;
+
+function renderStatic(){
+  const links=MENU.map(([h,l])=>`<a href="#${h}" data-nav="${h}">${l}</a>`).join('')+'<a href="/lettre/">La Lettre</a>';
+  $('#menu').innerHTML='<a href="#accueil" data-nav="accueil">Accueil</a>'+links;
+  $('#drawer-nav').innerHTML='<a href="#accueil" data-nav="accueil">Accueil</a>'+links+'<a href="#actualites">Actualités</a><a href="#rendez-vous" class="cta">Prendre rendez-vous</a><a href="#paiement">Payer avec Wave</a><a href="#vivier-extras">Devenir extra</a><a href="#telechargements">Plaquettes et catalogues</a><a href="#faq">Questions fréquentes</a><a href="#mentions">Mentions légales</a>';
+  $('#home-services').innerHTML=SERVICES.slice(0,5).map(svcCard).join('')+`<a class="svc-card all" href="#expertises"><h3>Toutes nos expertises</h3><p>RH, projets hôteliers, logiciels, digital, équipements…</p><span class="more">Voir les 13 expertises →</span></a>`;
+  $('#all-services').innerHTML=SERVICES.map(svcCard).join('');
+  $('#foot-services').innerHTML=SERVICES.map(s=>`<a href="#service-${s.id}">${esc(s.t)}</a>`).join('');
+  $('#home-news').innerHTML=NEWS.slice(0,3).map(newsCard).join('');
+  $('#all-news').innerHTML=NEWS.map(newsCard).join('');
+  $('#partners').innerHTML=PARTNERS.map(([f,n,v])=>`<figure class="hlogo"><img src="assets/logos/h/${f}.jpg" alt="Logo ${esc(n)}" loading="lazy"><figcaption><b>${esc(n)}</b><span>${esc(v)}</span></figcaption></figure>`).join('');
+  const pcard=p=>`<figure class="pcard"><button class="zoom" data-zoom="${p.s}" aria-label="Agrandir : ${esc(p.t)}"><img src="${p.s}" alt="${esc(p.t)}" loading="lazy"></button><figcaption><b>${esc(p.t)}</b><span>${esc(p.d)}</span></figcaption></figure>`;
+  const used=new Set(CATS.flatMap(c=>c[2])), autres=[...new Set(PHOTOS.map(p=>p.g))].filter(g=>!used.has(g));
+  const cats=autres.length?[...CATS,["Autres activités","",autres]]:CATS;
+  const grp=g=>{const ps=PHOTOS.filter(p=>p.g===g);return ps.length?`<h4 class="gtitle">${esc(g)}</h4>${GROUPES[g]?`<p class="gintro">${esc(GROUPES[g])}</p>`:''}<div class="pgrid">${ps.map(pcard).join('')}</div>`:''};
+  $('#photos').innerHTML=cats.map(([t,i,gs])=>`<section class="mcat" id="ph-${slug(t)}"><h3 class="mcat-t">${esc(t)}</h3>${i?`<p class="gintro">${esc(i)}</p>`:''}${gs.map(grp).join('')}</section>`).join('');
+  $('#med-jump').innerHTML='<b>Photos :</b>'+cats.map(([t])=>`<a href="#mediatheque" data-jump="ph-${slug(t)}">${esc(t)}</a>`).join('')+'<b>Vidéos :</b>'+[...document.querySelectorAll('#videos .vcat')].map(v=>`<a href="#mediatheque" data-jump="${v.id}">${esc(v.dataset.t)}</a>`).join('');
+  const pick=t=>PHOTOS.filter(p=>t.includes(p.s.split('/').pop()));
+  $('#cab-photos').innerHTML=pick(['prix-president.jpg','prix-trophee.jpg','amforht-50ans.jpg','citha-2019.jpg','amforht-lyfe.jpg','region-ara.jpg']).map(pcard).join('');
+  $('#home-photos').innerHTML=pick(['prix-president.jpg','prix-trophee.jpg','amforht-50ans.jpg','formation-salle.jpg']).map(pcard).join('');
+  $('#affiches').innerHTML=AFFICHES.map(([s,c])=>`<button data-zoom="${s}"><img class="poster" src="${s}" alt="Affiche ${esc(c)}" loading="lazy"><span class="cap">${esc(c)}</span></button>`).join('');
+  $('#plaquettes').innerHTML=DOCS.map(d=>`<div class="card"><p class="eyebrow">${esc(d.type)} · ${esc(d.pages)}</p><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p><button class="btn btn-gold" style="justify-self:start" data-dl="${esc(d.id)}">Télécharger</button></div>`).join('');
+  $('#faq-list').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('#contact-objet').innerHTML=OBJETS.map(o=>`<option>${esc(o)}</option>`).join('');
+  $('#devis-presta').innerHTML=SERVICES.map(s=>`<option>${esc(s.t)}</option>`).join('')+'<option>Formation continue du personnel</option>';
+  $('#slots').innerHTML=["08:30","10:00","11:30","14:00","15:30","17:00"].map((h,i)=>`<label><input type="radio" name="creneau" value="${h}"${i===0?' checked':''}><span>${h}</span></label>`).join('');
+  try{const d=new Date();d.setDate(d.getDate()+1);$('#rdv-date').min=d.toISOString().slice(0,10)}catch(e){}
+}
+
+function renderService(id){
+  const s=SERVICES.find(x=>x.id===id); if(!s) return false;
+  $('#sv-crumb').textContent=s.t; $('#sv-title').textContent=s.t; $('#sv-lead').textContent=s.a;
+  $('#sv-body').innerHTML=`<img class="spot-img${s.poster?' poster':''}" src="${s.img}" alt="" loading="lazy">
+    <div class="block"><p style="font-size:1.08rem">${esc(s.intro)}</p></div>
+    ${s.signes?`<div class="block"><h2>Votre établissement traverse une zone de turbulences ?</h2><ul class="ticks">${s.signes.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+      <div class="kfacts"><div><b>3 mois</b><span>d'intervention sur site, du diagnostic à l'autonomie</span></div><div><b>9 services</b><span>passés au crible, de la réception au commercial</span></div><div><b>Depuis 2011</b><span>au service de l'hôtellerie en Côte d'Ivoire</span></div></div></div>`:''}
+    ${s.phases?`<div class="block"><h2>Notre démarche en 3 temps · 12 semaines</h2>${s.phases.map(([m,t,w,h,l,r],k)=>`<div class="phase ph${k}"><div class="ph-head"><span>${esc(m)}</span><b>${esc(t)}</b><small>${esc(w)}</small></div><div class="ph-body"><h3>${esc(h)}</h3><ul class="ticks">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="ph-res">→ ${esc(r)}</p></div></div>`).join('')}</div>`:''}
+    ${s.neuf?`<div class="block"><h2>Mois 1 · Rien n'échappe à notre regard</h2><p class="muted">Procédures, documents de travail, effectifs et efficacité, hygiène, matériel, contrôle : chaque service est analysé selon une grille éprouvée.</p>
+      <div class="revue"><b>Revue générale de l'établissement</b><ul>${s.revue.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="neuf">${s.neuf.map(([t,d],k)=>`<div><span>${String(k+1).padStart(2,'0')}</span><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div></div>`:''}
+    ${s.mice?MICE_HTML:''}
+    <div class="block"><h2>${esc(s.pointsTitre||'Ce que nous faisons')}</h2><ul class="ticks">${s.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+    ${s.steps?`<div class="block"><h2>Notre démarche</h2><ol class="steps">${s.steps.map(([a,b])=>`<li><span><b>${esc(a)}</b><span class="muted">${esc(b)}</span></span></li>`).join('')}</ol></div>`:''}
+    ${s.quote?`<p class="quote">${esc(s.quote)}</p>`:''}
+    ${s.video?`<div class="block"><h2>En vidéo</h2><video controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false" controls preload="none" playsinline poster="${s.video}.jpg" style="width:100%;background:#062039;aspect-ratio:16/9"><source src="${s.video}.mp4" type="video/mp4"></video></div>`:''}`;
+  if(s.mice)bindForms($('#sv-body'));
+  const others=SERVICES.filter(x=>x.id!==id).slice(0,4).map(x=>`<a href="#service-${x.id}" style="color:var(--on-navy-muted)">${esc(x.t)}</a>`).join('<br>');
+  $('#sv-aside').innerHTML=`<h3>${s.mice?'Parlons de votre événement':'Parlons de votre établissement'}</h3><p>Un conseiller vous rappelle pour étudier votre besoin et vous faire une proposition.</p>
+    ${s.mice?'<a class="btn btn-gold" href="#service-mice" data-jump="devis-mice">Demander un devis séminaire</a>':`<a class="btn btn-gold" href="${s.form||'#entreprises-devis'}" data-devis="${esc(s.t)}">${s.form?'Faire la demande':'Demander un devis'}</a>`}
+    <a class="btn btn-line" href="#rendez-vous">Prendre rendez-vous</a>
+    ${s.id==='extras'?'<a class="btn btn-line" href="#vivier-extras">Vous êtes extra ? Inscrivez-vous</a><a class="btn btn-line" href="'+EXTRAS_WA_GROUP+'" target="_blank" rel="noopener">Groupe WhatsApp des extras</a>':''}
+    <p class="alt"><b>Par téléphone</b>(+225) 27 35 99 14 88 · WhatsApp (+225) 07 79 00 68 79</p>
+    <p class="alt"><b>Autres expertises</b>${others}</p>`;
+  return true;
+}
+
+function fillJobFilters(){
+  const add=(sel,vals)=>{[...new Set(vals)].sort().forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o)})};
+  add($('#jt'),OFFRES.map(o=>o.contrat));add($('#jv'),OFFRES.map(o=>o.ville));
+}
+function listJobs(){
+  const q=$('#jq').value.toLowerCase().trim(),t=$('#jt').value,v=$('#jv').value;
+  const res=OFFRES.filter(o=>(!t||o.contrat===t)&&(!v||o.ville===v)&&(!q||(o.titre+' '+o.etablissement+' '+o.ville).toLowerCase().includes(q)));
+  $('#job-list').innerHTML=res.length?res.map(o=>`<article class="job"><div style="min-width:0"><span class="chip">${esc(o.contrat)}</span><h3 style="margin-top:6px">${esc(o.titre)}</h3><div class="meta"><span>${esc(o.etablissement)}</span><span>${esc(o.ville)}</span>${o.postes?`<span>${o.postes} poste(s)</span>`:''}${o.limite?`<span>Date limite : ${fdate(o.limite)}</span>`:''}</div></div><div class="acts"><a class="btn btn-ghost" href="#offre-${esc(o.id)}">Voir l'offre</a>${(o.epod_url||OFFRES_EPOD_URL)?`<a class="btn btn-gold" href="${esc(o.epod_url||OFFRES_EPOD_URL)}" target="_blank" rel="noopener">Postuler</a>`:`<a class="btn btn-gold" href="#offre-${esc(o.id)}" data-postuler="1">Postuler</a>`}</div></article>`).join(''):'<p class="empty">Aucune offre ne correspond à votre recherche pour le moment.</p>';
+}
+function jsonLd(o){
+  const old=$('#jobposting');if(old)old.remove(); if(!o||!o.publie||(!o.intro&&!(o.missions||[]).length))return;
+  const ET={CDI:"FULL_TIME",CDD:"TEMPORARY",Stage:"INTERN",Journalier:"PER_DIEM","Période d'essai":"FULL_TIME"};
+  const d={"@context":"https://schema.org","@type":"JobPosting","title":o.titre,"description":"<p>"+[o.intro||"",...(o.missions||[]),...(o.profil||[])].map(esc).join('</p><p>')+"</p>","datePosted":o.publie,"hiringOrganization":{"@type":"Organization","name":"Cabinet CECFP – Tourisme, Hôtellerie & Services","sameAs":SITE,"logo":SITE+"/assets/logo.png"},"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":o.ville.replace(/^Abidjan – /,'Abidjan, '),"addressCountry":"CI"}},"directApply":true,"url":link('offre-'+o.id)};
+  if(o.limite)d.validThrough=o.limite+"T23:59:59";
+  if(ET[o.contrat])d.employmentType=ET[o.contrat];
+  const s=document.createElement('script');s.type='application/ld+json';s.id='jobposting';s.textContent=JSON.stringify(d);
+  document.head.appendChild(s);
+}
+/* Formulaire aligné sur le formulaire de recrutement EPOD (mêmes champs, mêmes étapes). */
+const candForm=o=>`<form class="form" data-form="candidatures" data-offre="${esc(o.id)}" data-poste="${esc(o.titre)}" style="padding:0;border:0">
+  <h3>${o.id==='spontanee'?'Candidature spontanée':'Postuler à cette offre'}</h3>
+  <div class="stepper"><span class="st on" data-st="1"><b>1</b> Informations personnelles</span><span class="st" data-st="2"><b>2</b> Profil &amp; CV</span></div>
+  <div data-step="1" style="display:grid;gap:14px">
+    <div class="g2"><label>Prénom *<input name="prenom" required autocomplete="given-name"></label><label>Nom *<input name="nom" required autocomplete="family-name"></label></div>
+    <div class="g2"><label>E-mail *<input name="email" type="email" required autocomplete="email"></label><label>Téléphone *<input name="telephone" type="tel" required autocomplete="tel"></label></div>
+    <label>Lieu d'habitation *<input name="lieu_habitation" required placeholder="Ville / commune"></label>
+    <div class="g2"><label>Date de naissance *<input name="date_naissance" type="date" required></label><label>Permis de conduire *<select name="permis_conduire" required><option>Non</option><option>Oui</option></select></label></div>
+    ${o.id==='spontanee'?'<label>Poste recherché *<input name="poste_vise" required></label>':''}
+    <button class="btn btn-gold" type="button" data-next>Suivant</button>
+  </div>
+  <div data-step="2" hidden style="display:grid;gap:14px">
+    <div class="g2"><label>Années d'expérience *<input name="annees_experience" type="number" min="0" max="50" required></label><label>Dernier diplôme *<input name="dernier_diplome" required placeholder="Ex. BTS, Licence, Master…"></label></div>
+    <div class="g2"><label>Autres langues parlées *<input name="langues" required placeholder="Ex. anglais, baoulé, dioula…"></label><label>Prétention salariale *<input name="pretention_salariale" required></label></div>
+    <div class="g2"><label>Disponibilité *<select name="disponibilite" required><option>Maintenant</option><option>Sous 15 jours</option><option>Sous 1 mois</option><option>À convenir</option></select></label><label>CV (PDF/DOC/DOCX) *<input name="cv" type="file" accept=".pdf,.doc,.docx" required></label></div>
+    <label>Message / motivation *<textarea name="motivation" rows="4" required></textarea></label>
+    <label class="consent"><input type="checkbox" name="accord" required>J'accepte que le Cabinet CECFP traite mes données pour ce recrutement et les conserve dans son vivier de candidats.</label>
+    <div class="acts"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-gold" type="submit">Envoyer ma candidature</button></div>
+  </div>
+  <div class="result" role="status"></div></form>`;
+function setStep(f,n){$$('[data-step]',f).forEach(x=>x.hidden=x.dataset.step!==String(n));$$('.st',f).forEach(x=>x.classList.toggle('on',x.dataset.st===String(n)))}
+document.addEventListener('click',e=>{
+  const nx=e.target.closest('[data-next]'),pv=e.target.closest('[data-prev]');
+  if(!nx&&!pv)return; const f=e.target.closest('form'), r=$('.result',f), cur=e.target.closest('[data-step]'), n=+cur.dataset.step;
+  if(pv){setStep(f,n-1);r.classList.remove('on');f.scrollIntoView();return}
+  const bad=$$('[required]',cur).find(i=>i.type==='checkbox'?!i.checked:!String(i.value).trim());
+  if(bad){r.textContent="Complétez les champs marqués d'un astérisque.";r.classList.add('on');bad.focus();return}
+  const grp=$$('input[name=postes]',cur); if(grp.length&&!grp.some(i=>i.checked)){r.textContent="Choisissez au moins un poste.";r.classList.add('on');grp[0].focus();return}
+  const em=$('input[type=email]',cur); if(em&&em.value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){r.textContent="Vérifiez l'adresse e-mail.";r.classList.add('on');em.focus();return}
+  r.classList.remove('on'); setStep(f,n+1); f.scrollIntoView();
+});
+function jobDetail(id,toForm){
+  const box=$('#job-detail');
+  if(id==='spontanee'){jsonLd(null);box.innerHTML=`<article class="jdetail">${candForm({id:'spontanee',titre:'Candidature spontanée'})}</article>`;bindForms(box);box.scrollIntoView();return}
+  const o=OFFRES.find(x=>x.id===id); if(!o){box.innerHTML='';jsonLd(null);window.scrollTo(0,0);return}
+  jsonLd(o);
+  const lien=link('offre-'+o.id), txt=encodeURIComponent(`Offre d'emploi : ${o.titre} – ${o.ville}. Postulez sur le site du Cabinet CECFP : ${lien}`);
+  box.innerHTML=`<article class="jdetail"><span class="chip" style="justify-self:start">${esc(o.contrat)}</span><h2 style="font-size:1.6rem">${esc(o.titre)}</h2>
+    <div class="meta"><span>${esc(o.etablissement)}</span><span>${esc(o.ville)}</span>${o.service?`<span>${esc(o.service)}</span>`:''}${o.postes?`<span>${o.postes} poste(s)</span>`:''}${o.limite?`<span>Date limite : ${fdate(o.limite)}</span>`:''}</div>
+    <div class="jgrid"><div style="display:grid;gap:12px">
+      ${o.intro?`<p>${esc(o.intro)}</p>`:''}
+      ${o.missions.length?`<h3 style="font-size:1rem">Missions</h3><ul class="ticks">${o.missions.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
+      ${o.profil.length?`<h3 style="font-size:1rem">Profil recherché</h3><ul class="ticks">${o.profil.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
+      <p class="note">Le nom de l'établissement est communiqué aux candidats présélectionnés.</p>
+      <div class="share">Partager : <a href="https://wa.me/?text=${txt}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(lien)}" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(lien)}" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>${o.affiche?`<img src="${esc(o.affiche)}" alt="Affiche de l'offre ${esc(o.titre)}" loading="lazy">`:'<div></div>'}</div>
+    <div id="apply">${o.contrat==='Journalier'?waGroupBox():''}${(o.epod_url||OFFRES_EPOD_URL)?`<div class="card" style="background:var(--bg)"><h3>Postuler à cette offre</h3><p>La candidature se fait uniquement en ligne, sur notre plateforme de recrutement : retrouvez-y cette offre, remplissez le formulaire et joignez votre CV à jour.</p><a class="btn btn-gold" style="justify-self:start" href="${esc(o.epod_url||OFFRES_EPOD_URL)}" target="_blank" rel="noopener">Postuler sur la plateforme</a></div>`:candForm(o)}</div></article>`;
+  bindForms(box);
+  (toForm?$('#apply'):box).scrollIntoView();
+}
+
+const LABELS={"devis-mice":"Demande de devis séminaire (CECFP MICE & Business Events)","vivier-extras":"Inscription au vivier d'extras",telechargements:"Demande de documentation",extras:"Demande d'extras",recrutement:"Demande de recrutement",devis:"Demande de devis","rendez-vous":"Demande de rendez-vous",preinscription:"Pré-inscription formation",candidatures:"Candidature",contact:"Message",newsletter:"Abonnement à la newsletter",chatbot:"Demande via l'assistant du site"};
+const NL_KEY='cecfp_nl';
+function nlState(){try{return JSON.parse(localStorage.getItem(NL_KEY)||'{}')}catch(e){return {}}}
+function nlSave(o){try{localStorage.setItem(NL_KEY,JSON.stringify(Object.assign(nlState(),o)))}catch(e){}}
+function nlDone(){nlSave({abonne:1});const p=document.getElementById('nl-pop');if(p)setTimeout(()=>p.classList.remove('on'),2500)}
+function nlInit(){
+  const p=document.getElementById('nl-pop'); if(!p)return;
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-nl-go]');if(!a)return;e.preventDefault();const n=document.getElementById('newsletter');if(n){n.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const i=n.querySelector('input[type=email]');if(i)i.focus({preventScroll:true})},600)}},true);
+  const st=nlState(); if(st.abonne||(st.ferme&&Date.now()-st.ferme<7*864e5))return;
+  let shown=false; const show=()=>{if(shown)return;const n=document.getElementById('newsletter');if(n){const r=n.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return}shown=true;p.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('on')))};
+  setTimeout(show,25000);
+  addEventListener('scroll',function sc(){if(shown){removeEventListener('scroll',sc);return}if(scrollY>(document.body.scrollHeight-innerHeight)*.45)show()},{passive:true});
+  p.querySelector('.x').addEventListener('click',()=>{p.classList.remove('on');nlSave({ferme:Date.now()})});
+}
+document.addEventListener('DOMContentLoaded',nlInit); if(document.readyState!=='loading')nlInit();
+function bindForms(root=document){
+  $$('form[data-form]',root).forEach(f=>{
+    if(f.dataset.bound)return; f.dataset.bound='1'; f.noValidate=true;
+    f.insertAdjacentHTML('beforeend','<input type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">');
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const r=$('.result',f), mod=f.dataset.form;
+      const bad=$$('[required]',f).find(i=>i.type==='checkbox'?!i.checked:!String(i.value).trim());
+      if(bad){const st=bad.closest('[data-step]');if(st)setStep(f,st.dataset.step);r.textContent=bad.type==='checkbox'?"Cochez la case d'accord pour continuer.":(bad.type==='file'?"Joignez votre CV (PDF, DOC ou DOCX).":"Complétez les champs marqués d'un astérisque.");r.classList.add('on');bad.focus();return}
+      const em=$('input[type=email]',f); if(em&&em.value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){r.textContent="Vérifiez l'adresse e-mail.";r.classList.add('on');em.focus();return}
+      if(mod==='extras'&&f.elements.date_fin.value<f.elements.date_debut.value){r.textContent="La date de fin doit être postérieure ou égale à la date de début.";r.classList.add('on');f.elements.date_fin.focus();return}
+      const fd=new FormData(f); if(f.dataset.offre){fd.append('offre_id',f.dataset.offre);fd.append('poste',f.dataset.poste)}
+      fd.append('source','site web');fd.append('date_envoi',new Date().toISOString());
+      if(FORM_URL){fd.append('module',mod);fd.append('libelle',LABELS[mod]||'Demande');const btn=$('[type=submit]',f);if(btn)btn.disabled=true;r.textContent='Envoi en cours…';r.classList.add('on');
+        try{const res=await fetch(FORM_URL,{method:'POST',body:fd});const j=await res.json().catch(()=>({}));if(btn)btn.disabled=false;
+          if(res.ok&&j.ok){if(mod==='newsletter')nlDone();r.innerHTML=mod==='newsletter'?'<b>Bienvenue !</b> Votre abonnement est enregistré. Un e-mail de bienvenue vient de vous être envoyé.':`<b>Demande bien reçue.</b> Votre référence : <b>${esc(j.ref)}</b>. ${f.elements.email&&f.elements.email.value?'Un accusé de réception vous a été envoyé par e-mail. ':''}Notre équipe vous contacte rapidement.`;f.reset();if(f.querySelector('[data-step]'))setStep(f,1);return}
+          if(j.error){r.textContent=j.error;return}}catch(err){if(btn)btn.disabled=false}}
+      if(mod==='newsletter'){const t=`Abonnement à la newsletter CECFP\n`+['nom','email','profil','whatsapp'].map(k=>f.elements[k]&&f.elements[k].value?`${k} : ${f.elements[k].value}`:'').filter(Boolean).join('\n');r.innerHTML=`<a href="https://wa.me/${WA}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener"><b>Confirmez votre abonnement par WhatsApp</b></a> (message déjà rempli). Suivez aussi nos offres sur`;r.insertAdjacentHTML('beforeend',' <a href="https://www.facebook.com/cecfpci" target="_blank" rel="noopener">Facebook</a> et <a href="https://www.tiktok.com/@cecfp" target="_blank" rel="noopener">TikTok</a>.');r.classList.add('on');nlDone();return}
+      if(false){r.innerHTML='Suivez nos offres sur <a href="https://www.facebook.com/cecfpci" target="_blank" rel="noopener">Facebook</a> et <a href="https://www.tiktok.com/@cecfp" target="_blank" rel="noopener">TikTok</a>.';r.classList.add('on');return}
+      const lines=[];for(const [k,v] of fd.entries()){if(v instanceof File||!String(v).trim()||['source','date_envoi','offre_id','accord'].includes(k))continue;lines.push(`${k.replace(/_/g,' ')} : ${v}`)}
+      const txt=`${LABELS[mod]||'Demande'} – site Cabinet CECFP\n`+lines.join('\n');
+      r.innerHTML=`L'envoi en ligne est momentanément indisponible. <a href="https://wa.me/${WA}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Envoyez votre demande déjà remplie par WhatsApp</a>${mod==='candidatures'?', puis joignez votre CV dans la conversation':''}.`;
+      r.classList.add('on');
+    });
+  });
+}
+
+
+/* Espace entreprises : lignes de postes à pourvoir */
+let nPoste=0;
+function addPoste(){
+  nPoste++; const i=nPoste, box=$('#postes-rows'); if(!box)return;
+  const d=document.createElement('div'); d.className='poste-row';
+  d.innerHTML=`<p class="eyebrow" style="margin:0">Poste ${i}</p>
+  <div class="g2"><label>Intitulé du poste *<input name="poste_${i}" required list="postes-list" placeholder="Ex. Réceptionniste, Chef de cuisine"></label><label>Type de contrat *<select name="contrat_${i}" required><option value="">Choisir…</option><option>CDI</option><option>CDD</option><option>Stage</option><option>Extra / journalier</option><option>À définir avec le cabinet</option></select></label></div>
+  <div class="g2"><label>Nombre de personnes *<input name="nombre_${i}" type="number" min="1" value="1" required></label><label>Date de prise de poste souhaitée<input name="date_${i}" type="date"></label></div>
+  ${i>1?'<button class="btn btn-ghost" type="button" data-del-poste style="justify-self:start;padding:6px 12px">Retirer ce poste</button>':''}`;
+  box.appendChild(d);
+}
+if($('#postes-rows')){addPoste();$('#add-poste').addEventListener('click',()=>{addPoste();$('#postes-rows').lastElementChild.querySelector('input').focus()});
+  $('#postes-rows').addEventListener('click',e=>{const b=e.target.closest('[data-del-poste]');if(b)b.closest('.poste-row').remove()});
+  const dl=document.createElement('datalist');dl.id='postes-list';dl.innerHTML=['Réceptionniste','Chef de réception','Night auditor','Gouvernante','Femme / valet de chambre','Lingère / buandier','Serveur / serveuse','Chef de rang','Barman / barmaid','Chef de cuisine','Sous-chef de cuisine','Chef de partie','Commis de cuisine','Pâtissier','Économe','Caissier / caissière','Comptable','Contrôleur de gestion','Commercial(e)','Responsable administratif et financier','Directeur / directrice d\'hôtel','Agent de sécurité','Technicien de maintenance'].map(p=>`<option value="${p}">`).join('');document.body.appendChild(dl)}
+
+
+/* Compteur de visiteurs (fonctionne sur l'hébergement Axohost grâce à compteur.php) */
+(async()=>{try{const r=await fetch('compteur.php',{cache:'no-store',credentials:'same-origin'});if(!r.ok)return;const d=await r.json();if(!d.ok)return;
+  const n=x=>Number(x).toLocaleString('fr-FR');const box=$('#visites');
+  box.innerHTML=`<span><b>${n(d.total)}</b>visiteurs</span><span><b>${n(d.aujourdhui)}</b>aujourd'hui</span>`;const cv=$('#ch-visiteurs');if(cv){$('b',cv).dataset.n=d.total;$('b',cv).textContent=n(d.total);cv.querySelector('span').textContent='visiteurs du site';cv.insertAdjacentHTML('beforeend',`<small>dont ${n(d.aujourdhui)} aujourd'hui</small>`);cv.hidden=false}}catch(e){}})();
+
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth'})});
+
+/* ===== Le cabinet en chiffres : mettre à jour les valeurs ici (null = non affiché) ===== */
+const CHIFFRES={
+  structures:{v:50,plus:true,l:"structures hôtelières et de restauration accompagnées",s:"Hôtels, résidences, groupes et restaurants"},
+  institutions:{v:6,l:"institutions partenaires",s:"Ministère du Tourisme, Côte d'Ivoire Tourisme, CNT, FDFP, CCI-CI, Région Auvergne-Rhône-Alpes"},
+  associations:{v:9,l:"associations et réseaux partenaires",s:"AMFORHT, FOPTLCI, AFSHCI, UNDHCI, FIFTHA, CBP THR, ONG AK, ICFAP, Excell'Sup"},
+  pays:{v:7,l:"pays d'intervention",s:"Côte d'Ivoire, Afrique de l'Ouest et France"},
+  stagiaires:{v:null,plus:true,l:"stagiaires formés et placés"},
+  extras:{v:null,plus:true,l:"extras dans notre vivier"},
+  demandeurs:{v:null,plus:true,l:"demandeurs d'emploi accompagnés"}
+};
+(function(){
+  const box=$('#chiffres'); if(!box)return;
+  const postes=OFFRES.filter(o=>o.id!=='recrutement-libre').reduce((a,o)=>a+(+o.postes||1),0);
+  const items=[
+    {v:null,id:'visiteurs',l:"visiteurs du site",s:"",hidden:true},
+    CHIFFRES.structures,CHIFFRES.institutions,CHIFFRES.associations,
+    {v:OFFRES.length,l:"offres d'emploi et de stage en cours",s:postes+" postes à pourvoir"},
+    CHIFFRES.stagiaires,CHIFFRES.extras,CHIFFRES.demandeurs,CHIFFRES.pays
+  ];
+  box.innerHTML=items.map((c,i)=>`<div class="ch-item"${c.v==null?' hidden':''}${c.id?` id="ch-${c.id}"`:''}><b data-n="${c.v??0}" data-plus="${c.plus?1:0}">${c.v==null?'':c.v.toLocaleString('fr-FR')+(c.plus?'+':'')}</b><span>${c.l}</span>${c.s?`<small>${c.s}</small>`:''}</div>`).join('');
+  const anim=el=>{const n=+el.dataset.n,p=el.dataset.plus==='1';if(!n)return;const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString('fr-FR')+(p&&k===1?'+':'');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  window.__chAnim=anim;
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('b[data-n]',e.target).forEach(anim);io.unobserve(e.target)}}),{threshold:.3});io.observe(box)}
+})();
+
+/* ===== Protection des images et vidéos ===== */
+(function(){
+  const isMedia=t=>t&&t.closest&&t.closest('img,video,picture,.pcard,.zoom,.lightbox,.v,.poster,.hlogo,.logos,.post');
+  document.addEventListener('contextmenu',e=>{if(isMedia(e.target))e.preventDefault()});
+  document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG'||e.target.tagName==='VIDEO')e.preventDefault()});
+  document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==='s'||(k==='u')))e.preventDefault()});
+  const mark=()=>document.querySelectorAll('img').forEach(i=>{i.draggable=false});
+  mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});
+})();
+
+/* ===== Réseaux sociaux : coller ici l'adresse de chaque page ("" = non affiché) ===== */
+const SOCIAL={
+  facebook:"https://www.facebook.com/cecfpci",
+  tiktok:"https://www.tiktok.com/@cecfp",
+  linkedin:"https://www.linkedin.com/in/dati-mathieu-183784272/",
+  instagram:"https://www.instagram.com/explore/search/keyword/?q=CECFP%20Tourisme",
+  youtube:"https://www.youtube.com/results?search_query=CECFP+Tourisme",
+  whatsapp:"https://wa.me/2250779006879"
+};
+(function(){
+  const I={
+   facebook:'<path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.8c0-.5.3-.8 1-.8z"/>',
+   tiktok:'<path d="M16.5 3c.4 2.3 1.9 3.9 4.5 4.1v3.6c-1.7.1-3.2-.4-4.5-1.3v6.4c0 3.6-2.7 6.2-6.1 6.2S4.3 19.4 4.3 16s2.9-6.3 6.7-5.9v3.7c-1.6-.4-3 .7-3 2.2 0 1.3 1 2.3 2.3 2.3 1.4 0 2.4-1 2.4-2.6V3h3.8z"/>',
+   linkedin:'<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm7 0h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.4 2.6 4.4 6V21h-4v-5.1c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21h-4V9.5z"/>',
+   instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2"/>',
+   youtube:'<path d="M23 12s0-3.6-.5-5.3c-.3-.9-1-1.6-1.9-1.9C18.9 4.3 12 4.3 12 4.3s-6.9 0-8.6.5c-.9.3-1.6 1-1.9 1.9C1 8.4 1 12 1 12s0 3.6.5 5.3c.3.9 1 1.6 1.9 1.9 1.7.5 8.6.5 8.6.5s6.9 0 8.6-.5c.9-.3 1.6-1 1.9-1.9.5-1.7.5-5.3.5-5.3zM9.8 15.5v-7l6 3.5-6 3.5z"/>',
+   whatsapp:'<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/>'};
+  const N={facebook:'Facebook du Cabinet CECFP',tiktok:'TikTok du Cabinet CECFP',linkedin:'LinkedIn de M. Mathieu DATI',instagram:'Instagram',youtube:'YouTube',whatsapp:'WhatsApp du Cabinet CECFP'};
+  const html=Object.entries(SOCIAL).filter(([k,u])=>u).map(([k,u])=>`<a class="soc soc-${k}" href="${u}" target="_blank" rel="noopener" aria-label="${N[k]}" title="${N[k]}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg></a>`).join('');
+  $$('[data-socials]').forEach(b=>b.innerHTML=html);
+})();
+const VIEWS=$$('[data-view]').map(v=>v.dataset.view);
+function show(view){$$('[data-view]').forEach(v=>v.hidden=v.dataset.view!==view);$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===view||(view==='service'&&a.dataset.nav==='expertises')))}
+function setTab(group,tab){const g=$('#'+group);if(!g)return;$$('[data-tab]',g).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));$$('[data-pane]',g.parentElement).forEach(p=>p.hidden=p.dataset.pane!==tab)}
+let wantForm=false, wantMice=false;
+document.addEventListener('click',e=>{if(e.target.closest('[data-mice-devis]'))wantMice=true},true);
+
+const CATALOGUE=[{"n": "01", "t": "Accueil, réception & front office", "d": "Faire de chaque arrivée un moment d'hospitalité et piloter le front office avec rigueur.", "m": [["REC-01", "Accueil et culture du service client en hôtellerie", 14], ["REC-02", "Organisation et gestion du front office", 21], ["REC-03", "Réservations, check-in / check-out et facturation", 14], ["REC-04", "Utilisation d'un logiciel de gestion hôtelière (PMS)", 14], ["REC-05", "Main courante, night audit et statistiques d'hébergement", 14], ["REC-06", "Standard téléphonique et relation client à distance (e-mail, WhatsApp)", 7], ["REC-07", "Gestion des réclamations et des clients difficiles", 14], ["REC-08", "Encadrer et piloter une équipe de réception", 21], ["REC-09", "Guide touristique : valoriser la destination Côte d'Ivoire", 21]]}, {"n": "02", "t": "Étages & housekeeping", "d": "Des chambres impeccables et des espaces publics soignés, dans des temps maîtrisés.", "m": [["ETA-01", "Organisation du service des étages et rôle de la femme / du valet de chambre", 14], ["ETA-02", "Nettoyage et préparation des chambres et des lieux publics", 21], ["ETA-03", "Produits d'entretien : choix, dosage et sécurité d'utilisation", 7], ["ETA-04", "Gestion du linge : buanderie, lingerie et circuit en chambre", 14], ["ETA-05", "Techniques d'inspection des chambres et des lieux publics", 14], ["ETA-06", "Gouvernante : plannings, documents, matériel et encadrement", 14], ["ETA-07", "Décoration florale et mise en valeur des espaces", 7]]}, {"n": "03", "t": "Restaurant, bar & banquets", "d": "Un service élégant et efficace, de la mise en place à la prise de congé, et des ventes en hausse.", "m": [["RES-01", "L'art du service en salle : méthodes et déroulement du service", 21], ["RES-02", "Mise en place, stewarding et opérations préparatoires", 14], ["RES-03", "Prise de commande, conseil au client et vente additionnelle", 14], ["RES-04", "Service des boissons, techniques de bar et cocktails", 21], ["RES-05", "Les vins : classification, service et accords mets-vins", 14], ["RES-06", "Room service : organisation et standards", 14], ["RES-07", "Organisation pratique des banquets, séminaires et cocktails", 14], ["RES-08", "Élaboration de la carte et composition des menus", 14], ["RES-09", "Gérer la brigade de salle : organisation, planning, éthique", 21]]}, {"n": "04", "t": "Cuisine, pâtisserie & boulangerie", "d": "Maîtriser les techniques, valoriser la cuisine ivoirienne et tenir ses coûts de production.", "m": [["CUI-01", "Organisation de la cuisine : brigade, postes et équipements", 14], ["CUI-02", "Techniques de base : taillages, fonds, sauces et cuissons", 35], ["CUI-03", "Valoriser la cuisine ivoirienne et africaine en hôtellerie", 21], ["CUI-04", "Fiches techniques et maîtrise des coûts de production", 14], ["CUI-05", "Buffets et petits-déjeuners : organisation et présentation", 14], ["CUI-06", "Cuisine collective : organisation, hygiène et règles diététiques", 21], ["CUI-07", "Pâtisserie : pâtes de base, crèmes, meringues et desserts", 35], ["CUI-08", "Boulangerie : pains courants, pains spéciaux et viennoiseries", 28]]}, {"n": "05", "t": "Hygiène, sécurité & qualité", "d": "Protéger les clients et le personnel, et faire de la qualité une habitude de chaque service.", "m": [["HSQ-01", "Hygiène et sécurité alimentaire selon la méthode HACCP", 21], ["HSQ-02", "Hygiène des locaux et plan de nettoyage-désinfection", 7], ["HSQ-03", "Sécurité incendie et procédures d'évacuation", 7], ["HSQ-04", "Gestes de premiers secours en milieu hôtelier", 14], ["HSQ-05", "Démarche qualité en hôtellerie-restauration : outils et pilotage", 21], ["HSQ-06", "Mettre en place et faire vivre des standards de service", 14], ["HSQ-07", "Tourisme durable et écogestes au quotidien", 7]]}, {"n": "06", "t": "Économat, achats & contrôle de gestion", "d": "Acheter juste, stocker sans pertes et piloter la rentabilité avec des chiffres fiables.", "m": [["GES-01", "Achats, réception et contrôle qualité des marchandises", 14], ["GES-02", "Stockage, conservation et tenue quotidienne des stocks", 14], ["GES-03", "Inventaires de l'économat et des points de vente", 14], ["GES-04", "Cost control Food & Beverage : coûts nourriture et boissons", 35], ["GES-05", "Fixation des prix de vente des produits hôteliers", 21], ["GES-06", "Statistiques hôtelières, ratios de gestion et tableaux de bord", 28], ["GES-07", "Élaboration et suivi du budget d'exploitation", 28], ["GES-08", "Audit opérationnel et contrôle interne", 35]]}, {"n": "07", "t": "Comptabilité, finance & fiscalité", "d": "Tenir une comptabilité conforme au SYSCOHADA révisé et sécuriser la santé financière de l'établissement.", "m": [["FIN-01", "Comptabilité générale pratique selon le SYSCOHADA révisé", 35], ["FIN-02", "Compte d'exploitation hôtelier et comptabilité analytique", 21], ["FIN-03", "Travaux de fin d'exercice et états financiers annuels", 28], ["FIN-04", "Fiscalité de l'entreprise hôtelière en Côte d'Ivoire (TVA, impôts, patente)", 28], ["FIN-05", "Gestion de trésorerie et négociation bancaire", 21], ["FIN-06", "Prévention des impayés et recouvrement des créances clients", 14], ["FIN-07", "Analyse financière pour dirigeants : outils et méthodes", 28]]}, {"n": "08", "t": "Commercial, marketing & revenue", "d": "Remplir l'hôtel au meilleur prix : vente, distribution en ligne, e-réputation et revenue management.", "m": [["COM-01", "Techniques de vente et up-selling en hôtellerie", 14], ["COM-02", "Marketing hôtelier : positionnement, lancement et promotion", 21], ["COM-03", "Distribution en ligne : OTA, site web et réservation directe", 14], ["COM-04", "Réseaux sociaux et gestion de l'e-réputation (avis clients)", 14], ["COM-05", "Revenue management et politique tarifaire", 21], ["COM-06", "Vendre les séminaires, banquets et événements", 14], ["COM-07", "Animer, motiver et piloter une équipe commerciale", 21], ["COM-08", "Négociation commerciale et défense des marges", 21]]}, {"n": "09", "t": "Management, RH & droit social", "d": "Encadrer, motiver et fidéliser les équipes dans le respect du droit du travail ivoirien.", "m": [["MGT-01", "Manager son équipe au quotidien en hôtellerie-restauration", 21], ["MGT-02", "Leadership et conduite du changement", 21], ["MGT-03", "Législation sociale et gestion du personnel des entreprises hôtelières", 28], ["MGT-04", "Paie hôtelière en Côte d'Ivoire : ITS, CNPS, CMU et indemnités", 21], ["MGT-05", "Recrutement : procédures, entretien et intégration", 14], ["MGT-06", "Organisation du travail : fiches de poste, plannings, temps de travail", 14], ["MGT-07", "Prévenir et résoudre les conflits en milieu de travail", 14], ["MGT-08", "Élaborer le plan de formation et le dossier de financement FDFP", 14], ["MGT-09", "Formation de formateurs et de tuteurs internes", 21]]}, {"n": "10", "t": "Communication & langues", "d": "Accueillir la clientèle internationale et communiquer avec aisance, à l'oral comme à l'écrit.", "m": [["LAN-01", "Anglais hôtelier – initiation", 35], ["LAN-02", "Anglais hôtelier – perfectionnement", 35], ["LAN-03", "Anglais métier : réception, restaurant et étages", 35], ["LAN-04", "Communication interpersonnelle et savoir-être professionnel", 14], ["LAN-05", "Secrétariat et assistanat de direction : communication et expression", 28], ["LAN-06", "Prise de notes, comptes rendus et écrits professionnels", 14]]}, {"n": "11", "t": "Informatique & outils numériques", "d": "Des équipes à l'aise avec les logiciels qui font tourner l'hôtel au quotidien.", "m": [["NUM-01", "Bureautique : Word, Excel et PowerPoint", 35], ["NUM-02", "Excel appliqué à la gestion hôtelière (tableaux de bord, stocks, caisse)", 21], ["NUM-03", "Logiciels de gestion hôtelière (PMS) et de caisse restaurant (POS)", 14], ["NUM-04", "Logiciel de comptabilité et de paie (type Sage)", 28], ["NUM-05", "Messagerie professionnelle, Internet et outils collaboratifs", 7], ["NUM-06", "Créer ses visuels de communication (Canva, réseaux sociaux)", 14]]}];
+const PARCOURS=[{"t": "Réceptionniste qualifié(e)", "h": 112, "j": 16, "m": ["REC-01", "REC-02", "REC-03", "REC-04", "REC-07", "LAN-03"], "o": "Tenir seul(e) un poste de réception : accueil, réservations, arrivées et départs, facturation, logiciel hôtelier et réclamations, en français et en anglais.", "pub": "réceptionnistes, agents d'accueil, standardistes, jeunes en insertion", "pre": "BEPC ou BAC, bonne expression orale", "org": "6 à 12 participants, 2 à 3 jours par semaine, 70 % de pratique", "cas": "Arrivée à 7 h d'une délégation de 12 personnes pour un séminaire, dont un VIP : jeu de rôle filmé puis débriefing."}, {"t": "Serveur / chef de rang", "h": 126, "j": 18, "m": ["RES-01", "RES-02", "RES-03", "RES-04", "HSQ-01", "LAN-03"], "o": "Assurer un service de restaurant et de bar complet et élégant, vendre la carte, respecter l'hygiène et servir la clientèle internationale.", "pub": "serveurs, commis de salle, barmen débutants, jeunes en insertion", "pre": "aucun diplôme exigé, bonne présentation", "org": "6 à 10 participants, en salle et au bar, 75 % de service réel encadré", "cas": "Vendre la carte d'un restaurant partenaire (attiéké-poisson, kedjenou, sauce graine) avec un objectif mesuré de +15 % sur le ticket moyen."}, {"t": "Gouvernante d'étages", "h": 84, "j": 12, "m": ["ETA-02", "ETA-04", "ETA-05", "ETA-06", "MGT-01"], "o": "Organiser, contrôler et animer le service des étages : chambres impeccables, linge maîtrisé, équipe motivée et coûts tenus.", "pub": "premières femmes de chambre, gouvernantes en poste ou en devenir", "pre": "2 ans d'expérience au service des étages", "org": "6 à 10 participants, dans les chambres de l'établissement, 70 % de terrain", "cas": "Inspecter 5 chambres réelles avec la grille CECFP et rédiger le rapport de non-conformités remis à la direction."}, {"t": "Cadre d'exploitation", "h": 133, "j": 19, "m": ["MGT-01", "MGT-03", "GES-04", "GES-06", "COM-05"], "o": "Piloter un établissement ou un service : management des équipes, droit social ivoirien, maîtrise des coûts, tableaux de bord et politique tarifaire.", "pub": "chefs de service, assistants de direction, gérants, futurs directeurs", "pre": "expérience d'encadrement en hôtellerie ou restauration", "org": "6 à 12 participants, 2 jours par mois, travail sur les chiffres réels de l'établissement", "cas": "Diagnostiquer une équipe à forte rotation du personnel et bâtir un plan d'action sur 3 mois."}];
+const REFS=[["Abidjan", "Sofitel Abidjan Hôtel Ivoire · Pullman Abidjan · Seen Hotel · Hôtel Palm Club et Hôtel Capitole (Cocody) · Hôtel Robert et Hôtel Le Vaisseau (II Plateaux) · RAVE Résidences Azito et Korhogo · Groupe hôtelier Danton (Yopougon) · Résidence Niable · Résidence Bergemadi · SOGEREST · Ministère du Tourisme · Côte d'Ivoire Tourisme"], ["Grand-Bassam", "Groupe hôtelier Samandje (Hôtel Golden Palace, Suprême Hôtel, Regent Hotel) · Groupe Sitho (N'sa Hôtel, Mantchan Hôtel) · Maffouet Hôtel · Hôtel La Madrague · Wharf Hôtel · Hôtel de l'Étoile du Sud · Restaurant La Belle Étoile"], ["Assinie", "Family House Hôtel · Abissa Lodge"], ["Adiaké", "Hôtel Chrystal · Hôtel Winston"], ["Jacqueville", "Hôtel Grand Roi"], ["Yamoussoukro", "Groupe hôtelier Danton · Hôtel Résidence Maely · Hôtel Akraya"], ["Man", "Hôtel Beau Séjour · Hôtel Résidence West · Hôtel Les Cascades"], ["Korhogo", "Eden Ivoire · Hôtel Olympe"], ["San-Pédro", "Enotel · Hôtel Nahoui"], ["Daloa", "Hôtel La Grâce"], ["Abengourou", "Complexe hôtelier Les Cocotiers"], ["Agnibilékrou", "Complexe hôtelier Cour des Princes"], ["M'Batto", "Groupe hôtelier Danton"], ["Dabou · Aboisso", "Hôtel Akparo · Hôtel Rocher"], ["Restauration d'entreprise","SAPH, Société Africaine de Plantations d'Hévéas (sites de Bongo et de Toupah)"],
+ ["À l'international", "Togo, Lomé : Ghis Hôtel · Hôtel Pélican<br>Sénégal, Saly : Hôtel Amarillys<br>Mali, Bamako : Complexe Maeva Palace"]];
+(function(){
+  const sel=new Set(); let cf='';
+  const modT=c=>{for(const f of CATALOGUE)for(const m of f.m)if(m[0]===c)return m;return null};
+  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  $('#cat-chips').innerHTML='<button type="button" data-f="" aria-pressed="true">Toutes</button>'+CATALOGUE.map(f=>`<button type="button" data-f="${f.n}" aria-pressed="false">${f.n} · ${esc(f.t.split(/[,&]/)[0].trim())}</button>`).join('');
+  function draw(){
+    const q=norm($('#cat-q').value.trim()); let n=0;
+    $('#cat-list').innerHTML=CATALOGUE.filter(f=>!cf||f.n===cf).map(f=>{
+      const ms=f.m.filter(m=>!q||norm(m[0]+' '+m[1]+' '+f.t).includes(q)); n+=ms.length; if(!ms.length)return '';
+      return `<details class="fil"${q||cf?' open':''}><summary><span class="fn">${f.n}</span><div><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></div><span class="nb">${f.m.length} modules</span></summary><ul class="mods">${ms.map(m=>`<li><input type="checkbox" data-mod="${m[0]}" aria-label="Sélectionner ${esc(m[1])}"${sel.has(m[0])?' checked':''}><code>${m[0]}</code><span class="t">${esc(m[1])}</span><span class="hr">${m[2]} h · ${m[2]/7} j</span></li>`).join('')}</ul></details>`}).join('');
+    $('#cat-empty').hidden=n>0;
+  }
+  function basket(){
+    $('#cat-basket').hidden=!sel.size;
+    const h=[...sel].reduce((a,c)=>a+(modT(c)||[0,0,0])[2],0);
+    $('#cat-count').textContent=sel.size+' module'+(sel.size>1?'s':'')+' sélectionné'+(sel.size>1?'s':'')+' · '+h+' h';
+    const txt='Bonjour, je souhaite recevoir le programme et les conditions pour les modules suivants du catalogue CECFP 2026-2027 :\n'+[...sel].map(c=>'- '+c+' '+modT(c)[1]).join('\n')+'\nÉtablissement : \nNombre de participants : ';
+    $('#cat-send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+  }
+  $('#cat-q').addEventListener('input',draw);
+  $('#cat-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cf=b.dataset.f;$$('#cat-chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  $('#cat-list').addEventListener('change',e=>{const c=e.target.dataset.mod;if(!c)return;e.target.checked?sel.add(c):sel.delete(c);basket()});
+  $('#cat-clear').addEventListener('click',()=>{sel.clear();draw();basket()});
+  draw();
+  $('#cat-parcours').innerHTML=PARCOURS.map((p,i)=>`<article class="pc"><p class="eyebrow">Parcours 0${i+1}</p><h3>${esc(p.t)}</h3><span class="dur">${p.h} h · ${p.j} jours · ${p.m.length} modules</span><p>${esc(p.o)}</p><dl><div><dt>Public : </dt><dd>${esc(p.pub)}</dd></div><div><dt>Prérequis : </dt><dd>${esc(p.pre)}</dd></div><div><dt>Organisation : </dt><dd>${esc(p.org)}</dd></div><div><dt>Modules : </dt><dd>${p.m.join(' · ')}</dd></div></dl><p class="case">Cas pratique : ${esc(p.cas)}</p><a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Bonjour, je souhaite inscrire un ou plusieurs collaborateurs au parcours qualifiant CECFP « '+p.t+' ». Merci de me communiquer les prochaines dates.')}">Inscrire un collaborateur</a></article>`).join('');
+  $('#refs').innerHTML=REFS.map(([v,t],i)=>`<div class="ref${i===REFS.length-1?' intl':''}"><h3>${esc(v)}</h3><p>${t.split('<br>').map(esc).join('<br>')}</p></div>`).join('');
+})();
+
+function route(){
+  const h=curRoute();
+  closeDrawer(); setMeta(h);
+  if(h.startsWith('service-')){show(renderService(h.slice(8))?'service':'expertises');if(wantMice&&$('#devis-mice')){wantMice=false;$('#devis-mice').scrollIntoView()}else window.scrollTo(0,0);return}
+  if(h.startsWith('offre-')){show('offres');jobDetail(h.slice(6),wantForm);wantForm=false;return}
+  if(h.startsWith('entreprises-')){show('entreprises');setTab('ent-tabs',h.slice(12));window.scrollTo(0,0);return}
+  if(h==='preinscription'){show('formations');$('#preinscription').scrollIntoView();return}
+  if(h==='catalogue'){show('formations');$('#catalogue').scrollIntoView();return}
+  if(h==='offres'){$('#job-detail').innerHTML='';jsonLd(null)}
+  show(VIEWS.includes(h)?h:'accueil');window.scrollTo(0,0);
+}
+
+const drawer=$('#drawer');
+function closeDrawer(){drawer.hidden=true;$('#open-menu').setAttribute('aria-expanded','false')}
+$('#open-menu').addEventListener('click',()=>{drawer.hidden=false;$('#open-menu').setAttribute('aria-expanded','true');const a=$('a',drawer);if(a)a.focus()});
+drawer.addEventListener('click',e=>{if(e.target===drawer)closeDrawer()});
+document.addEventListener('click',e=>{
+  const z=e.target.closest('[data-zoom]'); if(z){$('#lb-img').src=z.dataset.zoom;$('#lb-img').alt=($('img',z)||{}).alt||'';$('#lightbox').hidden=false;$('#lb-close').focus();return}
+  if(e.target.closest('a[href^="#"]')) wantForm=!!e.target.closest('[data-postuler]');
+  const s=e.target.closest('[data-subject]'); if(s){const sel=$('#contact-objet');[...sel.options].forEach(o=>{if(o.text===s.dataset.subject)sel.value=o.value})}
+  const d=e.target.closest('[data-devis]'); if(d){const sel=$('#devis-presta');[...sel.options].forEach(o=>{if(o.text===d.dataset.devis)sel.value=o.value})}
+  const t=e.target.closest('[role=tab]'); if(t){setTab(t.parentElement.id,t.dataset.tab)}
+  if(e.target.closest('#search-res a'))$('#search').hidden=true;
+});
+$('#lb-close').addEventListener('click',()=>$('#lightbox').hidden=true);
+$('#lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')$('#lightbox').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#lightbox').hidden=true;$('#gate-modal').hidden=true;$('#search').hidden=true;closeDrawer()}});
+
+const INDEX=()=>[
+  ...SERVICES.map(s=>({h:'#service-'+s.id,t:s.t,d:'Expertise · '+s.r,k:s.t+' '+s.r+' '+s.points.join(' ')})),
+  ...OFFRES.map(o=>({h:'#offre-'+o.id,t:o.titre,d:"Offre d'emploi · "+o.ville,k:o.titre+' '+o.ville+' emploi offre'})),
+  {h:'#catalogue',t:'Catalogue des formations 2026 – 2027',d:'84 modules · 11 filières · 4 parcours',k:'catalogue module filière parcours '+CATALOGUE.map(f=>f.t+' '+f.m.map(m=>m[0]+' '+m[1]).join(' ')).join(' ')},
+  {h:'#formations',t:'Formations hôtelières',d:'Formation qualifiante, CQP, études en France',k:'formation cqp réceptionniste serveur étages économe inscription stage'},
+  {h:'#entreprises',t:'Espace entreprises',d:'Extras, recrutement, devis',k:'extras intérim journaliers recrutement devis entreprise'},
+  {h:'#rendez-vous',t:'Prendre rendez-vous',d:'Rencontrer le cabinet',k:'rendez-vous rdv rencontre'},
+  {h:'#cabinet',t:'Le Cabinet',d:'Histoire, méthode, équipe, engagements',k:'cabinet dati fondateur histoire équipe foptlci amforht fiftha'},
+  {h:'#mediatheque',t:'Médiathèque',d:'Vidéos, photos, affiches, plaquettes',k:'vidéo photo affiche plaquette brochure'},
+  {h:'/lettre/',t:"La Lettre de l'Hôtelier",d:'Tous les numéros de la newsletter du cabinet',k:'lettre newsletter hotelier numero parution'},
+  {h:'#vivier-extras',t:'Devenir extra hôtelier',d:"Inscription au vivier d'extras",k:'extra extras vivier inscription mission journalier devenir'},
+  {h:'#telechargements',t:'Plaquettes et catalogues',d:'Documentation à télécharger',k:'plaquette catalogue brochure télécharger pdf documentation'},
+  {h:'#paiement',t:'Paiement en ligne Wave',d:'Payer le cabinet avec Wave',k:'paiement payer wave frais scolarité inscription facture règlement'},
+  {h:'#faq',t:'Questions fréquentes',d:'Réponses aux questions courantes',k:'faq question'},
+  {h:'#contact',t:'Contact',d:'Téléphone, WhatsApp, e-mail, adresse',k:'contact téléphone adresse whatsapp email'}];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+$('#open-search').addEventListener('click',()=>{$('#search').hidden=false;$('#search-q').value='';$('#search-res').innerHTML='';$('#search-q').focus()});
+$('#search').addEventListener('click',e=>{if(e.target.id==='search')$('#search').hidden=true});
+$('#search-q').addEventListener('input',e=>{
+  const q=norm(e.target.value.trim()); if(!q){$('#search-res').innerHTML='';return}
+  const r=INDEX().filter(i=>norm(i.t+' '+i.k).includes(q)).slice(0,10);
+  $('#search-res').innerHTML=r.length?r.map(i=>`<a href="${i.h}">${esc(i.t)}<small>${esc(i.d)}</small></a>`).join(''):'<p class="note" style="padding:8px">Aucun résultat. Essayez « extras », « formation » ou « audit ».</p>';
+});
+['jq','jt','jv'].forEach(id=>$('#'+id).addEventListener('input',listJobs));
+window.addEventListener('hashchange',route);
+if(HOSTED){window.addEventListener('popstate',route);
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.dataset.jump)return;const r=decodeURIComponent(a.getAttribute('href').slice(1));if(!r)return;e.preventDefault();history.pushState(null,'',toPath(r));route()});}
+function setMeta(r){
+  const T={accueil:"Cabinet CECFP – Tourisme, Hôtellerie & Services | Abidjan",cabinet:"Le Cabinet CECFP | Expertise hôtelière depuis 2011",expertises:"Nos expertises hôtelières | Cabinet CECFP",formations:"Formations hôtellerie à Abidjan : réceptionniste, serveur, étages | CECFP",offres:"Offres d'emploi, stages et extras en hôtellerie | Cabinet CECFP",entreprises:"Espace entreprises : recrutement, extras, devis | CECFP","vivier-extras":"Devenir extra en hôtellerie à Abidjan | Cabinet CECFP",mediatheque:"Médiathèque : photos et vidéos | Cabinet CECFP",actualites:"Actualités | Cabinet CECFP",contact:"Contact | Cabinet CECFP, Abidjan","rendez-vous":"Prendre rendez-vous | Cabinet CECFP",telechargements:"Plaquettes et catalogues | Cabinet CECFP",paiement:"Paiement en ligne | Cabinet CECFP",faq:"Questions fréquentes | Cabinet CECFP",mentions:"Mentions légales | Cabinet CECFP"};
+  let t=T[r];
+  if(!t&&r.startsWith('service-')){const s=SERVICES.find(x=>x.id===r.slice(8));if(s)t=s.t+' | Cabinet CECFP'}
+  if(!t&&r.startsWith('offre-')){const o=OFFRES.find(x=>x.id===r.slice(6));if(o)t=o.titre+' – '+o.ville+' | Emploi CECFP'}
+  document.title=t||T.accueil;
+  let c=document.querySelector('link[rel=canonical]');if(c)c.href=SITE+toPath(r);
+}
+
+async function loadOffres(){if(!EPOD_API)return;try{const r=await fetch(EPOD_API+'/offres');if(r.ok){const d=await r.json();if(Array.isArray(d))OFFRES=d}}catch(e){}}
+
+/* ===== Téléchargements : petit formulaire au premier téléchargement ===== */
+const GATE_KEY='cecfp_docs_acces';
+let gateOK=false, pendingDoc=null; try{gateOK=localStorage.getItem(GATE_KEY)==='1'}catch(e){}
+function renderGate(){
+  $('#gate-list').innerHTML=DOCS.map(d=>`<div class="doc-row"><span class="doc-ico">PDF</span><div><h3>${esc(d.t)}</h3><p>${esc(d.type)} · ${esc(d.pages)} · ${esc(d.d)}</p></div><div class="act"><button class="btn btn-gold" data-dl="${esc(d.id)}">Télécharger</button></div></div>`).join('');
+}
+function openGate(id){
+  const d=DOCS.find(x=>x.id===id); pendingDoc=id;
+  $('#gate-doc').textContent='Document : '+(d?d.t:'')+'. Ce formulaire n\'est demandé qu\'une seule fois.';
+  $('.result',$('#gate-form')).classList.remove('on');
+  $('#gate-modal').hidden=false; $('#gate-form').elements.nom.focus();
+}
+$('#gate-cancel').addEventListener('click',()=>$('#gate-modal').hidden=true);
+$('#gate-modal').addEventListener('click',e=>{if(e.target.id==='gate-modal')$('#gate-modal').hidden=true});
+$('#gate-form').addEventListener('submit',async e=>{
+  e.preventDefault(); const f=e.target, r=$('.result',f);
+  const bad=$$('[required]',f).find(i=>i.type==='checkbox'?!i.checked:!String(i.value).trim());
+  if(bad){r.textContent=bad.type==='checkbox'?"Cochez la case pour continuer.":"Complétez les champs marqués d'un astérisque.";r.classList.add('on');bad.focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.elements.email.value)){r.textContent="Vérifiez l'adresse e-mail.";r.classList.add('on');f.elements.email.focus();return}
+  const fd=new FormData(f); const d=DOCS.find(x=>x.id===pendingDoc); fd.append('document',d?d.t:''); fd.append('source','site web'); fd.append('date_envoi',new Date().toISOString());
+  if(FORM_URL){fd.append('module','telechargements');fd.append('libelle','Demande de documentation');try{await fetch(FORM_URL,{method:'POST',body:fd})}catch(err){}}
+  gateOK=true; try{localStorage.setItem(GATE_KEY,'1')}catch(err){}
+  $('#gate-modal').hidden=true; f.reset(); if(pendingDoc)downloadDoc(pendingDoc);
+});
+async function downloadDoc(id){
+  const d=DOCS.find(x=>x.id===id); if(!d)return;
+  if(!d.fichier){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Bonjour, je souhaite recevoir la plaquette « '+d.t+' » du Cabinet CECFP.'),'_blank','noopener');return}
+  const name=d.fichier.split('/').pop();
+  try{const dl=window.claude?await window.claude.use('downloads'):null;
+    if(dl){const blob=await (await fetch(d.fichier)).blob();await dl.save({filename:name,data:blob});return}}catch(err){}
+  const a=document.createElement('a');a.href=d.fichier;a.target='_blank';a.rel='noopener';a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;e.preventDefault();gateOK?downloadDoc(b.dataset.dl):openGate(b.dataset.dl)});
+/* ===== Assistant de discussion CECFP ===== */
+const CB=(()=>{
+  const el=id=>document.getElementById(id);
+  const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+  const H=(...a)=>a.join('');
+  const go=(r,l)=>`<a class="go" href="#${r}" data-cb-nav${r==='newsletter'?' data-nl-go':''}>${l} →</a>`;
+  const hist=[], convo=[]; let started=false, fails=0, iaOn=false, direct='', busy=false;
+  const IA_URL=HOSTED?'/assistant.php':''; const SID=Math.random().toString(36).slice(2,12);
+  const md=t=>{let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((#[a-z0-9-]+|https:\/\/[^\s)]+)\)/gi,(m,l,u)=>u[0]==='#'?`<a href="${u}" data-cb-nav${u==='#newsletter'?' data-nl-go':''}>${l}</a>`:`<a href="${u}" target="_blank" rel="noopener">${l}</a>`);
+    const out=[];let ul=false;h.split('\n').forEach(l=>{const m=l.match(/^\s*[-•]\s+(.*)/);if(m){if(!ul){out.push('<ul>');ul=true}out.push('<li>'+m[1]+'</li>')}else{if(ul){out.push('</ul>');ul=false}if(l.trim())out.push(l+'<br>')}});if(ul)out.push('</ul>');return out.join('').replace(/(<br>)+$/,'')};
+  const MAIN=["Offres d'emploi","Devenir extra","Formations","Recruter du personnel","Nos services","Séminaires (MICE)","Prendre rendez-vous","Nous trouver"];
+  const offresTxt=()=>{const o=(typeof OFFRES!=='undefined'?OFFRES:[]);if(!o.length)return 'Aucune offre n\'est ouverte en ce moment. Inscrivez-vous à la newsletter pour être prévenu(e) dès la prochaine publication.'+go('newsletter','S\'abonner');
+    const l=o.slice(0,5).map(x=>`<li><a href="#offre-${esc(x.id)}" data-cb-nav>${esc(x.titre)}</a> · ${esc(x.ville||'')}</li>`).join('');
+    return `Nous avons actuellement <b>${o.length} offre(s) ouverte(s)</b>. Les plus récentes :<ul>${l}</ul>Pour postuler, ouvrez l'offre puis remplissez la candidature en ligne avec votre CV à jour.`+go('offres','Voir toutes les offres')};
+  const INTENTS=[
+    {k:['bonjour','bonsoir','salut','hello','bjr','coucou','allo'],r:()=>'Bonjour et bienvenue au Cabinet CECFP ! Dites-moi ce que vous recherchez, ou choisissez un sujet :',c:MAIN},
+    {k:['merci','ok merci','super','parfait','d accord'],r:()=>'Avec plaisir ! Autre chose ? Je reste à votre disposition.',c:['Offres d\'emploi','Formations','Parler à un conseiller']},
+    {k:['extra','extras','journalier','journaliers','job d extra','vivier','groupe whatsapp','interim'],r:()=>H('<b>Devenir extra avec le Cabinet CECFP</b><ul><li>Inscrivez-vous d\'abord sur le site et remplissez le <b>formulaire d\'extra</b> : c\'est obligatoire.</li><li>Vous pouvez ensuite rejoindre le groupe WhatsApp des jobs d\'extras, animer la plateforme et être retenu(e) pour une mission.</li><li>Ne vous présentez jamais sur un site hôtelier sans cette inscription.</li></ul>',go('vivier-extras','M\'inscrire comme extra')),c:['Offres d\'emploi','Formations'],test:t=>/\bextra/.test(t)&&!/(besoin|demande|cherche) (d )?extra|fournir|hotel/.test(t)},
+    {k:['besoin d extras','demande d extras','fournir des extras','personnel temporaire','renfort'],r:()=>H('Nous mettons à disposition des extras (réception, salle, cuisine, housekeeping, banquets), y compris pour des demandes urgentes. Indiquez la période, l\'heure de prise de poste et l\'heure de fin.',go('entreprises','Faire une demande d\'extras')),c:['Recruter du personnel','Parler à un conseiller']},
+    {k:['emploi','offre','offres','job','travail','poste','postuler','candidature','recrute','embauche','cv','chomage','boulot'],r:offresTxt,c:['Devenir extra','Formations','Parler à un conseiller']},
+    {k:['formation','former','formations','apprendre','inscription','inscrire','ecole','diplome','qualifiante','stage','stagiaire','etudiant','receptionniste','serveur','cuisine','housekeeping','gouvernante','economat'],r:()=>H('<b>Formation qualifiante de 6 mois</b> : 3 mois de pratique au cabinet puis 3 mois de stage dans un hôtel partenaire. Métiers : réceptionniste d\'hôtel, serveur professionnel, personnel d\'étages, économe / gestion des stocks.<br><br><b>Dossier :</b> CV, 2 photos, copie de la CNI et du dernier diplôme.<br>Nous formons aussi le personnel des hôtels (catalogue de modules).',go('formations','Voir les formations')),c:['Pré-inscription','Catalogue entreprises','Parler à un conseiller']},
+    {k:['pre inscription','preinscription','m inscrire formation'],r:()=>'La pré-inscription se fait en ligne en quelques minutes. Un conseiller vous rappelle ensuite pour finaliser votre dossier.'+go('formations','Me pré-inscrire'),c:['Formations']},
+    {k:['catalogue','former mon personnel','former mes equipes','formation du personnel','modules'],r:()=>'Notre catalogue couvre l\'accueil, la réception, la restauration, les étages, la qualité, le management et les langues, en intra-entreprise ou au cabinet.'+go('formations','Voir le catalogue'),c:['Recruter du personnel','Demander un devis']},
+    {k:['recruter','recrutement','besoin de personnel','cherche un','cherche une','embaucher','directeur','manager','cdi','cdd','placement','espace entreprise','entreprise','pour mon hotel','pour mon restaurant','pour mon etablissement','pour notre hotel','pour notre restaurant'],r:()=>H('<b>Recrutement & placement</b> : vous remplissez la demande dans l\'Espace entreprises, nous diffusons l\'offre, recevons les candidats en entretien et vous transmettons une <b>shortlist de 4 à 5 profils</b>. CDI, CDD, stages et extras.',go('entreprises','Espace entreprises')),c:['Demander un devis','Parler à un conseiller']},
+    {k:['seminaire','mice','atelier','conference','evenement','congres','salle','business events','team building'],r:()=>H('<b>CECFP MICE & Business Events</b> : nous organisons vos séminaires, ateliers et formations de bout en bout (salles d\'hôtels, hébergement, transport, navettes, visites, évaluation), en Côte d\'Ivoire et dans la sous-région.',go('service-mice','Découvrir l\'offre MICE')),c:['Demander un devis','Prendre rendez-vous']},
+    {k:['audit','redressement','difficulte','rentabilite','controle','client mystere','diagnostic','gestion hoteliere','location gerance','mandat de gestion','gerer mon hotel'],r:()=>H('Nous auditons et redressons les établissements : <b>audit et programme Relance 90 jours</b>, <b>client mystère</b>, <b>gestion hôtelière</b> (location-gérance, mandat de gestion ou accompagnement).',go('expertises','Voir nos expertises')),c:['Prendre rendez-vous','Demander un devis']},
+    {k:['projet','construire','construction','agrement','ouvrir un hotel','financement','etude de faisabilite'],r:()=>'Nous accompagnons les projets hôteliers de la conception à l\'exploitation : étude, dossier d\'agrément, recherche de financement, recrutement et formation des équipes avant ouverture.'+go('service-projets','Projets hôteliers'),c:['Prendre rendez-vous']},
+    {k:['logiciel','hotelium','epod','erp','pms','informatique','serrure','carte','economiseur','camera','videosurveillance','telephonie','savon','savonnette','amenities'],r:()=>H('Nous proposons le logiciel hôtelier <b>HOTELIUM</b> (vente ou location, installation et formation), l\'ERP <b>EPOD</b>, ainsi que serrures à carte, économiseurs d\'énergie, vidéosurveillance, téléphonie et produits d\'accueil (savonnettes).',go('expertises','Voir nos expertises')),c:['Demander un devis','Parler à un conseiller']},
+    {k:['site web','reseaux sociaux','digital','community','facebook','booking','ota','communication'],r:()=>'Nous gérons la communication digitale des hôtels : site web, réseaux sociaux, OTA (Booking, Expedia…), contenus photo et vidéo.'+go('service-digital','Accompagnement digital'),c:['Demander un devis']},
+    {k:['prix','tarif','tarifs','cout','combien','frais','montant','devis','cher'],r:()=>'Nos propositions sont établies <b>sur devis</b>, selon la taille de l\'établissement et la prestation. Laissez-moi vos coordonnées : un conseiller vous recontacte rapidement.',c:['Laisser mes coordonnées','Prendre rendez-vous'],lead:1},
+    {k:['payer','paiement','wave','regler','recu','orange money','mtn'],r:()=>'Vous pouvez payer avec <b>Wave</b> depuis la page Paiement en ligne, puis envoyer la capture du paiement sur WhatsApp au (+225) 07 79 00 68 79 pour recevoir votre reçu.'+go('paiement','Payer en ligne'),c:['Parler à un conseiller']},
+    {k:['rendez vous','rdv','rencontrer','visite','passer au cabinet'],r:()=>'Choisissez votre objet et votre créneau : nous confirmons le rendez-vous rapidement.'+go('rendez-vous','Prendre rendez-vous'),c:['Nous trouver']},
+    {k:['adresse','ou etes vous','localisation','situe','trouver','plan','itineraire','map','maps','gps','angre','ou se trouve','se trouve','ou etes','ou est le cabinet','ou se situe'],r:()=>'Le cabinet est à <b>Cocody Angré 7<sup>e</sup> Tranche</b>, non loin du terrain sportif, Abidjan.<br><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=5.398053,-3.988571" target="_blank" rel="noopener">Itinéraire Google Maps →</a>',c:['Prendre rendez-vous','Nous contacter']},
+    {k:['contact','telephone','numero','appeler','mail','email','joindre','whatsapp'],r:()=>'📞 (+225) 27 35 99 14 88<br>💬 WhatsApp (+225) 07 79 00 68 79<br>✉️ infocecfp.tourisme@gmail.com'+go('contact','Page contact'),c:['Parler à un conseiller','Nous trouver']},
+    {k:['newsletter','abonner','abonnement','etre informe','alerte'],r:()=>'Abonnez-vous gratuitement : offres d\'emploi, rentrées de formation et événements. Gratuit, désabonnement à tout moment.'+go('newsletter','M\'abonner'),c:['Offres d\'emploi']},
+    {k:['fiftha','forum','salon'],r:()=>'Le <b>FIFTHA</b> est le Forum International de la Formation Touristique et Hôtelière, dont le Cabinet CECFP assure le commissariat général. La 2e édition est prévue en 2027 à Yamoussoukro.'+go('actualites','Voir les actualités'),c:['Nous contacter']},
+    {k:['qui etes vous','cabinet','cecfp','presentation','fondateur','directeur','dati','histoire','depuis quand'],r:()=>'Le <b>Cabinet CECFP</b> est un cabinet d\'expertise en tourisme, hôtellerie et restauration, fondé en 2011 à Abidjan par M. Mathieu DATI, Directeur Général. Conseil, audit, gestion, recrutement, formation et digital.'+go('cabinet','Découvrir le cabinet'),c:['Nos services','Formations']},
+    {k:['services','expertises','que faites vous','vos offres','prestations'],r:()=>'Nos expertises : <ul><li>Audit et redressement, client mystère</li><li>Gestion hôtelière</li><li>Recrutement, placement et extras</li><li>Formation</li><li>Séminaires (MICE)</li><li>Projets hôteliers et agrément</li><li>Logiciels et équipements</li><li>Digital</li></ul>'+go('expertises','Toutes nos expertises'),c:['Demander un devis','Prendre rendez-vous']},
+    {k:['conseiller','humain','quelqu un','agent','parler a','appel'],r:()=>direct?'Bien sûr ! Un membre de l\'équipe peut vous répondre en direct : cliquez sur <b>« Discuter en direct »</b>. Vous pouvez aussi lui écrire sur WhatsApp ou laisser vos coordonnées.':'Bien sûr ! Cliquez sur <b>« Parler à un conseiller sur WhatsApp »</b> en bas : notre échange lui sera transmis. Vous pouvez aussi laisser vos coordonnées pour être rappelé(e).',cf:()=>direct?['Discuter en direct','Laisser mes coordonnées']:['Laisser mes coordonnées']},
+    {k:['laisser mes coordonnees','rappel','rappelez moi','me rappeler'],r:()=>'Avec plaisir. Indiquez votre nom, votre numéro et votre demande :',lead:1},
+    {k:['documents','plaquette','brochure','telecharger','pdf'],r:()=>'Nos plaquettes et catalogues sont disponibles en téléchargement.'+go('telechargements','Plaquettes et catalogues'),c:['Nos services']},
+  ];
+  const CHIP={"Offres d'emploi":'offres emploi',"Devenir extra":'devenir extra',"Formations":'formation',"Recruter du personnel":'recruter',"Nos services":'services',"Séminaires (MICE)":'seminaire',"Prendre rendez-vous":'rendez vous',"Nous trouver":'adresse',"Nous contacter":'contact',"Demander un devis":'devis',"Parler à un conseiller":'conseiller',"Laisser mes coordonnées":'laisser mes coordonnees',"Pré-inscription":'pre inscription',"Catalogue entreprises":'catalogue'};
+  const LIVE=()=>{if(!direct)return false;close();if(window.Tawk_API&&Tawk_API.maximize){Tawk_API.showWidget();Tawk_API.maximize();return true}
+    window.Tawk_API=window.Tawk_API||{};window.Tawk_LoadStart=new Date();Tawk_API.onLoad=function(){try{Tawk_API.addEvent('assistant-site',{questions:hist.filter(h=>h.startsWith('Moi')).slice(-4).join(' | ').slice(0,250)})}catch(e){}Tawk_API.maximize()};Tawk_API.onChatMinimized=function(){Tawk_API.hideWidget()};
+    const sc=document.createElement('script');sc.async=true;sc.src='https://embed.tawk.to/'+direct;sc.charset='UTF-8';sc.setAttribute('crossorigin','*');document.head.appendChild(sc);return true};
+  function match(q){const t=' '+norm(q)+' ';let best=null,score=0;
+    INTENTS.forEach(it=>{let sc=0;it.k.forEach(k=>{const n=' '+norm(k)+' ';if(t.includes(n))sc+=n.length;else if(k.length>4&&t.includes(norm(k)))sc+=n.length*.6});if(it.test&&sc&&!it.test(t))sc=0;if(sc>score){score=sc;best=it}});
+    if(best)return best;
+    const w=t.split(' ').filter(x=>x.length>3);let bf=null,bs=0;
+    (typeof FAQ!=='undefined'?FAQ:[]).forEach(([qq,a])=>{const n=norm(qq);const s=w.filter(x=>n.includes(x)).length;if(s>bs){bs=s;bf=a}});
+    if(bf&&bs>=2)return {r:()=>esc(bf),c:['Parler à un conseiller','Nos services']};
+    return null}
+  const body=()=>el('cb-body');
+  const scroll=()=>{const b=body();b.scrollTop=b.scrollHeight};
+  function add(who,html){const d=document.createElement('div');d.className='cb-m '+who;d.innerHTML=html;body().appendChild(d);scroll();const tx=d.innerText||d.textContent;hist.push((who==='me'?'Moi : ':'Assistant : ')+tx.trim().slice(0,200));convo.push({role:who==='me'?'user':'assistant',content:tx.trim().slice(0,600)});updWa()}
+  function chips(list){if(!list||!list.length)return;const d=document.createElement('div');d.className='cb-chips';d.innerHTML=list.map(c=>`<button type="button">${esc(c)}</button>`).join('');body().appendChild(d);scroll()}
+  function lead(){const d=document.createElement('form');d.className='cb-lead';d.dataset.form='chatbot';d.innerHTML='<input name="nom" required placeholder="Nom et prénoms *" autocomplete="name"><input name="telephone" type="tel" required placeholder="Téléphone / WhatsApp *" autocomplete="tel"><input name="email" type="email" placeholder="E-mail (facultatif)" autocomplete="email"><textarea name="message" rows="2" required placeholder="Votre demande *"></textarea><input type="hidden" name="conversation"><button type="submit">Être recontacté(e)</button><div class="result" role="status"></div>';
+    d.elements.conversation.value=hist.slice(-12).join('\n');body().appendChild(d);bindForms(d.parentNode);scroll();d.elements.nom.focus()}
+  function updWa(){const t='Bonjour Cabinet CECFP, je vous écris depuis l\'assistant du site.\n\n'+hist.filter(h=>h.startsWith('Moi')).slice(-5).join('\n');el('cb-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`}
+  async function replyIA(q){busy=true;const ty=document.createElement('div');ty.className='cb-typing';ty.innerHTML='<i></i><i></i><i></i>';body().appendChild(ty);scroll();
+    try{const r=await fetch(IA_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:convo.slice(-10),session:SID})});const j=await r.json();ty.remove();busy=false;
+      if(j.ok&&j.texte){let t=j.texte,c=[];if(t.includes('[[COORDONNEES]]'))c.push('Laisser mes coordonnées');if(t.includes('[[CONSEILLER]]'))c.push(direct?'Discuter en direct':'Parler à un conseiller');t=t.replace(/\[\[(COORDONNEES|CONSEILLER)\]\]/g,'').trim();add('bot',md(t));chips(c);return}
+      if(j.code==='off'||j.code==='erreur')iaOn=false;}catch(e){ty.remove();busy=false}
+    reply(q,true)}
+  function reply(q,local){if(!local&&iaOn&&!busy){convo.length&&convo[convo.length-1].role==='user'||convo.push({role:'user',content:q});return replyIA(q)}const ty=document.createElement('div');ty.className='cb-typing';ty.innerHTML='<i></i><i></i><i></i>';body().appendChild(ty);scroll();
+    const it=match(q);
+    setTimeout(()=>{ty.remove();
+      if(it){fails=0;add('bot',it.r());if(it.lead)lead();chips(it.cf?it.cf():it.c)}
+      else{fails++;add('bot',fails>1?'Je préfère vous mettre en relation avec un conseiller pour vous répondre précisément. Écrivez-lui sur WhatsApp (bouton ci-dessous) ou laissez vos coordonnées.':'Je n\'ai pas bien compris votre demande. Pouvez-vous la reformuler, ou choisir un sujet ?');chips(fails>1?['Laisser mes coordonnées','Parler à un conseiller']:MAIN)}
+    },550+Math.min(900,q.length*12))}
+  function ask(q){q=String(q).trim();if(!q)return;add('me',esc(q));reply(q)}
+  function open(){const c=el('cb');c.hidden=false;el('cb-launch').setAttribute('aria-expanded','true');el('cb-dot').hidden=true;el('cb-hello').hidden=true;try{sessionStorage.setItem('cb_vu','1')}catch(e){}
+    if(!started&&IA_URL){fetch(IA_URL+'?etat').then(r=>r.json()).then(j=>{iaOn=!!j.ia;direct=j.direct||'';const sub=el('cb').querySelector('.cb-head small');if(iaOn)sub.textContent='Assistant IA · réponse immédiate';const lv=el('cb-live');if(direct&&lv)lv.hidden=false}).catch(()=>{})}
+    if(!started){started=true;add('bot','Bonjour 👋 Je suis l\'assistant du <b>Cabinet CECFP</b>. Je vous réponds immédiatement sur nos offres d\'emploi, formations, extras, recrutements et services. Que recherchez-vous ?');chips(MAIN)}
+    if(matchMedia('(min-width:641px)').matches)setTimeout(()=>el('cb-in').focus(),50)}
+  function close(){el('cb').hidden=true;el('cb-launch').setAttribute('aria-expanded','false');el('cb-launch').focus()}
+  function init(){if(!el('cb'))return;
+    el('cb-launch').addEventListener('click',()=>el('cb').hidden?open():close());
+    el('cb').querySelector('.x').addEventListener('click',close);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('cb').hidden)close()});
+    el('cb-live').addEventListener('click',LIVE);
+    el('cb-form').addEventListener('submit',e=>{e.preventDefault();const i=el('cb-in');ask(i.value);i.value=''});
+    body().addEventListener('click',e=>{const b=e.target.closest('.cb-chips button');if(b){const l=b.textContent;b.parentNode.remove();if(l==='Discuter en direct'&&LIVE())return;add('me',esc(l));reply(CHIP[l]||l,true);return}
+      if(e.target.closest('[data-cb-nav]')&&matchMedia('(max-width:640px)').matches)setTimeout(close,50)});
+    const h=el('cb-hello');h.addEventListener('click',e=>{h.hidden=true;if(!e.target.closest('button'))open()});
+    let vu=false;try{vu=sessionStorage.getItem('cb_vu')==='1'}catch(e){}
+    if(!vu)setTimeout(()=>{if(el('cb').hidden&&!(el('nl-pop')&&el('nl-pop').classList.contains('on')))h.hidden=false},6000);
+    updWa()}
+  return {init,open,ask};
+})();
+CB.init();
+renderStatic(); renderGate(); bindForms();
+if(VIVIER_EPOD_URL){$('#vivier-box').innerHTML=`<div class="form">
+  <h3>Rejoignez notre équipe d'extras</h3>
+  <p>Le Cabinet CECFP constitue son vivier d'extras qualifiés pour des missions dans des hôtels, restaurants et lieux événementiels de haut standing, à Abidjan et à l'intérieur du pays.</p>
+  <p><b>Étudiants, stagiaires et professionnels de l'hôtellerie et de la restauration :</b> intervenez en extra auprès de nos hôtels, groupes hôteliers et restaurants partenaires de standing et de renommée nationale.</p>
+  <ul class="ticks"><li><b>Missions en extra :</b> des missions ponctuelles et variées dans des hôtels et restaurants de standing</li><li><b>Formation et recyclage :</b> renforcez vos compétences grâce à nos formations et sessions de recyclage</li><li><b>Opportunités professionnelles :</b> développez votre expérience et élargissez vos perspectives de carrière</li></ul>
+  <h4 style="font-size:1rem;margin-top:6px">Profils recherchés</h4>
+  <ul class="ticks"><li>Réception</li><li>Service en salle, bar et banquets</li><li>Cuisine</li><li>Housekeeping (étages)</li><li>Hôtesses et personnel événementiel</li></ul>
+  <p>Vous êtes disponible, ponctuel(le), soigné(e) et passionné(e) par le service ? Remplissez le formulaire d'inscription avec votre CV à jour.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><button class="zoom" data-zoom="assets/affiche-reseau-extras.jpg" style="padding:0;border:1px solid var(--line)" aria-label="Agrandir l'affiche"><img src="assets/affiche-reseau-extras.jpg" alt="Affiche Intégrez notre réseau d'extras hôteliers" style="width:100%;display:block"></button><button class="zoom" data-zoom="assets/affiche-vivier-extras.jpg" style="padding:0;border:1px solid var(--line)" aria-label="Agrandir l'affiche"><img src="assets/affiche-vivier-extras.jpg" alt="Affiche Recrutement de personnel extra pour les hôtels" style="width:100%;display:block"></button></div>
+  <a class="btn btn-gold" href="${VIVIER_EPOD_URL}" target="_blank" rel="noopener">Remplir le formulaire d'inscription</a>
+  ${waGroupBox()}
+  <p class="note">Seules les candidatures transmises via ce formulaire sont étudiées. Notre équipe vous contacte dès qu'une mission correspond à votre profil et à vos disponibilités.</p>
+  <div class="share">Partager : <a href="https://wa.me/?text=${encodeURIComponent("Le Cabinet CECFP constitue son vivier d'extras hôteliers (réception, salle, bar, cuisine, housekeeping, événementiel). Inscription : "+link("vivier-extras"))}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link('vivier-extras'))}" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(link('vivier-extras'))}" target="_blank" rel="noopener">LinkedIn</a></div>
+</div>`}
+
+loadOffres().then(()=>{fillJobFilters();listJobs();route()});
+</script>
+
+</body>
+</html>
