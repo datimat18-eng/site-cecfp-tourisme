@@ -146,3 +146,4 @@ progress{width:100%;max-width:420px;height:10px;accent-color:var(--vert)}
 .portrait{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:10px}
 .visiteurs{text-align:center;font:700 1.05rem Saira,sans-serif;padding:10px;margin:0}
 .entete .plus details{border:0;padding:0;margin:0;background:none;box-shadow:none}
+.entete .plus summary{list-style:none;font:inherit;padding:0}.entete .plus summary::-webkit-details-marker{display:none}.entete .plus summary::after{content:none}
