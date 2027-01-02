@@ -153,3 +153,7 @@ figure.carte{margin:0;text-align:center}figure .portrait{object-position:35% 20%
 .logos li.petit img{max-width:140px;max-height:112px}.invite{max-width:420px;margin:0 auto;font-size:1.15rem}
 .invite img.duo{display:block;width:100%;height:auto;max-height:none;border-radius:12px}
 .carte+h2,p+h2,form+h2{margin-top:32px}
+.grille video{width:100%;height:auto;border-radius:12px;background:#000;aspect-ratio:9/16}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:760px;margin:0 auto}
+.duo figure{margin:0}
+.duo img{width:100%;max-height:420px !important;height:auto !important;aspect-ratio:auto !important;object-fit:contain;border-radius:12px;display:block}

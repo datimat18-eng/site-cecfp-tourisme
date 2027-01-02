@@ -43,6 +43,9 @@ def videos():
     for i, n in enumerate(sorted(f for f in os.listdir(src) if f.lower().endswith(".mp4") and f.lower() != "accueil.mp4"), 1):
         os.makedirs(os.path.join(OUT, "assets", "photos"), exist_ok=True)
         shutil.copyfile(os.path.join(src, n), os.path.join(OUT, "assets", "photos", f"video-{i:02d}.mp4"))
+        image = os.path.join(ICI, "affiches-videos", n[:-4] + ".jpg")
+        if os.path.isfile(image):
+            shutil.copyfile(image, os.path.join(OUT, "assets", "photos", f"video-{i:02d}.jpg"))
         sorties.append(f"video-{i:02d}.mp4")
     return sorties
 
@@ -380,7 +383,8 @@ def page_bilan(lang, galerie, films):
             for n in galerie) + "</div>", p["t_galerie"])
     if films:
         g += bloc('<div class="grille trois">' + "".join(
-            f'<video controls preload="metadata" playsinline src="{CHEMIN}assets/photos/{n}"></video>' for n in films)
+            f'<figure><video controls preload="none" playsinline poster="{CHEMIN}assets/photos/{n[:-4]}.jpg" src="{CHEMIN}assets/photos/{n}"></video>'
+            f'<figcaption>{p["video_legende"]}</figcaption></figure>' for n in films)
             + "</div>", p["t_videos"])
     # Affiches officielles déjà en ligne sur le site du Cabinet (dossier /assets/).
     affiches = '<div class="grille quatre">' + "".join(
@@ -537,6 +541,53 @@ def coulisses(lang):
     return bloc(f'<div class="galerie">{imgs}</div>{suite}', "La préparation en images" if fr else "Behind the scenes")
 
 
+# Rendez-vous de l'AMFORHT : (titre, lieu et date, [(photo, légende)]), en français puis en anglais.
+SOUVENIRS = [
+    (("Les 50 ans de l'AMFORHT", "50 years of AMFORHT"),
+     ("Colloque du 15 mars 2019 à l'Hôtel de Lassay, Assemblée nationale, Paris.",
+      "Symposium of 15 March 2019 at the Hôtel de Lassay, National Assembly, Paris."),
+     [("amforht50-tribune", "M. Abderrahmane BELGAT, Président de l'AMFORHT, à la tribune.",
+       "Mr Abderrahmane BELGAT, President of AMFORHT, at the lectern."),
+      ("amforht50-drapeaux", "M. Abderrahmane BELGAT et le Commissaire Général du FIFTHA devant les drapeaux.",
+       "Mr Abderrahmane BELGAT and the FIFTHA Commissioner General beside the flags."),
+      ("amforht50-francois", "M. Philippe FRANÇOIS, ancien Président de l'AMFORHT, à la tribune.",
+       "Mr Philippe FRANÇOIS, former President of AMFORHT, at the lectern."),
+      ("amforht50-francois-cg", "M. Philippe FRANÇOIS et le Commissaire Général du FIFTHA.",
+       "Mr Philippe FRANÇOIS and the FIFTHA Commissioner General."),
+      ("amforht50-eleves", "Les élèves d'une école hôtelière réunis devant les drapeaux.",
+       "Hospitality school students gathered in front of the flags.")]),
+    (("EquipHotel Paris 2018", "EquipHotel Paris 2018"),
+     ("Salon EquipHotel, Paris, novembre 2018.", "EquipHotel trade show, Paris, November 2018."),
+     [("equiphotel", "M. Philippe FRANÇOIS et le Commissaire Général du FIFTHA.",
+       "Mr Philippe FRANÇOIS and the FIFTHA Commissioner General.")]),
+    (("L'AMFORHT à l'Institut Lyfe", "AMFORHT at Institut Lyfe"),
+     ("Assemblée générale à l'Institut Lyfe (ex-Institut Paul Bocuse), Lyon.",
+      "General Assembly at Institut Lyfe (formerly Institut Paul Bocuse), Lyon."),
+     [("lyfe-groupe", "Les participants à l'Institut Lyfe.", "Participants at Institut Lyfe."),
+      ("lyfe-cuisine", "L'accueil par les étudiants et les chefs de l'Institut.",
+       "Welcome by the Institute's students and chefs.")]),
+]
+
+
+def souvenirs(lang):
+    import shutil
+    n = 0 if lang == "fr" else 1
+    sortie = ""
+    os.makedirs(os.path.join(OUT, "assets", "portraits"), exist_ok=True)
+    for titre, lieu, photos_ in SOUVENIRS:
+        figs = ""
+        for nom, *legendes in photos_:
+            src = os.path.join(ICI, "portraits", nom + ".jpg")
+            if not os.path.isfile(src):
+                continue
+            shutil.copyfile(src, os.path.join(OUT, "assets", "portraits", nom + ".jpg"))
+            leg = legendes[n]
+            figs += f'<figure><img src="{CHEMIN}assets/portraits/{nom}.jpg" alt="{leg}" loading="lazy"><figcaption>{leg}</figcaption></figure>'
+        if figs:
+            sortie += bloc(f'<p class="centre">{lieu[n]}</p><div class="duo">{figs}</div>', titre[n])
+    return sortie
+
+
 def patronage(lang):
     import shutil
     src = os.path.join(ICI, "portraits", "patronage.jpg")
@@ -634,6 +685,8 @@ def pages_rubriques(lang):
         corps = tete(p["titre"], p["chapo"]) + bloc(cartes(p["points"]))
         if cle == "emploi":
             corps += bloc(liste("emploi", t["medias"]), p["t_offres"], "", "teinte")
+        if cle == "apropos":
+            corps += souvenirs(lang)
         corps += bloc(f'<p class="centre">' + " ".join(a(lang, "inscription", n, "bouton", "?profil=" + v) for n, v in p["boutons"]) + "</p>")
         page(lang, cle, slug, corps)
 
