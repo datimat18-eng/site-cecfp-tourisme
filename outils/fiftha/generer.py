@@ -268,7 +268,7 @@ def accueil(lang):
              + bloc(f'<p class="grand">{h["bref"]}</p>' + cartes(h["pourquoi"], "quatre"), h["t_pourquoi"], h["s_pourquoi"])
              + bloc(cartes(h["publics"], "trois") , h["t_publics"], h["s_publics"], "teinte")
              + bloc(programme(lang) + f'<p class="centre">{a(lang, "programme", h["voir_prog"], "bouton")}</p>', h["t_prog"], h["s_prog"])
-             + invite(lang) + coulisses(lang) + portraits(lang) + bande_logos(lang)
+             + invite(lang) + patronage(lang) + coulisses(lang) + portraits(lang) + bande_logos(lang)
              + (bloc(f'<blockquote><p>{t["mot"]["texte"][2]}</p><footer>{t["mot"]["signataire"]}, {t["mot"]["qualite"]}</footer></blockquote><p class="centre">{a(lang, "mot-du-commissaire-general", t["mot"]["lire"], "bouton")}</p>', t["mot"]["titre"], "", "teinte") if MOT_VALIDE else "")
              + bloc(cartes_articles(lang) + f'<p class="centre">{a(lang, "actualites", h["voir_actu"], "bouton")}</p>', h["t_actu"])
              + bloc('<ol class="frise">' + "".join(f"<li><b>{d}</b><span>{x}</span></li>" for d, x in t["calendrier"]) + "</ol>", h["t_cal"], "", "sombre")
@@ -535,6 +535,22 @@ def coulisses(lang):
     imgs = "".join(f'<img src="{CHEMIN}assets/photos/{n}" alt="{alt}" loading="lazy">' for n in noms)
     suite = f'<p><a href="{lien(lang, "edition-2026")}">{"Toutes les photos" if fr else "All photos"} →</a></p>'
     return bloc(f'<div class="galerie">{imgs}</div>{suite}', "La préparation en images" if fr else "Behind the scenes")
+
+
+def patronage(lang):
+    import shutil
+    src = os.path.join(ICI, "portraits", "patronage.jpg")
+    if not os.path.isfile(src):
+        return ""
+    os.makedirs(os.path.join(OUT, "assets", "portraits"), exist_ok=True)
+    shutil.copyfile(src, os.path.join(OUT, "assets", "portraits", "patronage.jpg"))
+    fr = lang == "fr"
+    legende = ("À l'Hôtel Président de Yamoussoukro : M. Siandou FOFANA, Ministre du Tourisme et des Loisirs, et M. Djibril FOFANA, "
+               "Secrétaire Général de l'AMFORHT, lors des échanges sur le patronage de la première édition du FIFTHA.") if fr else (
+               "At the Hôtel Président in Yamoussoukro: Mr Siandou FOFANA, Minister of Tourism and Leisure, and Mr Djibril FOFANA, "
+               "Secretary General of AMFORHT, discussing patronage of the first FIFTHA.")
+    figure = f'<figure class="carte invite"><img class="duo" src="{CHEMIN}assets/portraits/patronage.jpg" alt="{legende}" loading="lazy"><figcaption>{legende}</figcaption></figure>'
+    return bloc(figure, "Le patronage du Ministère" if fr else "Ministry patronage")
 
 
 def bande_logos(lang):
