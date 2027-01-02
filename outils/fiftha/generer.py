@@ -268,6 +268,7 @@ def accueil(lang):
              + bloc(f'<p class="grand">{h["bref"]}</p>' + cartes(h["pourquoi"], "quatre"), h["t_pourquoi"], h["s_pourquoi"])
              + bloc(cartes(h["publics"], "trois") , h["t_publics"], h["s_publics"], "teinte")
              + bloc(programme(lang) + f'<p class="centre">{a(lang, "programme", h["voir_prog"], "bouton")}</p>', h["t_prog"], h["s_prog"])
+             + (bloc(f'<blockquote><p>{t["mot"]["texte"][2]}</p><footer>{t["mot"]["signataire"]}, {t["mot"]["qualite"]}</footer></blockquote><p class="centre">{a(lang, "mot-du-commissaire-general", t["mot"]["lire"], "bouton")}</p>', t["mot"]["titre"], "", "teinte") if MOT_VALIDE else "")
              + bloc(cartes_articles(lang) + f'<p class="centre">{a(lang, "actualites", h["voir_actu"], "bouton")}</p>', h["t_actu"])
              + bloc('<ol class="frise">' + "".join(f"<li><b>{d}</b><span>{x}</span></li>" for d, x in t["calendrier"]) + "</ol>", h["t_cal"], "", "sombre")
              + bloc(partenaires(lang) + f'<p class="centre">{a(lang, "partenaires", h["voir_part"], "bouton")}</p>', h["t_part"], h["s_part"])
@@ -530,6 +531,15 @@ def pages_rubriques(lang):
     page(lang, "inter", "intervenants", tete(i_["titre"], i_["chapo"]) + bloc(
         f'<div class="grille trois" data-liste="intervenants"><p>{i_["vide"]}</p></div><p class="centre">{a(lang, "inscription", i_["proposer"], "bouton", "?profil=intervenant")}</p>'))
 
+    pj = t["projet"]
+    corps = tete(pj["titre"], pj["chapo"]) + "".join(bloc(cartes(v), titre, "", "teinte" if i % 2 else "") for i, (titre, v) in enumerate(pj["blocs"]))
+    corps += bloc('<p class="centre">' + " ".join(a(lang, s_, n, "bouton") for n, s_ in zip(pj["boutons"], ("programme", "edition-2026", "partenaires"))) + "</p>")
+    page(lang, "projet", "projet-2027", corps)
+    if MOT_VALIDE:
+        mt = t["mot"]
+        page(lang, "mot", "mot-du-commissaire-general", tete(mt["titre"], mt["chapo"]) + bloc(
+            "".join(f"<p>{x}</p>" for x in mt["texte"]) + f'<p><b>{mt["signataire"]}</b><br>{mt["qualite"]}</p>', classe="etroit"))
+
     for cle, slug in (("apropos", "a-propos"), ("invest", "investissement"), ("gastro", "gastronomie"), ("emploi", "emploi-formation")):
         p = t[cle]
         corps = tete(p["titre"], p["chapo"]) + bloc(cartes(p["points"]))
@@ -541,7 +551,7 @@ def pages_rubriques(lang):
 
 # ---------------------------------------------------------------- fichiers annexes
 def annexes():
-    slugs = ["billetterie", "exposition", "b2b", "medias", "intervenants", "a-propos", "investissement", "gastronomie", "emploi-formation", "delegations", "carte", "", "programme", "inscription", "partenaires", "edition-2026", "infos-pratiques", "presse", "jy-serai", "liens", "confidentialite", "actualites"]
+    slugs = ["projet-2027"] + (["mot-du-commissaire-general"] if MOT_VALIDE else []) + ["billetterie", "exposition", "b2b", "medias", "intervenants", "a-propos", "investissement", "gastronomie", "emploi-formation", "delegations", "carte", "", "programme", "inscription", "partenaires", "edition-2026", "infos-pratiques", "presse", "jy-serai", "liens", "confidentialite", "actualites"]
     slugs += ["actualites/" + x["slug"] for x in FR["actu"]["articles"]]
     urls = "".join(
         f'  <url><loc>{url(l, s)}</loc>'

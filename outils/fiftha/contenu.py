@@ -298,4 +298,44 @@ FR["emploi"] = {"titre": "Emploi et formation", "chapo": "Rapprocher les établi
 EN["emploi"] = {"titre": "Jobs and training", "chapo": "Connecting training institutions and recruiters.", "t_offres": "Jobs and internships", "points": [("Recruiters", "Share your needs and meet candidates."), ("Training institutions", "Showcase your programmes."), ("Students and young people", "300 young people expected at the jobs area.")], "boutons": [("Post an opening", "contact"), ("Register a school", "ecole")]}
 FR["confid"]["sections"].append(("Compteur de visiteurs et espace B2B", "Le compteur n'utilise aucun cookie : une empreinte anonyme du jour évite de compter deux fois, puis elle est effacée. Dans l'espace B2B, votre profil n'apparaît que si vous l'avez demandé, et vos messages sont conservés sur nos serveurs."))
 EN["confid"]["sections"].append(("Visitor counter and B2B space", "The counter uses no cookie: an anonymous daily fingerprint avoids double counting, then is erased. In the B2B space your profile is listed only if you choose, and your messages are stored on our servers."))
+# ---------------------------------------------------------------- mot du Commissaire Général
+FR["nav"]["mot"] = "Mot du Commissaire Général"
+EN["nav"]["mot"] = "Commissioner General's welcome"
+FR["meta"]["mot"] = ("Mot du Commissaire Général | FIFTHA 2027", "Le mot de bienvenue de M. DATI Mathieu, Commissaire Général du FIFTHA.")
+EN["meta"]["mot"] = ("Commissioner General's welcome | FIFTHA 2027", "A welcome from Mr DATI Mathieu, FIFTHA Commissioner General.")
+FR["mot"] = {"titre": "Mot du Commissaire Général", "chapo": "Bienvenue au FIFTHA 2027.", "lire": "Lire la suite", "signataire": "M. DATI Mathieu", "qualite": "Commissaire Général du FIFTHA",
+ "texte": ["Mesdames, Messieurs, chers partenaires et amis,",
+  "En mai 2026, à Abidjan, la première édition du FIFTHA a réuni plus de 500 participants de huit pays. Elle a montré qu'écoles, employeurs, financeurs et pouvoirs publics veulent travailler ensemble à la formation touristique et hôtelière. La Déclaration d'Abidjan en porte l'engagement.",
+  "Du 27 au 29 mai 2027, je vous invite à Yamoussoukro pour la deuxième édition, autour d'un thème qui nous ressemble : « La gastronomie et le tourisme culturel africain, leviers de développement et d'identité ».",
+  "Nos cuisines, nos savoir-faire et nos cultures sont une richesse. Ils peuvent devenir des emplois, des entreprises et une fierté partagée, à condition de former celles et ceux qui les feront vivre.",
+  "Venez apprendre, transmettre, recruter, investir et nouer des partenariats. Votre présence fera la réussite de ce rendez-vous.",
+  "À très bientôt à Yamoussoukro."]}
+EN["mot"] = {"titre": "Commissioner General's welcome", "chapo": "Welcome to FIFTHA 2027.", "lire": "Read more", "signataire": "Mr DATI Mathieu", "qualite": "FIFTHA Commissioner General",
+ "texte": ["Ladies and gentlemen, dear partners and friends,",
+  "In May 2026, in Abidjan, the first FIFTHA brought together over 500 delegates from eight countries. It showed that schools, employers, funders and governments want to work together on tourism and hospitality training. The Abidjan Declaration records that commitment.",
+  "From 27 to 29 May 2027, I invite you to Yamoussoukro for the second edition, around a theme that speaks of who we are: “African gastronomy and cultural tourism, drivers of development and identity”.",
+  "Our cuisines, skills and cultures are a treasure. They can become jobs, businesses and shared pride, provided we train the women and men who will keep them alive.",
+  "Come to learn, pass on, recruit, invest and build partnerships. Your presence will make this gathering a success.",
+  "See you soon in Yamoussoukro."]}
+# Le mot reste hors ligne tant que M. DATI ne l'a pas validé : passer à True pour le publier.
+MOT_VALIDE = False
+if MOT_VALIDE:
+    NAV_PLUS.insert(0, ("mot", "mot-du-commissaire-general"))
+# ---------------------------------------------------------------- le projet 2027 (dossier de présentation, parties publiques)
+FR["nav"]["projet"], EN["nav"]["projet"] = "Le projet 2027", "The 2027 project"
+FR["meta"]["projet"] = ("Le projet de la 2ᵉ édition | FIFTHA 2027", "Objectifs, résultats attendus, gouvernance et indicateurs du FIFTHA 2027.")
+EN["meta"]["projet"] = ("The second edition project | FIFTHA 2027", "FIFTHA 2027 goals, expected results, governance and targets.")
+FR["projet"] = {"titre": "Le projet de la 2ᵉ édition", "chapo": "« La gastronomie et le tourisme culturel africain, leviers de développement et d'identité » · 27 au 29 mai 2027, Hôtel Président, Yamoussoukro.",
+ "blocs": [("Nos objectifs", [("Patrimoines", "Valoriser les patrimoines culinaires et culturels africains et les métiers de bouche."), ("Rencontres", "Rapprocher écoles, entreprises, investisseurs et pouvoirs publics."), ("Mobilité", "Développer la mobilité et les certifications internationales."), ("Continuité", "Suivre les quatre recommandations de la Déclaration d'Abidjan 2026.")]),
+  ("Résultats attendus", [("Déclaration de Yamoussoukro", "Sur la gastronomie, le tourisme culturel et la formation."), ("Conventions", "Écoles, entreprises et institutions : alternance, stages, mobilité."), ("Suivi", "Un dispositif permanent de suivi des recommandations."), ("Trophées FIFTHA", "Les lauréats du concours et les pionniers de la formation distingués.")]),
+  ("Gouvernance", [("Orientation", "Board de l'AMFORHT et comité international d'organisation."), ("Pilotage", "Commissariat Général : M. Mathieu DATI. Coordination générale AMFORHT : M. Djibril FOFANA. Appui technique : Cabinet CECFP."), ("Exécution", "Bureau Exécutif Restreint et cinq commissions : programme, partenariats, communication, logistique, gastronomie.")]),
+  ("De 2026 à 2027", [("Participants", "Plus de 500 en 2026, 800 visés."), ("Pays représentés", "8 en 2026, 12 visés."), ("Intervenants", "15 en 2026, 25 visés."), ("Emploi et stages", "300 jeunes attendus à l'espace dédié.")])],
+ "boutons": ["Voir le programme", "Le bilan 2026", "Devenir partenaire"]}
+EN["projet"] = {"titre": "The second edition project", "chapo": "“African gastronomy and cultural tourism, drivers of development and identity” · 27–29 May 2027, Hôtel Président, Yamoussoukro.",
+ "blocs": [("Our goals", [("Heritage", "Promote African culinary and cultural heritage and food professions."), ("Connections", "Bring together schools, companies, investors and governments."), ("Mobility", "Develop international mobility and certifications."), ("Continuity", "Follow up the four recommendations of the 2026 Abidjan Declaration.")]),
+  ("Expected results", [("Yamoussoukro Declaration", "On gastronomy, cultural tourism and training."), ("Agreements", "Schools, companies and institutions: work-study, internships, mobility."), ("Follow-up", "A permanent mechanism for the recommendations."), ("FIFTHA Awards", "Competition winners and training pioneers honoured.")]),
+  ("Governance", [("Direction", "AMFORHT Board and international organising committee."), ("Steering", "General Commissioner: Mr Mathieu DATI. AMFORHT general coordination: Mr Djibril FOFANA. Technical support: Cabinet CECFP."), ("Delivery", "Executive bureau and five committees: programme, partnerships, communication, logistics, gastronomy.")]),
+  ("From 2026 to 2027", [("Delegates", "Over 500 in 2026, 800 targeted."), ("Countries", "8 in 2026, 12 targeted."), ("Speakers", "15 in 2026, 25 targeted."), ("Jobs and internships", "300 young people expected in the dedicated area.")])],
+ "boutons": ["See the programme", "2026 report", "Become a partner"]}
+NAV_PLUS.insert(0, ("projet", "projet-2027"))
 T = {"fr": FR, "en": EN}
