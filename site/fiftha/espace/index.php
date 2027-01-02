@@ -110,7 +110,7 @@ if ($piece === 'certificat' && ($etat[$moi] ?? '') !== 'present') $piece = '';
 $j = '<input type="hidden" name="jeton" value="' . echappe($_SESSION['jeton'] ?? '') . '">';
 $qui = fn(string $r) => echappe(($fiches[$r]['nom'] ?? '?') . (empty($fiches[$r]['organisation']) ? '' : ' · ' . $fiches[$r]['organisation']));
 ?><!DOCTYPE html>
-<html lang="<?= $en ? 'en' : 'fr' ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<html lang="<?= $en ? 'en' : 'fr' ?>" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title><?= $t('Mon espace', 'My space') ?> | FIFTHA 2027</title><link rel="stylesheet" href="../assets/style.css"></head><body>
 <section class="tete"><div class="conteneur"><h1><?= $t('Mon espace et rendez-vous B2B', 'My space and B2B meetings') ?></h1><p><a class="bouton clair petitb" href="../<?= $en ? 'en/' : '' ?>">← <?= $t('Accueil', 'Home') ?></a></p></div></section>
 <section class="bloc"><div class="conteneur">

@@ -145,9 +145,10 @@ def page(lang, cle, slug, corps, extra_ld=None, noindex=False):
                  json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") for x in ld)
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
     doc = f'''<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
