@@ -571,12 +571,20 @@ SOUVENIRS = [
 ]
 
 
-def souvenirs(lang):
+PHOTOS_INVITE = [
+    (("L'invité d'honneur en images", "Our guest of honour in pictures"),
+     ("M. Francesco FRANGIALLI, ancien Secrétaire Général de l'OMT.", "Mr Francesco FRANGIALLI, former UNWTO Secretary-General."),
+     [("frangialli-2019", "Au colloque des 50 ans de l'AMFORHT, Paris, mars 2019.", "At the AMFORHT 50th anniversary symposium, Paris, March 2019."),
+      ("frangialli-2023", "À la tribune, Lyon, novembre 2023.", "At the lectern, Lyon, November 2023.")]),
+]
+
+
+def souvenirs(lang, liste_=None):
     import shutil
     n = 0 if lang == "fr" else 1
     sortie = ""
     os.makedirs(os.path.join(OUT, "assets", "portraits"), exist_ok=True)
-    for titre, lieu, photos_ in SOUVENIRS:
+    for titre, lieu, photos_ in liste_ or SOUVENIRS:
         figs = ""
         for nom, *legendes in photos_:
             src = os.path.join(ICI, "portraits", nom + ".jpg")
@@ -676,7 +684,8 @@ def pages_rubriques(lang):
 
     i_ = t["inter"]
     page(lang, "inter", "intervenants", tete(i_["titre"], i_["chapo"]) + bloc(
-        f'<div class="grille trois" data-liste="intervenants"><p>{i_["vide"]}</p></div><p class="centre">{a(lang, "inscription", i_["proposer"], "bouton", "?profil=intervenant")}</p>'))
+        f'<div class="grille trois" data-liste="intervenants"><p>{i_["vide"]}</p></div><p class="centre">{a(lang, "inscription", i_["proposer"], "bouton", "?profil=intervenant")}</p>')
+         + invite(lang) + souvenirs(lang, PHOTOS_INVITE))
 
     pj = t["projet"]
     corps = tete(pj["titre"], pj["chapo"]) + "".join(bloc(cartes(v), titre, "", "teinte" if i % 2 else "") for i, (titre, v) in enumerate(pj["blocs"]))
