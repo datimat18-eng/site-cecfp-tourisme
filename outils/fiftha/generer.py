@@ -268,7 +268,7 @@ def accueil(lang):
              + bloc(f'<p class="grand">{h["bref"]}</p>' + cartes(h["pourquoi"], "quatre"), h["t_pourquoi"], h["s_pourquoi"])
              + bloc(cartes(h["publics"], "trois") , h["t_publics"], h["s_publics"], "teinte")
              + bloc(programme(lang) + f'<p class="centre">{a(lang, "programme", h["voir_prog"], "bouton")}</p>', h["t_prog"], h["s_prog"])
-             + invite(lang) + portraits(lang) + bande_logos(lang)
+             + invite(lang) + coulisses(lang) + portraits(lang) + bande_logos(lang)
              + (bloc(f'<blockquote><p>{t["mot"]["texte"][2]}</p><footer>{t["mot"]["signataire"]}, {t["mot"]["qualite"]}</footer></blockquote><p class="centre">{a(lang, "mot-du-commissaire-general", t["mot"]["lire"], "bouton")}</p>', t["mot"]["titre"], "", "teinte") if MOT_VALIDE else "")
              + bloc(cartes_articles(lang) + f'<p class="centre">{a(lang, "actualites", h["voir_actu"], "bouton")}</p>', h["t_actu"])
              + bloc('<ol class="frise">' + "".join(f"<li><b>{d}</b><span>{x}</span></li>" for d, x in t["calendrier"]) + "</ol>", h["t_cal"], "", "sombre")
@@ -516,11 +516,25 @@ def invite(lang):
         if os.path.isfile(src):
             os.makedirs(os.path.join(OUT, "assets", "portraits"), exist_ok=True)
             shutil.copyfile(src, os.path.join(OUT, "assets", "portraits", "francesco-frangialli." + ext))
-            photo = f'<img class="portrait" src="{CHEMIN}assets/portraits/francesco-frangialli.{ext}" alt="Francesco FRANGIALLI">'
+            legende = "M. Francesco FRANGIALLI avec le Commissaire Général du FIFTHA" if fr else "Mr Francesco FRANGIALLI with the FIFTHA General Commissioner"
+            photo = f'<img class="duo" src="{CHEMIN}assets/portraits/francesco-frangialli.{ext}" alt="{legende}"><p class="note">{legende}</p>'
             break
     role = "Ancien Secrétaire Général de l'Organisation mondiale du tourisme (OMT)" if fr else "Former Secretary-General of the World Tourism Organization (UNWTO)"
     carte_ = f'<figure class="carte invite">{photo}<figcaption><b>M. Francesco FRANGIALLI</b><br>{role}</figcaption></figure>'
     return bloc(carte_, "Invité d'honneur" if fr else "Guest of honour")
+
+
+def coulisses(lang):
+    """Les trois premières photos de la galerie, pour animer l'accueil."""
+    dossier = os.path.join(OUT, "assets", "photos")
+    noms = sorted(os.listdir(dossier))[:3] if os.path.isdir(dossier) else []
+    if not noms:
+        return ""
+    fr = lang == "fr"
+    alt = "Réunion de préparation avec l'AMFORHT" if fr else "Preparatory meeting with AMFORHT"
+    imgs = "".join(f'<img src="{CHEMIN}assets/photos/{n}" alt="{alt}" loading="lazy">' for n in noms)
+    suite = f'<p><a href="{lien(lang, "edition-2026")}">{"Toutes les photos" if fr else "All photos"} →</a></p>'
+    return bloc(f'<div class="galerie">{imgs}</div>{suite}', "La préparation en images" if fr else "Behind the scenes")
 
 
 def bande_logos(lang):

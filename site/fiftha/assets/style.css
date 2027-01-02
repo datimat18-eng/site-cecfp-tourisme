@@ -151,3 +151,4 @@ progress{width:100%;max-width:420px;height:10px;accent-color:var(--vert)}
 .logos img{max-width:200px;max-height:100px;object-fit:contain}.logos li.fonce{background:var(--nuit)}
 figure.carte{margin:0;text-align:center}figure .portrait{object-position:35% 20%}
 .logos li.petit img{max-width:140px;max-height:112px}.invite{max-width:420px;margin:0 auto;font-size:1.15rem}
+.invite img.duo{display:block;width:100%;height:auto;max-height:none;border-radius:12px}
