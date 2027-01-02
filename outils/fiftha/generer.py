@@ -271,7 +271,7 @@ def accueil(lang):
              + bloc(f'<p class="grand">{h["bref"]}</p>' + cartes(h["pourquoi"], "quatre"), h["t_pourquoi"], h["s_pourquoi"])
              + bloc(cartes(h["publics"], "trois") , h["t_publics"], h["s_publics"], "teinte")
              + bloc(programme(lang) + f'<p class="centre">{a(lang, "programme", h["voir_prog"], "bouton")}</p>', h["t_prog"], h["s_prog"])
-             + invite(lang) + patronage(lang) + coulisses(lang) + portraits(lang) + bande_logos(lang)
+             + invite(lang) + reseau(lang) + patronage(lang) + coulisses(lang) + portraits(lang) + bande_logos(lang)
              + (bloc(f'<blockquote><p>{t["mot"]["texte"][2]}</p><footer>{t["mot"]["signataire"]}, {t["mot"]["qualite"]}</footer></blockquote><p class="centre">{a(lang, "mot-du-commissaire-general", t["mot"]["lire"], "bouton")}</p>', t["mot"]["titre"], "", "teinte") if MOT_VALIDE else "")
              + bloc(cartes_articles(lang) + f'<p class="centre">{a(lang, "actualites", h["voir_actu"], "bouton")}</p>', h["t_actu"])
              + bloc('<ol class="frise">' + "".join(f"<li><b>{d}</b><span>{x}</span></li>" for d, x in t["calendrier"]) + "</ol>", h["t_cal"], "", "sombre")
@@ -533,7 +533,7 @@ def invite(lang):
 def coulisses(lang):
     """Les trois premières photos de la galerie, pour animer l'accueil."""
     dossier = os.path.join(OUT, "assets", "photos")
-    noms = sorted(os.listdir(dossier))[:3] if os.path.isdir(dossier) else []
+    noms = sorted(os.listdir(dossier))[1:4] if os.path.isdir(dossier) else []
     if not noms:
         return ""
     fr = lang == "fr"
@@ -541,6 +541,32 @@ def coulisses(lang):
     imgs = "".join(f'<img src="{CHEMIN}assets/photos/{n}" alt="{alt}" loading="lazy">' for n in noms)
     suite = f'<p><a href="{lien(lang, "edition-2026")}">{"Toutes les photos" if fr else "All photos"} →</a></p>'
     return bloc(f'<div class="galerie">{imgs}</div>{suite}', "La préparation en images" if fr else "Behind the scenes")
+
+
+RESEAU = [
+    ("reseau-1", "Les métiers de demain, aux 50 ans de l'AMFORHT", "Tomorrow's professions, at the AMFORHT 50th anniversary"),
+    ("reseau-2", "La Côte d'Ivoire parmi les nations, Paris", "Côte d'Ivoire among the nations, Paris"),
+    ("reseau-3", "Avec M. Taleb RIFAI, ancien Secrétaire Général de l'OMT", "With Mr Taleb RIFAI, former UNWTO Secretary-General"),
+    ("reseau-4", "L'AMFORHT réunie à l'Institut Lyfe, Lyon", "AMFORHT gathered at Institut Lyfe, Lyon"),
+    ("reseau-5", "À l'assemblée générale de l'AMFORHT", "At the AMFORHT General Assembly"),
+    ("reseau-6", "Rencontres professionnelles à EquipHotel Paris", "Professional meetings at EquipHotel Paris"),
+]
+
+
+def reseau(lang):
+    """Bande d'images de l'accueil : le réseau international du FIFTHA."""
+    import shutil
+    n = 1 if lang == "fr" else 2
+    os.makedirs(os.path.join(OUT, "assets", "portraits"), exist_ok=True)
+    figs = ""
+    for item in RESEAU:
+        src = os.path.join(ICI, "portraits", item[0] + ".jpg")
+        if not os.path.isfile(src):
+            continue
+        shutil.copyfile(src, os.path.join(OUT, "assets", "portraits", item[0] + ".jpg"))
+        figs += (f'<figure><img src="{CHEMIN}assets/portraits/{item[0]}.jpg" alt="{item[n]}" loading="lazy" width="960" height="720">'
+                 f'<figcaption>{item[n]}</figcaption></figure>')
+    return bloc(f'<div class="reseau">{figs}</div>', "Un réseau international" if lang == "fr" else "An international network") if figs else ""
 
 
 # Rendez-vous de l'AMFORHT : (titre, lieu et date, [(photo, légende)]), en français puis en anglais.

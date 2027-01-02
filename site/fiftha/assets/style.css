@@ -157,3 +157,6 @@ figure.carte{margin:0;text-align:center}figure .portrait{object-position:35% 20%
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:760px;margin:0 auto}
 .duo figure{margin:0}
 .duo img{width:100%;max-height:420px !important;height:auto !important;aspect-ratio:auto !important;object-fit:contain;border-radius:12px;display:block}
+.reseau{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.reseau figure{margin:0}
+.reseau img{width:100%;height:auto !important;max-height:none !important;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
