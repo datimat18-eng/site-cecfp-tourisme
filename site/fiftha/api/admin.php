@@ -52,7 +52,7 @@ if ($connecte) {
     }
 }
 $colonnes = ['reference', 'date', 'profil', 'nom', 'email', 'telephone', 'organisation', 'fonction', 'pays', 'ville',
-    'jours', 'niveau', 'media', 'sujet', 'candidats', 'passeport', 'sexe', 'connu', 'pass', 'stand', 'services', 'personnes', 'arrivee', 'vol', 'note', 'whatsapp', 'message', 'image', 'source', 'langue'];
+    'jours', 'niveau', 'categorie', 'media', 'sujet', 'candidats', 'passeport', 'sexe', 'connu', 'pass', 'stand', 'services', 'personnes', 'arrivee', 'vol', 'note', 'whatsapp', 'message', 'image', 'source', 'langue'];
 
 if ($action === 'csv') {
     header('Content-Type: text/csv; charset=utf-8');

@@ -330,6 +330,8 @@ def page_inscription(lang):
 {champ("fonction", f["fonction"], extra='autocomplete="organization-title"')}
 {champ("pays", f["pays"], requis=True, extra='autocomplete="country-name"')}
 {champ("ville", f["ville"], extra='autocomplete="address-level2"')}
+<p class="large note" data-pour="adhesion">{f["adhesion_note"]}</p>
+<label data-pour="adhesion"><span>{f["categorie"]}</span><select name="categorie"><option value="">—</option>{"".join(f'<option value="{e(x)}">{x}</option>' for x in f["categories"])}</select></label>
 <label data-pour="partenaire"><span>{f["niveau"]}</span><select name="niveau"><option value="">—</option>{niveaux}</select></label>
 {champ("media", f["media"], pour="presse")}
 {champ("sujet", f["sujet"], pour="intervenant")}
@@ -369,7 +371,7 @@ def page_partenaires(lang):
     dossier = (f'<p class="centre"><a class="bouton" href="{CHEMIN}assets/kit/dossier-partenariat-{lang}.pdf" download>{p["dossier"]}</a> '
                f'{a(lang, "inscription", p["interet"], "bouton clair", "?profil=partenaire")} '
                f'<a class="bouton clair" href="{CHEMIN}reseau/{"?lang=en" if lang == "en" else ""}">{p["fiches"]}</a></p>')
-    corps = (tete(p["titre"], p["chapo"]) + bande_logos(lang) + bloc(cartes(p["raisons"], "trois") + dossier) + bloc(offres + f'<p class="note">{p["montants"]}</p>', p["t_offres"], "", "teinte")
+    corps = (tete(p["titre"], p["chapo"]) + bande_logos(lang) + adhesion(lang) + bloc(cartes(p["raisons"], "trois") + dossier) + bloc(offres + f'<p class="note">{p["montants"]}</p>', p["t_offres"], "", "teinte")
              + bloc(partenaires(lang), t["accueil"]["t_part"]) + bloc(kit, p["t_kit"], "", "teinte"))
     page(lang, "partenaires", "partenaires", corps)
 
@@ -588,6 +590,11 @@ def souvenirs(lang):
     return sortie
 
 
+def adhesion(lang):
+    p = T[lang]["adhesion"]
+    return bloc(f'<p class="centre">{p["texte"]}</p><p class="centre">{a(lang, "inscription", p["bouton"], "bouton", "?profil=adhesion")}</p>', p["titre"], "", "teinte")
+
+
 def patronage(lang):
     import shutil
     src = os.path.join(ICI, "portraits", "patronage.jpg")
@@ -686,7 +693,7 @@ def pages_rubriques(lang):
         if cle == "emploi":
             corps += bloc(liste("emploi", t["medias"]), p["t_offres"], "", "teinte")
         if cle == "apropos":
-            corps += souvenirs(lang)
+            corps += adhesion(lang) + souvenirs(lang)
         corps += bloc(f'<p class="centre">' + " ".join(a(lang, "inscription", n, "bouton", "?profil=" + v) for n, v in p["boutons"]) + "</p>")
         page(lang, cle, slug, corps)
 
