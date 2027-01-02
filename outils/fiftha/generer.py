@@ -268,7 +268,7 @@ def accueil(lang):
              + bloc(f'<p class="grand">{h["bref"]}</p>' + cartes(h["pourquoi"], "quatre"), h["t_pourquoi"], h["s_pourquoi"])
              + bloc(cartes(h["publics"], "trois") , h["t_publics"], h["s_publics"], "teinte")
              + bloc(programme(lang) + f'<p class="centre">{a(lang, "programme", h["voir_prog"], "bouton")}</p>', h["t_prog"], h["s_prog"])
-             + portraits(lang) + bande_logos(lang)
+             + invite(lang) + portraits(lang) + bande_logos(lang)
              + (bloc(f'<blockquote><p>{t["mot"]["texte"][2]}</p><footer>{t["mot"]["signataire"]}, {t["mot"]["qualite"]}</footer></blockquote><p class="centre">{a(lang, "mot-du-commissaire-general", t["mot"]["lire"], "bouton")}</p>', t["mot"]["titre"], "", "teinte") if MOT_VALIDE else "")
              + bloc(cartes_articles(lang) + f'<p class="centre">{a(lang, "actualites", h["voir_actu"], "bouton")}</p>', h["t_actu"])
              + bloc('<ol class="frise">' + "".join(f"<li><b>{d}</b><span>{x}</span></li>" for d, x in t["calendrier"]) + "</ol>", h["t_cal"], "", "sombre")
@@ -498,14 +498,29 @@ def assistant(lang):
            "defaut": {"texte": p["defaut"], "lien": lien(lang, "inscription", "?profil=contact")}}, ensure_ascii=False))
 
 
-LOGOS = [("AMFORHT", "amforht.webp", ""), ("ONU Tourisme", "onu-tourisme.webp", ""), ("Région Île-de-France", "ile-de-france.svg", ""),
+LOGOS = [("Ministère du Tourisme et des Loisirs de Côte d'Ivoire", "ministere-tourisme.png", "petit"), ("AMFORHT", "amforht.webp", ""), ("ONU Tourisme", "onu-tourisme.webp", ""), ("Région Île-de-France", "ile-de-france.svg", ""),
          ("Université Sorbonne Paris Nord", "sorbonne.png", "fonce")]
 # Photos : déposer le fichier (même nom, .jpg ou .png) dans outils/fiftha/portraits/ pour l'afficher.
 PORTRAITS = [("president-amforht", "M. Abderrahmane BELGAT", "Président de l'AMFORHT", "President of AMFORHT"),
              ("secretaire-general-amforht", "M. Djibril FOFANA", "Secrétaire Général de l'AMFORHT", "Secretary General of AMFORHT"),
              ("ministre-tourisme", "M. Siandou FOFANA", "Ministre du Tourisme et des Loisirs", "Minister of Tourism and Leisure"),
-             ("secretaire-generale-onu-tourisme", "Mme Shaikha AL NUWAIS", "Secrétaire Générale d'ONU Tourisme", "Secretary-General of UN Tourism"),
-             ("francesco-frangialli", "M. Francesco FRANGIALLI", "Ancien Secrétaire Général de l'OMT", "Former UNWTO Secretary-General")]
+             ("secretaire-generale-onu-tourisme", "Mme Shaikha AL NUWAIS", "Secrétaire Générale d'ONU Tourisme", "Secretary-General of UN Tourism")]
+
+
+def invite(lang):
+    import shutil
+    fr = lang == "fr"
+    photo = ""
+    for ext in ("jpg", "png"):
+        src = os.path.join(ICI, "portraits", "francesco-frangialli." + ext)
+        if os.path.isfile(src):
+            os.makedirs(os.path.join(OUT, "assets", "portraits"), exist_ok=True)
+            shutil.copyfile(src, os.path.join(OUT, "assets", "portraits", "francesco-frangialli." + ext))
+            photo = f'<img class="portrait" src="{CHEMIN}assets/portraits/francesco-frangialli.{ext}" alt="Francesco FRANGIALLI">'
+            break
+    role = "Ancien Secrétaire Général de l'Organisation mondiale du tourisme (OMT)" if fr else "Former Secretary-General of the World Tourism Organization (UNWTO)"
+    carte_ = f'<figure class="carte invite">{photo}<figcaption><b>M. Francesco FRANGIALLI</b><br>{role}</figcaption></figure>'
+    return bloc(carte_, "Invité d'honneur" if fr else "Guest of honour")
 
 
 def bande_logos(lang):

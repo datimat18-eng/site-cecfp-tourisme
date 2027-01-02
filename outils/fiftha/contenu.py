@@ -340,4 +340,6 @@ EN["projet"] = {"titre": "The second edition project", "chapo": "“African gast
 NAV_PLUS.insert(0, ("projet", "projet-2027"))
 FR["confid"]["sections"].append(("Assistant IA", "Lorsque l'assistant IA est activé, vos messages sont transmis à Anthropic pour produire la réponse. N'y indiquez pas de données personnelles."))
 EN["confid"]["sections"].append(("AI assistant", "When the AI assistant is on, your messages are sent to Anthropic to produce the answer. Do not include personal data."))
+FR["assistant"]["reponses"].insert(0, ("honneur frangialli", "L'invité d'honneur du FIFTHA 2027 est M. Francesco Frangialli, ancien Secrétaire Général de l'Organisation mondiale du tourisme.", None, ""))
+EN["assistant"]["reponses"].insert(0, ("honour honor frangialli", "The guest of honour of FIFTHA 2027 is Mr Francesco Frangialli, former Secretary-General of the World Tourism Organization.", None, ""))
 T = {"fr": FR, "en": EN}
