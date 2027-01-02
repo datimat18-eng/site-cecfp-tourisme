@@ -30,4 +30,7 @@ automatiquement : toutes les 10 minutes, le serveur Oxahost vient chercher la de
 - Salle des documents `/fiftha/documents/` : depuis l'espace organisateur, « Documents et codes d'accès ». Le PDF est converti en images dans le navigateur ; l'original n'est pas envoyé. Lecture à l'écran, page marquée au nom du lecteur. Une photo de l'écran reste toujours possible.
 - Actualités et revue de presse : à la fin de `outils/fiftha/contenu.py`.
 - Vidéos : déposer des `.mp4` dans `outils/fiftha/photos/`.
+- Plateforme : `admin.php` donne accès au tableau de bord (dont les visiteurs par jour), aux accréditations (badges, certificats, codes personnels B2B), aux intervenants, médias et stands, aux partenaires, sondages et questions.
+- Vidéo d'accueil : déposer `accueil.mp4` dans `outils/fiftha/photos/`.
+- Dossier de partenariat PDF : `node outils/fiftha/dossier.js`.
 - Suivi de l'origine des visites : ajouter `?src=nom` aux liens partagés.

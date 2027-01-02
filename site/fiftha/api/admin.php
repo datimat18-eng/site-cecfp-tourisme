@@ -52,7 +52,7 @@ if ($connecte) {
     }
 }
 $colonnes = ['reference', 'date', 'profil', 'nom', 'email', 'telephone', 'organisation', 'fonction', 'pays', 'ville',
-    'jours', 'niveau', 'media', 'sujet', 'candidats', 'passeport', 'sexe', 'connu', 'message', 'image', 'source', 'langue'];
+    'jours', 'niveau', 'media', 'sujet', 'candidats', 'passeport', 'sexe', 'connu', 'pass', 'stand', 'services', 'personnes', 'arrivee', 'vol', 'note', 'whatsapp', 'message', 'image', 'source', 'langue'];
 
 if ($action === 'csv') {
     header('Content-Type: text/csv; charset=utf-8');
@@ -78,7 +78,7 @@ if ($action === 'csv') {
   $compte = fn(string $c) => array_count_values(array_map(fn($f) => (string)(($f[$c] ?? '') ?: 'direct'), $fiches)); ?>
   <form method="post"><input type="hidden" name="jeton" value="<?= $e($jeton) ?>">
     <button class="bouton" name="action" value="csv">Télécharger pour Excel</button>
-    <a class="bouton" href="docs-admin.php">Documents et codes d'accès</a>
+    <a class="bouton" href="pilotage.php">Tableau de bord</a> <a class="bouton" href="accreditations.php">Accréditations</a> <a class="bouton" href="contenus.php">Intervenants, médias, stands</a> <a class="bouton" href="animation.php">Partenaires et direct</a> <a class="bouton" href="docs-admin.php">Documents et codes d'accès</a>
     <button class="bouton clair" name="action" value="sortir">Se déconnecter</button></form>
   <h2><?= count($fiches) ?> demande(s)</h2>
   <?php foreach (['profil' => 'Par profil', 'pays' => 'Par pays', 'source' => 'Par origine'] as $c => $titre): ?>

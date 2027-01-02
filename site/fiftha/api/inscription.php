@@ -5,10 +5,10 @@ require __DIR__ . '/commun.php';
 
 const DESTINATAIRE = 'info.fiftha@gmail.com';
 const EXPEDITEUR = 'no-reply@cecfp-tourisme.com';
-const PROFILS = ['participant', 'ecole', 'partenaire', 'exposant', 'intervenant', 'presse', 'invitation', 'contact', 'lettre'];
+const PROFILS = ['participant', 'ecole', 'partenaire', 'exposant', 'intervenant', 'presse', 'invitation', 'contact', 'lettre', 'delegation', 'transfert', 'audience', 'satisfaction'];
 const CHAMPS = ['nom' => 100, 'email' => 150, 'telephone' => 40, 'organisation' => 150, 'fonction' => 100,
     'pays' => 60, 'ville' => 60, 'niveau' => 40, 'media' => 100, 'sujet' => 150, 'candidats' => 3,
-    'passeport' => 100, 'sexe' => 10, 'connu' => 60, 'message' => 2000, 'source' => 40];
+    'passeport' => 100, 'sexe' => 10, 'connu' => 60, 'pass' => 20, 'stand' => 3, 'personnes' => 3, 'arrivee' => 16, 'vol' => 40, 'note' => 2, 'message' => 2000, 'source' => 40];
 
 $json = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
 $en = ($_POST['lang'] ?? '') === 'en';
@@ -57,14 +57,16 @@ if (!in_array($profil, PROFILS, true)
     || ($_POST['consentement'] ?? '') !== 'oui'
     || $d['nom'] === ''
     || !filter_var($d['email'], FILTER_VALIDATE_EMAIL)
-    || ($profil !== 'lettre' && ($d['telephone'] === '' || $d['pays'] === ''))) {
+    || (!in_array($profil, ['lettre', 'satisfaction'], true) && ($d['telephone'] === '' || $d['pays'] === ''))) {
     repondre(422, ['ok' => false]);
 }
 if (!limite('inscription', 10)) repondre(429, ['ok' => false]);
 
 $jours = array_values(array_intersect((array)($_POST['jours'] ?? []), ['27', '28', '29']));
+$services = array_intersect((array)($_POST['services'] ?? []), ['mobilier', 'electricite', 'internet', 'decoration']);
 $fiche = ['reference' => $reference, 'date' => gmdate('c'), 'profil' => $profil, 'langue' => $en ? 'en' : 'fr'] + $d
-    + ['jours' => implode(' ', $jours), 'image' => ($_POST['image'] ?? '') === 'oui' ? 'oui' : 'non'];
+    + ['services' => implode(' ', $services), 'jours' => implode(' ', $jours), 'image' => ($_POST['image'] ?? '') === 'oui' ? 'oui' : 'non',
+        'whatsapp' => ($_POST['whatsapp'] ?? '') === 'oui' ? 'oui' : 'non'];
 
 $ligne = json_encode($fiche, JSON_UNESCAPED_UNICODE) . "\n";
 if (file_put_contents(dossier_donnees() . '/inscriptions.jsonl', $ligne, FILE_APPEND | LOCK_EX) === false) {

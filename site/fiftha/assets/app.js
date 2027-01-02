@@ -38,11 +38,15 @@
     }
     const profil = form.elements.profil;
     if (profil && profil.tagName === "SELECT") {
-      const choisir = () => $$("[data-pour]", form).forEach((el) => { el.hidden = el.dataset.pour !== profil.value; });
+      const choisir = () => $$("[data-pour]", form).forEach((el) => { el.hidden = !el.dataset.pour.split(" ").includes(profil.value); });
       const voulu = params.get("profil");
       if (voulu && [...profil.options].some((o) => o.value === voulu)) profil.value = voulu;
       const niveau = params.get("niveau");
       if (niveau && form.elements.niveau) form.elements.niveau.value = niveau;
+      ["pass", "stand"].forEach((n) => {
+        const champ = form.elements[n], v = params.get(n);
+        if (champ && v && [...champ.options].some((o) => o.value === v)) champ.value = v;
+      });
       profil.addEventListener("change", choisir);
       choisir();
     }
@@ -138,4 +142,103 @@
       });
     }
   }
+})();
+
+// Application installable et assistant (réponses préparées, sans envoi de données).
+(() => {
+  "use strict";
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/fiftha/sw.js").catch(() => {});
+  const lang = document.documentElement.lang === "en" ? "en" : "fr";
+  const norme = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const el = (tag, attrs, ...enfants) => {
+    const n = Object.assign(document.createElement(tag), attrs);
+    n.append(...enfants);
+    return n;
+  };
+  let base = null;
+  const ouvrir = el("button", { type: "button", className: "aide-bouton", textContent: lang === "en" ? "Ask FIFTHA" : "Assistant FIFTHA" });
+  const fil = el("div", { className: "aide-fil", role: "log" });
+  const saisie = el("input", { type: "text", maxLength: 150, ariaLabel: lang === "en" ? "Your question" : "Votre question" });
+  const form = el("form", {}, saisie, el("button", { className: "bouton petitb", textContent: "OK" }));
+  const fermer = el("button", { type: "button", className: "aide-fermer", textContent: "×", ariaLabel: lang === "en" ? "Close" : "Fermer" });
+  const boite = el("div", { className: "aide", hidden: true }, fermer, fil, form);
+  const repondre = (q) => {
+    const mots = norme(q).split(/\W+/).filter((m) => m.length > 2);
+    let meilleur = null, score = 0;
+    for (const r of base.reponses) {
+      const s = r.mots.filter((m) => mots.some((x) => x.startsWith(m))).length;
+      if (s > score) { score = s; meilleur = r; }
+    }
+    const r = meilleur || base.defaut;
+    const p = el("p", { className: "aide-r", textContent: r.texte + " " });
+    if (r.lien) p.append(el("a", { href: r.lien, textContent: "→" }));
+    fil.append(p);
+    fil.scrollTop = fil.scrollHeight;
+  };
+  ouvrir.addEventListener("click", async () => {
+    if (!base) {
+      base = await (await fetch(`/fiftha/assets/assistant-${lang}.json`)).json();
+      fil.append(el("p", { className: "aide-r", textContent: base.bonjour }));
+    }
+    boite.hidden = !boite.hidden;
+    if (!boite.hidden) saisie.focus();
+  });
+  fermer.addEventListener("click", () => { boite.hidden = true; });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = saisie.value.trim();
+    if (!q) return;
+    fil.append(el("p", { className: "aide-q", textContent: q }));
+    saisie.value = "";
+    repondre(q);
+  });
+  document.body.append(ouvrir, boite);
+})();
+
+// Listes publiées par l'organisateur (médias, offres, intervenants, stands). Insertion en texte seul.
+(() => {
+  "use strict";
+  const zones = document.querySelectorAll("[data-liste]");
+  const el = (tag, props, ...enfants) => {
+    const n = Object.assign(document.createElement(tag), props);
+    n.append(...enfants.filter(Boolean));
+    return n;
+  };
+  zones.forEach(async (zone) => {
+    const type = zone.dataset.liste;
+    let donnees;
+    try { donnees = await (await fetch(`/fiftha/api/public.php?q=${type}`)).json(); } catch { return; }
+    if (type === "stands") {
+      donnees.forEach((n) => {
+        const s = zone.querySelector(`[data-stand="${Number(n)}"]`);
+        if (s) { s.classList.add("pris"); s.removeAttribute("href"); }
+      });
+      return;
+    }
+    const cats = (zone.dataset.cat || "").split(" ").filter(Boolean);
+    if (cats.length) donnees = donnees.filter((x) => cats.includes(x.categorie));
+    if (!donnees.length) return;
+    const noms = JSON.parse(zone.dataset.noms || "{}");
+    zone.replaceChildren(...donnees.map((x) => type === "intervenants"
+      ? el("article", { className: "carte" },
+          x.photo && el("img", { className: "portrait", src: `/fiftha/api/public.php?photo=${x.id}`, alt: x.nom }),
+          el("h3", { textContent: x.nom }), el("p", { className: "sur", textContent: x.fonction }), el("p", { textContent: x.bio }))
+      : el("article", { className: "carte" },
+          el("p", { className: "sur", textContent: `${noms[x.categorie] || ""} · ${x.date}` }), el("h3", { textContent: x.titre }),
+          el("p", { textContent: x.texte }),
+          x.lien && /^https:\/\//.test(x.lien) && el("a", { className: "bouton petitb", href: x.lien, target: "_blank", rel: "noopener noreferrer", textContent: zone.dataset.ouvrir }))));
+  });
+})();
+
+// Compteur de visiteurs (réel, sans cookie).
+(() => {
+  "use strict";
+  fetch("/fiftha/api/visite.php", { method: "POST" }).then((r) => r.json()).then((v) => {
+    const en = document.documentElement.lang === "en";
+    const n = (x) => Number(x).toLocaleString(en ? "en-GB" : "fr-FR");
+    const p = Object.assign(document.createElement("p"), { className: "visiteurs", textContent: en
+      ? `Visitors today: ${n(v.aujourdhui)} · Total: ${n(v.total)}`
+      : `Visiteurs aujourd'hui : ${n(v.aujourdhui)} · Total : ${n(v.total)}` });
+    (document.querySelector("footer") || document.body).append(p);
+  }).catch(() => {});
 })();

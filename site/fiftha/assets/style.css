@@ -125,3 +125,24 @@ video{width:100%;border-radius:12px;background:#000}
 .floute .lecteur{filter:blur(18px)}
 .fichiers{list-style:none;padding:0;display:grid;gap:12px}.fichiers li{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--trait);border-radius:12px;padding:16px}
 @media print{.lecteur,.feuille{display:none!important}}
+progress{width:100%;max-width:420px;height:10px;accent-color:var(--vert)}
+.logo-part{max-height:90px;display:block;margin-bottom:12px}
+.fichiers form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.piece{margin:auto;text-align:center;border:3px solid var(--nuit);border-bottom:14px solid var(--orange);border-radius:18px;padding:28px}
+.piece img{display:block;margin:0 auto 12px}.piece [data-qr] img{margin:auto}
+.badge.piece{max-width:360px}.certificat{max-width:900px;font-size:1.2rem}.signature{margin-top:90px}
+.aide-bouton{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--nuit);color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 18px;font:700 .95rem Saira,sans-serif;cursor:pointer;box-shadow:0 8px 24px #0005}
+.aide{position:fixed;right:16px;bottom:72px;z-index:41;width:min(360px,100vw - 32px);background:#fff;border:1px solid var(--trait);border-radius:16px;box-shadow:0 16px 48px #0004;padding:12px}
+.aide-fil{height:260px;overflow:auto;font-size:.95rem}.aide-q{text-align:right;font-weight:700}.aide-r{background:var(--creme);border-radius:12px;padding:8px 12px}
+.aide form{display:flex;gap:8px}.aide input{flex:1;font:inherit;padding:8px 10px;border:1px solid #b9c4ca;border-radius:10px}
+.aide-fermer{float:right;border:0;background:none;font-size:1.4rem;cursor:pointer}
+@media (max-width:620px){.aide-bouton{bottom:76px}.aide{bottom:130px}}
+@media print{.tete,.note,.aide,.aide-bouton{display:none!important}.bloc{padding:0}}
+.plus{position:relative}.plus summary{cursor:pointer;font-weight:600}.plus ul{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--trait);border-radius:12px;box-shadow:0 12px 30px #0003;padding:10px;display:grid;gap:8px;min-width:230px;list-style:none;z-index:30}
+@media (max-width:1180px){.plus ul{position:static;box-shadow:none}}
+.plan{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:16px 0}.plan a{display:block;text-align:center;padding:12px 0;border:2px solid var(--vert);border-radius:8px;text-decoration:none;font-weight:700}
+.plan a.pris{background:#c9d1d6;border-color:#c9d1d6;color:#55636b;text-decoration:line-through}
+@media (max-width:620px){.plan{grid-template-columns:repeat(6,1fr)}}
+.portrait{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:10px}
+.visiteurs{text-align:center;font:700 1.05rem Saira,sans-serif;padding:10px;margin:0}
+.entete .plus details{border:0;padding:0;margin:0;background:none;box-shadow:none}

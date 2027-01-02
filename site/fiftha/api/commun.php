@@ -108,3 +108,58 @@ function lecteur(): ?array {
     $c = codes()[$h] ?? null;
     return ($c && $c['expire'] >= gmdate('Y-m-d')) ? $c : null;
 }
+
+// ---------------------------------------------------------------- petit stockage et pages privées
+function lire(string $nom): array {
+    return json_decode((string)@file_get_contents(dossier_donnees() . "/$nom.json"), true) ?: [];
+}
+
+// Lecture puis écriture sous verrou : deux personnes ne s'écrasent pas.
+function modifier(string $nom, callable $f): void {
+    $h = fopen(dossier_donnees() . "/$nom.json", 'c+');
+    flock($h, LOCK_EX);
+    $d = $f(json_decode((string)stream_get_contents($h), true) ?: []);
+    ftruncate($h, 0);
+    rewind($h);
+    fwrite($h, json_encode($d, JSON_UNESCAPED_UNICODE));
+    fclose($h);
+}
+
+function inscriptions(): array {
+    $l = [];
+    foreach (@file(dossier_donnees() . '/inscriptions.jsonl', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $x) {
+        if ($f = json_decode($x, true)) $l[] = $f;
+    }
+    return $l;
+}
+
+function texte(string $k, int $max = 200): string {
+    $v = $_POST[$k] ?? '';
+    return is_string($v) && mb_check_encoding($v, 'UTF-8') ? mb_substr(trim(preg_replace('/[\p{C}]+/u', ' ', $v)), 0, $max) : '';
+}
+
+// Réservé à l'organisateur connecté ; renvoie le jeton et vérifie tout envoi de formulaire.
+function exiger_admin(): string {
+    entetes_prives("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'self'");
+    ouvrir_session('fiftha_admin');
+    if (empty($_SESSION['ok'])) {
+        header('Location: admin.php', true, 303);
+        exit;
+    }
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && (!meme_origine() || !hash_equals($_SESSION['jeton'], (string)($_POST['jeton'] ?? '')))) {
+        http_response_code(403);
+        exit;
+    }
+    return $_SESSION['jeton'];
+}
+
+function haut(string $titre, string $retour = 'admin.php'): void {
+    echo '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        . '<title>' . echappe($titre) . ' | FIFTHA</title><link rel="stylesheet" href="../assets/style.css"></head><body>'
+        . '<section class="tete"><div class="conteneur"><h1>' . echappe($titre) . '</h1><p><a class="bouton clair petitb" href="' . $retour . '">← Retour</a></p></div></section>'
+        . '<section class="bloc"><div class="conteneur">';
+}
+
+function bas(): void {
+    echo '</div></section></body></html>';
+}
