@@ -2,7 +2,7 @@
 // Espace personnel des accrédités : badge, annuaire professionnel, rendez-vous B2B et messages.
 declare(strict_types=1);
 require __DIR__ . '/../api/commun.php';
-entetes_prives("default-src 'none'; style-src 'self'; font-src 'self'; form-action 'self'");
+entetes_prives("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'self'");
 ouvrir_session('fiftha_espace');
 $en = ($_GET['lang'] ?? '') === 'en';
 $t = fn(string $fr, string $an) => $en ? $an : $fr;
@@ -83,6 +83,30 @@ if ($moi !== '' && $_SERVER['REQUEST_METHOD'] === 'POST' && hash_equals($_SESSIO
     }
     $aller();
 }
+// Agenda personnel à ajouter au calendrier du téléphone.
+if ($moi !== '' && isset($_GET['agenda'])) {
+    $ics = fn($s) => str_replace(['\\', ';', ',', "\r", "\n"], ['\\\\', '\\;', '\\,', '', '\\n'], (string)$s);
+    $l = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FIFTHA//2027//FR'];
+    $ev = function (string $uid, string $debut, string $fin, string $titre, string $lieu) use (&$l, $ics) {
+        array_push($l, 'BEGIN:VEVENT', "UID:$uid@cecfp-tourisme.com", 'DTSTAMP:' . gmdate('Ymd\THis\Z'), "DTSTART:$debut", "DTEND:$fin", 'SUMMARY:' . $ics($titre), 'LOCATION:' . $ics($lieu), 'END:VEVENT');
+    };
+    foreach (array_filter(explode(' ', $fiches[$moi]['jours'] ?? '')) as $jour)
+        $ev("jour$jour-$moi", "202705{$jour}T090000Z", "202705{$jour}T180000Z", 'FIFTHA 2027', 'Hôtel Président, Yamoussoukro');
+    foreach (lire('rendezvous') as $id => $x) {
+        if ($x['statut'] !== 'accepte' || ($x['de'] !== $moi && $x['a'] !== $moi)) continue;
+        [$date, $h] = explode(' ', $x['creneau']);
+        $d = '202705' . substr($date, 0, 2) . 'T' . str_replace(':', '', $h);
+        $autre = $fiches[$x['de'] === $moi ? $x['a'] : $x['de']]['nom'] ?? '';
+        $ev("rdv-$id", $d . '00Z', substr($d, 0, 11) . '4500Z', "B2B : $autre", 'Table ' . (int)$x['table'] . ', Business Center FIFTHA');
+    }
+    $l[] = 'END:VCALENDAR';
+    header('Content-Type: text/calendar; charset=utf-8');
+    header('Content-Disposition: attachment; filename="mon-agenda-fiftha.ics"');
+    echo implode("\r\n", $l) . "\r\n";
+    exit;
+}
+$piece = $moi !== '' && is_string($_GET['piece'] ?? null) ? $_GET['piece'] : '';
+if ($piece === 'certificat' && ($etat[$moi] ?? '') !== 'present') $piece = '';
 $j = '<input type="hidden" name="jeton" value="' . echappe($_SESSION['jeton'] ?? '') . '">';
 $qui = fn(string $r) => echappe(($fiches[$r]['nom'] ?? '?') . (empty($fiches[$r]['organisation']) ? '' : ' · ' . $fiches[$r]['organisation']));
 ?><!DOCTYPE html>
@@ -93,9 +117,30 @@ $qui = fn(string $r) => echappe(($fiches[$r]['nom'] ?? '?') . (empty($fiches[$r]
 <?php if ($moi === ''): ?>
   <form class="formulaire ligne" method="post" action="<?= $ici ?>"><label><span><?= $t('Votre code personnel', 'Your personal code') ?></span><input type="text" name="code" required maxlength="20" autocomplete="off"></label><button class="bouton"><?= $t('Entrer', 'Enter') ?></button><p class="retour ko"><?= echappe($erreur) ?></p></form>
   <p class="note"><?= $t('Le code vous est remis après validation de votre inscription.', 'You receive the code once your registration is approved.') ?></p>
+<?php elseif ($piece === 'billet' || $piece === 'certificat'): $f = $fiches[$moi]; ?>
+  <div class="piece <?= $piece === 'billet' ? 'badge' : 'certificat' ?>">
+    <img src="../assets/img/logo.png" alt="FIFTHA" width="150" height="158">
+    <?php if ($piece === 'billet'): ?>
+      <p class="sur"><?= echappe(($f['pass'] ?? '') !== '' ? 'Pass ' . $f['pass'] : $f['profil']) ?></p><h2><?= echappe($f['nom']) ?></h2><p><?= echappe($f['organisation'] ?? '') ?><br><?= echappe($f['pays'] ?? '') ?></p>
+      <div data-qr="<?= echappe($moi) ?>"></div><p><?= echappe($moi) ?> · 27 – 29/05/2027 · Yamoussoukro</p>
+    <?php else: ?>
+      <p class="sur"><?= $t('Certificat de participation', 'Certificate of attendance') ?></p><h2><?= echappe($f['nom']) ?></h2>
+      <p><?= $t('a participé au FIFTHA 2027, Forum International de la Formation Touristique et Hôtelière en Afrique, tenu du 27 au 29 mai 2027 à Yamoussoukro (Côte d’Ivoire).', 'attended FIFTHA 2027, the International Forum on Tourism and Hospitality Training in Africa, held from 27 to 29 May 2027 in Yamoussoukro (Côte d’Ivoire).') ?></p>
+      <p class="signature"><?= $t('Le Commissaire Général', 'The General Commissioner') ?><br><small><?= $t('(signature et cachet manuscrits)', '(handwritten signature and stamp)') ?></small></p><p><small>N° <?= echappe($moi) ?></small></p>
+    <?php endif; ?>
+  </div>
+  <p class="note"><a href="<?= $ici ?>">← <?= $t('Mon espace', 'My space') ?></a> · <?= $t('Pour imprimer ou enregistrer en PDF : menu « Imprimer » du navigateur.', 'To print or save as PDF: use your browser’s Print menu.') ?></p>
 <?php else: $p = $annuaire[$moi] ?? null; $rdv = lire('rendezvous'); ?>
   <h2><?= $qui($moi) ?></h2><p><?= $t('Accréditation validée', 'Accreditation approved') ?> · <?= echappe($moi) ?></p>
   <form method="post" action="<?= $ici ?>"><?= $j ?><button class="bouton clair petitb" name="action" value="sortir"><?= $t('Se déconnecter', 'Log out') ?></button></form>
+  <?php $annonces = array_reverse(lire('annonces')); if ($annonces): ?>
+  <h2><?= $t('Annonces du forum', 'Forum announcements') ?></h2>
+  <?php foreach (array_slice($annonces, 0, 5) as $n) echo '<div class="carte"><h3>' . echappe($n['sujet']) . '</h3><p>' . nl2br(echappe($n['message'])) . '</p></div>'; endif; ?>
+  <h2><?= $t('Mon billet et mes documents', 'My ticket and documents') ?></h2>
+  <p><a class="bouton petitb" href="?<?= $en ? 'lang=en&amp;' : '' ?>piece=billet"><?= $t('Mon billet (QR code)', 'My ticket (QR code)') ?></a>
+  <a class="bouton clair petitb" href="?agenda=1"><?= $t('Mon agenda (calendrier)', 'My agenda (calendar)') ?></a>
+  <?php if (($etat[$moi] ?? '') === 'present'): ?><a class="bouton clair petitb" href="?<?= $en ? 'lang=en&amp;' : '' ?>piece=certificat"><?= $t('Mon certificat', 'My certificate') ?></a>
+  <?php else: ?><br><small><?= $t('Le certificat apparaît ici après enregistrement de votre présence.', 'Your certificate appears here once your attendance is recorded.') ?></small><?php endif; ?></p>
   <h2><?= $t('Mon profil professionnel', 'My business profile') ?></h2>
   <form class="formulaire" method="post" action="<?= $ici ?>"><?= $j ?>
     <label class="large"><span><?= $t('Secteur', 'Sector') ?></span><input type="text" name="secteur" maxlength="80" value="<?= echappe($p['secteur'] ?? '') ?>"></label>
@@ -127,4 +172,4 @@ $qui = fn(string $r) => echappe(($fiches[$r]['nom'] ?? '?') . (empty($fiches[$r]
     <?php endforeach; ?></div>
   <?php endif; ?>
 <?php endif; ?>
-</div></section></body></html>
+</div></section><?php if ($piece === 'billet'): ?><script src="../assets/vendor/qrcode.js"></script><script src="../assets/outils.js"></script><?php endif; ?></body></html>

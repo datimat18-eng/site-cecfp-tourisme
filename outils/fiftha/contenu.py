@@ -342,4 +342,6 @@ FR["confid"]["sections"].append(("Assistant IA", "Lorsque l'assistant IA est act
 EN["confid"]["sections"].append(("AI assistant", "When the AI assistant is on, your messages are sent to Anthropic to produce the answer. Do not include personal data."))
 FR["assistant"]["reponses"].insert(0, ("honneur frangialli", "L'invité d'honneur du FIFTHA 2027 est M. Francesco Frangialli, ancien Secrétaire Général de l'Organisation mondiale du tourisme.", None, ""))
 EN["assistant"]["reponses"].insert(0, ("honour honor frangialli", "The guest of honour of FIFTHA 2027 is Mr Francesco Frangialli, former Secretary-General of the World Tourism Organization.", None, ""))
+FR["confid"]["sections"].append(("Newsletter", "Chaque newsletter contient un lien de désinscription, effectif immédiatement."))
+EN["confid"]["sections"].append(("Newsletter", "Every newsletter includes an unsubscribe link, effective immediately."))
 T = {"fr": FR, "en": EN}

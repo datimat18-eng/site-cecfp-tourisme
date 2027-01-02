@@ -163,3 +163,10 @@ function haut(string $titre, string $retour = 'admin.php'): void {
 function bas(): void {
     echo '</div></section></body></html>';
 }
+
+// Lien de désinscription : le jeton empêche de désinscrire quelqu'un d'autre.
+function jeton_mail(string $email): string {
+    $sel = dossier_donnees() . '/sel.txt';
+    if (!is_file($sel)) file_put_contents($sel, bin2hex(random_bytes(32)), LOCK_EX);
+    return hash_hmac('sha256', 'desabo|' . mb_strtolower($email), (string)file_get_contents($sel));
+}
