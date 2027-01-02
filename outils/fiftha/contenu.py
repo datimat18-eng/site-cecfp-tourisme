@@ -338,4 +338,6 @@ EN["projet"] = {"titre": "The second edition project", "chapo": "“African gast
   ("From 2026 to 2027", [("Delegates", "Over 500 in 2026, 800 targeted."), ("Countries", "8 in 2026, 12 targeted."), ("Speakers", "15 in 2026, 25 targeted."), ("Jobs and internships", "300 young people expected in the dedicated area.")])],
  "boutons": ["See the programme", "2026 report", "Become a partner"]}
 NAV_PLUS.insert(0, ("projet", "projet-2027"))
+FR["confid"]["sections"].append(("Assistant IA", "Lorsque l'assistant IA est activé, vos messages sont transmis à Anthropic pour produire la réponse. N'y indiquez pas de données personnelles."))
+EN["confid"]["sections"].append(("AI assistant", "When the AI assistant is on, your messages are sent to Anthropic to produce the answer. Do not include personal data."))
 T = {"fr": FR, "en": EN}

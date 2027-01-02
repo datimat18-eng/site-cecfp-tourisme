@@ -268,6 +268,7 @@ def accueil(lang):
              + bloc(f'<p class="grand">{h["bref"]}</p>' + cartes(h["pourquoi"], "quatre"), h["t_pourquoi"], h["s_pourquoi"])
              + bloc(cartes(h["publics"], "trois") , h["t_publics"], h["s_publics"], "teinte")
              + bloc(programme(lang) + f'<p class="centre">{a(lang, "programme", h["voir_prog"], "bouton")}</p>', h["t_prog"], h["s_prog"])
+             + portraits(lang) + bande_logos(lang)
              + (bloc(f'<blockquote><p>{t["mot"]["texte"][2]}</p><footer>{t["mot"]["signataire"]}, {t["mot"]["qualite"]}</footer></blockquote><p class="centre">{a(lang, "mot-du-commissaire-general", t["mot"]["lire"], "bouton")}</p>', t["mot"]["titre"], "", "teinte") if MOT_VALIDE else "")
              + bloc(cartes_articles(lang) + f'<p class="centre">{a(lang, "actualites", h["voir_actu"], "bouton")}</p>', h["t_actu"])
              + bloc('<ol class="frise">' + "".join(f"<li><b>{d}</b><span>{x}</span></li>" for d, x in t["calendrier"]) + "</ol>", h["t_cal"], "", "sombre")
@@ -365,7 +366,7 @@ def page_partenaires(lang):
     dossier = (f'<p class="centre"><a class="bouton" href="{CHEMIN}assets/kit/dossier-partenariat-{lang}.pdf" download>{p["dossier"]}</a> '
                f'{a(lang, "inscription", p["interet"], "bouton clair", "?profil=partenaire")} '
                f'<a class="bouton clair" href="{CHEMIN}reseau/{"?lang=en" if lang == "en" else ""}">{p["fiches"]}</a></p>')
-    corps = (tete(p["titre"], p["chapo"]) + bloc(cartes(p["raisons"], "trois") + dossier) + bloc(offres + f'<p class="note">{p["montants"]}</p>', p["t_offres"], "", "teinte")
+    corps = (tete(p["titre"], p["chapo"]) + bande_logos(lang) + bloc(cartes(p["raisons"], "trois") + dossier) + bloc(offres + f'<p class="note">{p["montants"]}</p>', p["t_offres"], "", "teinte")
              + bloc(partenaires(lang), t["accueil"]["t_part"]) + bloc(kit, p["t_kit"], "", "teinte"))
     page(lang, "partenaires", "partenaires", corps)
 
@@ -497,6 +498,49 @@ def assistant(lang):
            "defaut": {"texte": p["defaut"], "lien": lien(lang, "inscription", "?profil=contact")}}, ensure_ascii=False))
 
 
+LOGOS = [("AMFORHT", "amforht.webp", ""), ("ONU Tourisme", "onu-tourisme.webp", ""), ("Région Île-de-France", "ile-de-france.svg", ""),
+         ("Université Sorbonne Paris Nord", "sorbonne.png", "fonce")]
+# Photos : déposer le fichier (même nom, .jpg ou .png) dans outils/fiftha/portraits/ pour l'afficher.
+PORTRAITS = [("president-amforht", "M. Abderrahmane BELGAT", "Président de l'AMFORHT", "President of AMFORHT"),
+             ("secretaire-general-amforht", "M. Djibril FOFANA", "Secrétaire Général de l'AMFORHT", "Secretary General of AMFORHT"),
+             ("ministre-tourisme", "M. Siandou FOFANA", "Ministre du Tourisme et des Loisirs", "Minister of Tourism and Leisure"),
+             ("secretaire-generale-onu-tourisme", "Mme Shaikha AL NUWAIS", "Secrétaire Générale d'ONU Tourisme", "Secretary-General of UN Tourism"),
+             ("francesco-frangialli", "M. Francesco FRANGIALLI", "Ancien Secrétaire Général de l'OMT", "Former UNWTO Secretary-General")]
+
+
+def bande_logos(lang):
+    liste = "".join(f'<li class="{c}"><img src="{CHEMIN}assets/partenaires/{f}" alt="{n}" loading="lazy"></li>' for n, f, c in LOGOS)
+    return bloc(f'<ul class="logos">{liste}</ul>', "Ils accompagnent le FIFTHA" if lang == "fr" else "Supporting FIFTHA")
+
+
+def portraits(lang):
+    import shutil
+    cartes_ = ""
+    for nom, qui, fr, en in PORTRAITS:
+        for ext in ("jpg", "png"):
+            src = os.path.join(ICI, "portraits", f"{nom}.{ext}")
+            if os.path.isfile(src):
+                os.makedirs(os.path.join(OUT, "assets", "portraits"), exist_ok=True)
+                shutil.copyfile(src, os.path.join(OUT, "assets", "portraits", f"{nom}.{ext}"))
+                cartes_ += f'<figure class="carte"><img class="portrait" src="{CHEMIN}assets/portraits/{nom}.{ext}" alt="{qui}" loading="lazy"><figcaption><b>{qui}</b><br>{fr if lang == "fr" else en}</figcaption></figure>'
+                break
+    if not cartes_:
+        return ""
+    return bloc(f'<div class="grille trois">{cartes_}</div>', "Personnalités" if lang == "fr" else "Leaders", "", "teinte")
+
+
+def faits():
+    """Ce que l'assistant IA a le droit de dire : uniquement des contenus déjà publiés."""
+    t = T["fr"]
+    lignes = [t["projet"]["chapo"], "Patronage : Ministre du Tourisme et des Loisirs. Porteurs : AMFORHT et Cabinet CECFP."]
+    for titre, v in t["projet"]["blocs"]:
+        lignes.append(titre + " : " + " ".join(f"{a_} : {b_}" for a_, b_ in v))
+    lignes += [r[1] for r in t["assistant"]["reponses"]]
+    lignes.append("Pass : " + " ; ".join(f"{n} ({d})" for k, n, d in t["billet"]["pass"]) + " " + t["billet"]["note"])
+    lignes.append("Pages du site : https://www.cecfp-tourisme.com/fiftha/ (inscription/, programme/, partenaires/, infos-pratiques/, presse/).")
+    ecrire("api/faits.txt", "\n".join(lignes))
+
+
 def pages_rubriques(lang):
     t = T[lang]
     b = t["billet"]
@@ -582,6 +626,7 @@ def version():
 
 if __name__ == "__main__":
     VERSION = version()
+    faits()
     galerie = photos()
     films = videos()
     annexes()

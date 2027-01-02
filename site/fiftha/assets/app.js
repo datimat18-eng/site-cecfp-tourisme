@@ -156,6 +156,7 @@
     return n;
   };
   let base = null;
+  let ia = false;
   const ouvrir = el("button", { type: "button", className: "aide-bouton", textContent: lang === "en" ? "Ask FIFTHA" : "Assistant FIFTHA" });
   const fil = el("div", { className: "aide-fil", role: "log" });
   const saisie = el("input", { type: "text", maxLength: 150, ariaLabel: lang === "en" ? "Your question" : "Votre question" });
@@ -179,6 +180,10 @@
     if (!base) {
       base = await (await fetch(`/fiftha/assets/assistant-${lang}.json`)).json();
       fil.append(el("p", { className: "aide-r", textContent: base.bonjour }));
+      ia = await fetch("/fiftha/api/assistant.php").then((r) => r.json()).then((r) => r.actif).catch(() => false);
+      if (ia) fil.append(el("p", { className: "note", textContent: lang === "en"
+        ? "AI assistant: your messages are processed by Anthropic. Do not share personal data; check important details with the organisers."
+        : "Assistant IA : vos messages sont traités par Anthropic. N'indiquez pas de données personnelles ; vérifiez les points importants auprès de l'organisation." }));
     }
     boite.hidden = !boite.hidden;
     if (!boite.hidden) saisie.focus();
@@ -190,7 +195,16 @@
     if (!q) return;
     fil.append(el("p", { className: "aide-q", textContent: q }));
     saisie.value = "";
-    repondre(q);
+    if (!ia) return repondre(q);
+    const attente = el("p", { className: "aide-r", textContent: "…" });
+    fil.append(attente);
+    const fd = new FormData();
+    fd.append("question", q);
+    fetch("/fiftha/api/assistant.php", { method: "POST", body: fd }).then((r) => r.json()).then((r) => {
+      if (!r.ok) { attente.remove(); return repondre(q); }
+      attente.textContent = r.texte;
+      fil.scrollTop = fil.scrollHeight;
+    }).catch(() => { attente.remove(); repondre(q); });
   });
   document.body.append(ouvrir, boite);
 })();

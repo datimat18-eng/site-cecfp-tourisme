@@ -33,4 +33,6 @@ automatiquement : toutes les 10 minutes, le serveur Oxahost vient chercher la de
 - Plateforme : `admin.php` donne accès au tableau de bord (dont les visiteurs par jour), aux accréditations (badges, certificats, codes personnels B2B), aux intervenants, médias et stands, aux partenaires, sondages et questions.
 - Vidéo d'accueil : déposer `accueil.mp4` dans `outils/fiftha/photos/`.
 - Dossier de partenariat PDF : `node outils/fiftha/dossier.js`.
+- Assistant IA : créer `fiftha-data/cle-ia.txt` contenant la clé d'API (console Anthropic, facturée à l'usage ; fixer aussi une limite de dépense dans la console). Supprimer le fichier le désactive. Plafond du site : 300 réponses par jour.
+- Logos : `site/fiftha/assets/partenaires/`. Photos des personnalités : `outils/fiftha/portraits/` (noms listés dans `generer.py`).
 - Suivi de l'origine des visites : ajouter `?src=nom` aux liens partagés.

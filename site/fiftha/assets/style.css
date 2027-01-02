@@ -147,3 +147,6 @@ progress{width:100%;max-width:420px;height:10px;accent-color:var(--vert)}
 .visiteurs{text-align:center;font:700 1.05rem Saira,sans-serif;padding:10px;margin:0}
 .entete .plus details{border:0;padding:0;margin:0;background:none;box-shadow:none}
 .entete .plus summary{list-style:none;font:inherit;padding:0}.entete .plus summary::-webkit-details-marker{display:none}.entete .plus summary::after{content:none}
+.logos{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}.logos li{background:#fff;border:1px solid var(--trait);border-radius:14px;padding:14px;width:230px;height:130px;display:grid;place-items:center}
+.logos img{max-width:200px;max-height:100px;object-fit:contain}.logos li.fonce{background:var(--nuit)}
+figure.carte{margin:0;text-align:center}figure .portrait{object-position:35% 20%}
