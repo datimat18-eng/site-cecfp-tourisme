@@ -40,7 +40,7 @@ FR = {
   {"date": "Samedi 29 mai", "titre": "Emploi, investissement et mobilité", "points": ["Panel 3", "Espace emploi et stages", "Signature des conventions", "Déclaration de Yamoussoukro", "Cérémonie des Trophées FIFTHA et clôture"]},
  ],
  "calendrier": [("2 déc. 2026", "Conseil de l'AMFORHT : choix de fin mai 2027"), ("Janvier 2027", "Lancement officiel et conférence de presse"), ("Janv. – mars 2027", "Programme définitif"), ("Avril 2027", "Inscriptions, logistique et accréditations"), ("27 – 29 mai 2027", "FIFTHA 2027 à Yamoussoukro")],
- "partenaires": [("AMFORHT", "Co-porteur"), ("Cabinet CECFP", "Co-porteur, appui technique"), ("Ministère du Tourisme et des Loisirs", "Patronage"), ("ONU Tourisme", "Partenaire"), ("Région Île-de-France", "Partenaire"), ("Université Sorbonne Paris Nord", "Partenaire"), ("FENITOURCI", "Partenaire"), ("AMFORHT Côte d'Ivoire", "Partenaire")],
+ "partenaires": [("AMFORHT", "Co-porteur"), ("Cabinet CECFP", "Co-porteur, appui technique"), ("Ministère du Tourisme et des Loisirs", "Patronage"), ("ONU Tourisme", "Partenaire"), ("Région Île-de-France", "Partenaire"), ("Université Sorbonne Paris Nord", "Partenaire"), ("AMFORHT Côte d'Ivoire", "Partenaire")],
  "accueil": {
   "sur": "Forum International de la Formation Touristique et Hôtelière en Afrique · 2ᵉ édition",
   "theme": "« La gastronomie et le tourisme culturel africain, leviers de développement et d'identité »",
@@ -134,7 +134,7 @@ EN = {
   {"date": "Saturday 29 May", "titre": "Jobs, investment and mobility", "points": ["Panel 3", "Jobs and internships area", "Signing of agreements", "Yamoussoukro Declaration", "FIFTHA Awards ceremony and closing"]},
  ],
  "calendrier": [("2 Dec 2026", "AMFORHT Board: end of May 2027 chosen"), ("January 2027", "Official launch and press conference"), ("Jan – Mar 2027", "Final programme"), ("April 2027", "Registration, logistics and accreditation"), ("27 – 29 May 2027", "FIFTHA 2027 in Yamoussoukro")],
- "partenaires": [("AMFORHT", "Co-organiser"), ("Cabinet CECFP", "Co-organiser, technical support"), ("Ministry of Tourism and Leisure", "Patronage"), ("UN Tourism", "Partner"), ("Île-de-France Region", "Partner"), ("Université Sorbonne Paris Nord", "Partner"), ("FENITOURCI", "Partner"), ("AMFORHT Côte d'Ivoire", "Partner")],
+ "partenaires": [("AMFORHT", "Co-organiser"), ("Cabinet CECFP", "Co-organiser, technical support"), ("Ministry of Tourism and Leisure", "Patronage"), ("UN Tourism", "Partner"), ("Île-de-France Region", "Partner"), ("Université Sorbonne Paris Nord", "Partner"), ("AMFORHT Côte d'Ivoire", "Partner")],
  "accueil": {
   "sur": "International Forum on Tourism and Hospitality Training in Africa · 2nd edition",
   "theme": "“African gastronomy and cultural tourism, drivers of development and identity”",
