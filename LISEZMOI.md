@@ -20,3 +20,11 @@ automatiquement : toutes les 10 minutes, le serveur Oxahost vient chercher la de
 - Chaque fichier remplacé est d'abord sauvegardé dans ~/depot-sauvegardes/<date-heure>/ (hors du site public).
 - Retour en arrière : revenir à la version précédente dans GitHub (« Revert ») ; elle est remise en ligne dans les 10 minutes.
 - Accès : clé ~/.ssh/depot_github sur le serveur ; sa partie publique est déclarée dans GitHub comme clé de déploiement en lecture seule. Aucun mot de passe.
+
+## Mini-site FIFTHA 2027 (`site/fiftha/`, adresse /fiftha/)
+- Textes, dates, programme, partenaires : `outils/fiftha/contenu.py`, puis `python3 outils/fiftha/generer.py` (nécessite `pip install qrcode pillow`).
+- Affiches et bannières : `node outils/fiftha/visuels.js` (Playwright).
+- Photos de la galerie : les déposer dans `outils/fiftha/photos/`, puis relancer `generer.py`.
+- Inscriptions : rangées sur le serveur dans `~/fiftha-data/`, hors du site public.
+- Espace organisateur `/fiftha/api/admin.php` : créer une fois `~/fiftha-data/admin.txt` contenant un mot de passe d'au moins 12 caractères (chiffré puis supprimé à la première connexion).
+- Suivi de l'origine des visites : ajouter `?src=nom` aux liens partagés.
