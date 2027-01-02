@@ -8,7 +8,7 @@ const EXPEDITEUR = 'no-reply@cecfp-tourisme.com';
 const PROFILS = ['participant', 'ecole', 'partenaire', 'exposant', 'intervenant', 'presse', 'invitation', 'contact', 'lettre'];
 const CHAMPS = ['nom' => 100, 'email' => 150, 'telephone' => 40, 'organisation' => 150, 'fonction' => 100,
     'pays' => 60, 'ville' => 60, 'niveau' => 40, 'media' => 100, 'sujet' => 150, 'candidats' => 3,
-    'passeport' => 100, 'message' => 2000, 'source' => 40];
+    'passeport' => 100, 'sexe' => 10, 'connu' => 60, 'message' => 2000, 'source' => 40];
 
 $json = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
 $en = ($_POST['lang'] ?? '') === 'en';

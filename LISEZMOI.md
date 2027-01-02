@@ -27,4 +27,7 @@ automatiquement : toutes les 10 minutes, le serveur Oxahost vient chercher la de
 - Photos de la galerie : les déposer dans `outils/fiftha/photos/`, puis relancer `generer.py`.
 - Inscriptions : rangées sur le serveur dans `~/fiftha-data/`, hors du site public.
 - Espace organisateur `/fiftha/api/admin.php` : créer une fois `~/fiftha-data/admin.txt` contenant un mot de passe d'au moins 12 caractères (chiffré puis supprimé à la première connexion).
+- Salle des documents `/fiftha/documents/` : depuis l'espace organisateur, « Documents et codes d'accès ». Le PDF est converti en images dans le navigateur ; l'original n'est pas envoyé. Lecture à l'écran, page marquée au nom du lecteur. Une photo de l'écran reste toujours possible.
+- Actualités et revue de presse : à la fin de `outils/fiftha/contenu.py`.
+- Vidéos : déposer des `.mp4` dans `outils/fiftha/photos/`.
 - Suivi de l'origine des visites : ajouter `?src=nom` aux liens partagés.

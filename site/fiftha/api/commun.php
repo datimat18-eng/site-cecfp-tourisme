@@ -46,3 +46,65 @@ function meme_origine(): bool {
     $hote = ($p['host'] ?? '') . (isset($p['port']) ? ':' . $p['port'] : '');
     return strcasecmp($hote, $_SERVER['HTTP_HOST'] ?? '') === 0;
 }
+
+// ---------------------------------------------------------------- espace organisateur
+function entetes_prives(string $csp): void {
+    header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+    header('X-Robots-Tag: noindex, nofollow');
+    header('Referrer-Policy: same-origin');
+    header('X-Frame-Options: DENY');
+    header("Content-Security-Policy: $csp; frame-ancestors 'none'; base-uri 'none'");
+}
+
+function ouvrir_session(string $nom): void {
+    $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    session_name($nom);
+    session_set_cookie_params(['httponly' => true, 'secure' => $https, 'samesite' => 'Strict',
+        'path' => rtrim(dirname($_SERVER['SCRIPT_NAME'], 2), '/') . '/']);
+    ini_set('session.use_strict_mode', '1');
+    session_start();
+    if (isset($_SESSION['vu']) && time() - $_SESSION['vu'] > 1800) $_SESSION = [];
+    if ($_SESSION) $_SESSION['vu'] = time();
+}
+
+function echappe($s): string {
+    return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+}
+
+// ---------------------------------------------------------------- documents protégés
+function dossier_docs(): string {
+    $d = dossier_donnees() . '/docs';
+    if (!is_dir($d)) mkdir($d, 0700, true);
+    return $d;
+}
+
+function documents(): array {
+    $liste = [];
+    foreach (glob(dossier_docs() . '/*/meta.json') ?: [] as $f) {
+        $m = json_decode((string)file_get_contents($f), true);
+        if ($m && preg_match('/^[a-f0-9]{12}$/', basename(dirname($f)))) $liste[basename(dirname($f))] = $m;
+    }
+    uasort($liste, fn($a, $b) => strcmp($b['date'], $a['date']));
+    return $liste;
+}
+
+// Codes d'accès : seule leur empreinte est conservée.
+function codes(): array {
+    return json_decode((string)@file_get_contents(dossier_donnees() . '/codes.json'), true) ?: [];
+}
+
+function empreinte_code(string $code): string {
+    return hash('sha256', 'fiftha|' . strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $code)));
+}
+
+function enregistrer_codes(array $c): void {
+    file_put_contents(dossier_donnees() . '/codes.json', json_encode($c, JSON_UNESCAPED_UNICODE), LOCK_EX);
+}
+
+// Lecteur autorisé par son code : la révocation et l'expiration prennent effet immédiatement.
+function lecteur(): ?array {
+    $h = $_SESSION['code'] ?? '';
+    $c = codes()[$h] ?? null;
+    return ($c && $c['expire'] >= gmdate('Y-m-d')) ? $c : null;
+}

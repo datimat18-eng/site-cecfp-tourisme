@@ -5,26 +5,13 @@
 declare(strict_types=1);
 require __DIR__ . '/commun.php';
 
-header('Cache-Control: no-store');
-header('X-Frame-Options: DENY');
-header('X-Content-Type-Options: nosniff');
-header('X-Robots-Tag: noindex, nofollow');
-header('Referrer-Policy: same-origin');
-header("Content-Security-Policy: default-src 'none'; style-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
-
-$https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
-session_name('fiftha_admin');
-session_set_cookie_params(['httponly' => true, 'secure' => $https, 'samesite' => 'Strict', 'path' => dirname($_SERVER['SCRIPT_NAME'])]);
-ini_set('session.use_strict_mode', '1');
-session_start();
-
-$e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+entetes_prives("default-src 'none'; style-src 'self'; font-src 'self'; form-action 'self'");
+ouvrir_session('fiftha_admin');
+$e = fn($s) => echappe($s);
 $dossier = dossier_donnees();
 $hash = "$dossier/admin.hash";
 $clair = "$dossier/admin.txt";
 $erreur = '';
-
-if (isset($_SESSION['vu']) && time() - $_SESSION['vu'] > 1800) $_SESSION = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['mdp']) && is_string($_POST['mdp'])) {
     if (!meme_origine() || !limite('admin', 8)) {
@@ -60,13 +47,12 @@ if ($action === 'sortir') {
 
 $fiches = [];
 if ($connecte) {
-    $_SESSION['vu'] = time();
     foreach (@file("$dossier/inscriptions.jsonl", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $l) {
         if ($f = json_decode($l, true)) $fiches[] = $f;
     }
 }
 $colonnes = ['reference', 'date', 'profil', 'nom', 'email', 'telephone', 'organisation', 'fonction', 'pays', 'ville',
-    'jours', 'niveau', 'media', 'sujet', 'candidats', 'passeport', 'message', 'image', 'source', 'langue'];
+    'jours', 'niveau', 'media', 'sujet', 'candidats', 'passeport', 'sexe', 'connu', 'message', 'image', 'source', 'langue'];
 
 if ($action === 'csv') {
     header('Content-Type: text/csv; charset=utf-8');
@@ -92,6 +78,7 @@ if ($action === 'csv') {
   $compte = fn(string $c) => array_count_values(array_map(fn($f) => (string)(($f[$c] ?? '') ?: 'direct'), $fiches)); ?>
   <form method="post"><input type="hidden" name="jeton" value="<?= $e($jeton) ?>">
     <button class="bouton" name="action" value="csv">Télécharger pour Excel</button>
+    <a class="bouton" href="docs-admin.php">Documents et codes d'accès</a>
     <button class="bouton clair" name="action" value="sortir">Se déconnecter</button></form>
   <h2><?= count($fiches) ?> demande(s)</h2>
   <?php foreach (['profil' => 'Par profil', 'pays' => 'Par pays', 'source' => 'Par origine'] as $c => $titre): ?>

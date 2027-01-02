@@ -10,14 +10,14 @@ LIEU_COMPLET = "Hôtel Président, Yamoussoukro, Côte d'Ivoire"
 CSP = ("default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; "
        "connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'")
 NAV = [("programme", "programme"), ("partenaires", "partenaires"), ("bilan", "edition-2026"),
-       ("infos", "infos-pratiques"), ("presse", "presse")]
+       ("actu", "actualites"), ("infos", "infos-pratiques"), ("presse", "presse")]
 
 FR = {
  "nom_long": "Forum International de la Formation Touristique et Hôtelière en Afrique",
  "saut": "Aller au contenu", "menu": "Menu", "inscrire": "Je m'inscris",
  "bandeau": "2ᵉ édition · 27, 28 et 29 mai 2027 · Hôtel Président, Yamoussoukro",
  "nav": {"programme": "Programme", "partenaires": "Partenaires", "bilan": "Édition 2026", "infos": "Infos pratiques",
-         "presse": "Presse & kit", "badge": "Mon visuel « J'y serai »", "liens": "Tous les liens", "confid": "Confidentialité"},
+         "presse": "Presse & kit", "actu": "Actualités", "documents": "Documents", "badge": "Mon visuel « J'y serai »", "liens": "Tous les liens", "confid": "Confidentialité"},
  "contact": "Contact", "commissariat": "Commissariat Général du FIFTHA", "explorer": "Explorer", "porteurs": "Porté par",
  "patronage": "Sous le Patronage de Monsieur le Ministre du Tourisme et des Loisirs de Côte d'Ivoire",
  "maj": "Programme prévisionnel, mis à jour le 2 janvier 2027", "partager": "Partager :",
@@ -48,7 +48,7 @@ FR = {
   "devenir": "Devenir partenaire", "fini": "Le FIFTHA 2027 a commencé !", "rebours": "Compte à rebours", "u": ["jours", "heures", "min", "sec"],
   "google": "Ajouter à Google Agenda", "ics": "Outlook / iPhone (.ics)", "alt": "L'Afrique, la gastronomie et l'hospitalité réunies au FIFTHA",
   "chiffres": [("800", "participants visés"), ("12", "pays"), ("3", "jours"), ("25", "intervenants visés"), ("15", "écoles au concours"), ("300", "jeunes à l'espace emploi et stages")],
-  "s_pourquoi": "Pourquoi le FIFTHA", "t_pourquoi": "Le forum africain qui relie formation, industrie et financement",
+  "t_actu": "Actualités", "voir_actu": "Toutes les actualités et la revue de presse", "s_pourquoi": "Pourquoi le FIFTHA", "t_pourquoi": "Le forum africain qui relie formation, industrie et financement",
   "bref": "Après plus de 500 participants à Abidjan en 2026, le FIFTHA s'installe à Yamoussoukro, ville retenue par le Conseil d'Administration de l'AMFORHT.",
   "pourquoi": [("Emploi", "La FENITOURCI recense plus de 16 000 emplois vacants faute de candidats formés."), ("Formation", "Un triple écart chez les jeunes diplômés : technique, comportemental et linguistique."), ("Financement", "La formation repose surtout sur les frais de scolarité."), ("Identité", "Gastronomie et culture africaines, des leviers d'attractivité encore sous-exploités.")],
   "s_publics": "Pour qui", "t_publics": "Votre place au FIFTHA",
@@ -74,7 +74,7 @@ FR = {
   "nom": "Nom et prénom(s)", "email": "E-mail", "tel": "Téléphone / WhatsApp", "org": "Entreprise, école ou institution", "fonction": "Fonction ou statut", "pays": "Pays", "ville": "Ville",
   "niveau": "Niveau de partenariat", "niveaux": ["Partenaire officiel", "Partenaire Or", "Partenaire Argent", "Site hôte", "Transporteur officiel", "Média et en nature"],
   "media": "Nom du média", "sujet": "Sujet proposé", "candidats": "Nombre de candidats au concours", "passeport": "Nom exact figurant sur le passeport (ne pas indiquer le numéro)",
-  "t_jours": "Jours de participation", "jours": ["Jeudi 27", "Vendredi 28", "Samedi 29"], "message": "Message",
+  "sexe": "Sexe", "sexes": ["Femme", "Homme"], "connu": "Comment avez-vous entendu parler du FIFTHA ?", "canaux": ["Réseaux sociaux", "WhatsApp", "Mon école ou mon entreprise", "Un proche ou un collègue", "Presse", "Courrier officiel", "Autre"], "t_jours": "Jours de participation", "jours": ["Jeudi 27", "Vendredi 28", "Samedi 29"], "message": "Message",
   "consent": "J'accepte que mes informations soient utilisées pour gérer ma demande et me contacter au sujet du FIFTHA. Voir", "consent_lettre": "J'accepte de recevoir les informations du FIFTHA par e-mail.",
   "image": "J'autorise l'utilisation de mon image (photos et vidéos du forum) sur les supports du FIFTHA. (facultatif)",
   "envoyer": "Envoyer ma demande", "abonner": "Je m'abonne", "ok": "Merci, votre demande est enregistrée. Référence :", "ko": "L'envoi n'a pas abouti. Vérifiez les champs, ou écrivez à info.fiftha@gmail.com."},
@@ -87,7 +87,7 @@ FR = {
   "t_kit": "Relayez le FIFTHA sur votre site", "kit": "Copiez ce code sur votre site : la bannière renvoie vers le site officiel.", "copier": "Copier le code", "copie": "Code copié ✓"},
  "bilan": {"titre": "FIFTHA 2026", "chapo": "1ʳᵉ édition, 13 au 15 mai 2026 à Abidjan : « Former autrement pour répondre aux mutations du marché touristique africain ».",
   "chiffres": [("500+", "participants"), ("8", "pays"), ("15", "panélistes"), ("3", "panels"), ("8+", "établissements"), ("4", "recommandations")],
-  "pays": "Côte d'Ivoire · Bénin · Burkina Faso · Cameroun · Congo · France · Mali · Togo", "t_galerie": "En images",
+  "pays": "Côte d'Ivoire · Bénin · Burkina Faso · Cameroun · Congo · France · Mali · Togo", "t_galerie": "En images", "t_affiches": "Les affiches de la 1ʳᵉ édition", "t_videos": "En vidéo",
   "t_jours": "Trois temps forts", "journees": [("13 mai · Abidjan", "Ouverture officielle, keynote de Mme Hamida REZEG et trois panels."), ("14 mai · Yamoussoukro", "Basilique Notre-Dame de la Paix, lac aux crocodiles sacrés, établissements hôteliers et lycée hôtelier."), ("15 mai · Abidjan", "Mise en réseau, rencontres institutionnelles et principe d'une 2ᵉ édition.")],
   "t_panels": "Les enseignements des panels", "panels": [("Financer la formation", "Modèles public-privé pertinents mais peu déployés ; l'investissement à impact reste une opportunité."), ("Réinventer la pédagogie", "L'humain précède la technologie ; l'alternance favorise l'insertion ; les compétences digitales sont attendues."), ("Former des talents mobiles", "Formaliser la relation école-entreprise et lever les freins à la mobilité.")],
   "t_reco": "La Déclaration d'Abidjan", "reco": [("Financement régional", "Créer à l'UEMOA un véhicule dédié à la formation hôtelière."), ("Instance de dialogue", "Co-construire en Côte d'Ivoire les référentiels de compétences."), ("Financer là où c'est nécessaire", "Équipements, formateurs, attractivité des métiers."), ("Partenariat international", "Jumelages de lycées hôteliers, échanges d'enseignants, mobilité.")],
@@ -98,7 +98,7 @@ FR = {
   "carte": "Ouvrir la carte", "visa_b": "Demander une invitation"},
  "presse": {"titre": "Presse et kit de communication", "chapo": "Journalistes, partenaires, écoles : relayez le FIFTHA 2027.", "t_comm": "En bref",
   "communique": "La 2ᵉ édition du FIFTHA, Forum International de la Formation Touristique et Hôtelière en Afrique, se tiendra du 27 au 29 mai 2027 à l'Hôtel Président de Yamoussoukro, sous le Patronage de Monsieur le Ministre du Tourisme et des Loisirs. Portée par l'AMFORHT et le Cabinet CECFP, elle vise 800 participants de 12 pays autour du thème « La gastronomie et le tourisme culturel africain, leviers de développement et d'identité ».",
-  "t_kit": "Visuels officiels", "visuels": ["Affiche", "Publication carrée", "Story / statut WhatsApp", "Bannière web"], "telecharger": "Télécharger", "logo": "Télécharger le logo FIFTHA", "accred": "Demander une accréditation"},
+  "t_kit": "Visuels officiels", "visuels": ["Flyer Afrique", "Flyer Forum", "Affiche", "Publication carrée", "Story / statut WhatsApp", "Bannière web"], "telecharger": "Télécharger", "logo": "Télécharger le logo FIFTHA", "accred": "Demander une accréditation"},
  "badge": {"titre": "J'y serai !", "chapo": "Créez votre visuel et partagez-le : chaque partage fait rayonner le FIFTHA.", "visuel": "J'Y SERAI", "dates": "27 – 29 MAI 2027 · YAMOUSSOUKRO",
   "nom": "Votre nom", "role": "Votre fonction ou organisation", "photo": "Votre photo (facultatif)", "telecharger": "Télécharger mon visuel", "partager": "Partager", "prive": "Votre photo reste sur votre appareil : elle n'est ni envoyée ni enregistrée."},
  "liens": {"chapo": "Tout le forum en une page.", "l": ["Je m'inscris", "Programme", "Créer mon visuel « J'y serai »", "Devenir partenaire", "Inscrire mon école", "Revivre 2026", "Venir à Yamoussoukro"], "qr": "Scannez pour ouvrir le site"},
@@ -111,7 +111,7 @@ EN = {
  "saut": "Skip to content", "menu": "Menu", "inscrire": "Register",
  "bandeau": "2nd edition · 27–29 May 2027 · Hôtel Président, Yamoussoukro",
  "nav": {"programme": "Programme", "partenaires": "Partners", "bilan": "2026 edition", "infos": "Plan your visit",
-         "presse": "Press & media kit", "badge": "My “I'll be there” visual", "liens": "All links", "confid": "Privacy"},
+         "presse": "Press & media kit", "actu": "News", "documents": "Documents", "badge": "My “I'll be there” visual", "liens": "All links", "confid": "Privacy"},
  "contact": "Contact", "commissariat": "FIFTHA General Commissioner's Office", "explorer": "Explore", "porteurs": "Organised by",
  "patronage": "Under the patronage of the Minister of Tourism and Leisure of Côte d'Ivoire",
  "maj": "Provisional programme, updated 2 January 2027", "partager": "Share:",
@@ -142,7 +142,7 @@ EN = {
   "devenir": "Become a partner", "fini": "FIFTHA 2027 has started!", "rebours": "Countdown", "u": ["days", "hours", "min", "sec"],
   "google": "Add to Google Calendar", "ics": "Outlook / iPhone (.ics)", "alt": "Africa, gastronomy and hospitality at FIFTHA",
   "chiffres": [("800", "delegates targeted"), ("12", "countries"), ("3", "days"), ("25", "speakers targeted"), ("15", "schools competing"), ("300", "young people in the jobs area")],
-  "s_pourquoi": "Why FIFTHA", "t_pourquoi": "The African forum connecting training, industry and finance",
+  "t_actu": "News", "voir_actu": "All news and press coverage", "s_pourquoi": "Why FIFTHA", "t_pourquoi": "The African forum connecting training, industry and finance",
   "bref": "After more than 500 delegates in Abidjan in 2026, FIFTHA moves to Yamoussoukro, the city chosen by the AMFORHT Board.",
   "pourquoi": [("Jobs", "FENITOURCI reports over 16,000 vacancies for lack of trained candidates."), ("Training", "A triple gap among young graduates: technical, behavioural and language skills."), ("Finance", "Training relies mainly on tuition fees."), ("Identity", "African gastronomy and culture remain under-used assets.")],
   "s_publics": "Who should attend", "t_publics": "Your place at FIFTHA",
@@ -168,7 +168,7 @@ EN = {
   "nom": "Full name", "email": "E-mail", "tel": "Phone / WhatsApp", "org": "Company, school or institution", "fonction": "Job title or status", "pays": "Country", "ville": "City",
   "niveau": "Partnership level", "niveaux": ["Official partner", "Gold partner", "Silver partner", "Host site", "Official carrier", "Media and in-kind"],
   "media": "Media name", "sujet": "Proposed topic", "candidats": "Number of competitors", "passeport": "Exact name on passport (do not enter the number)",
-  "t_jours": "Days attending", "jours": ["Thursday 27", "Friday 28", "Saturday 29"], "message": "Message",
+  "sexe": "Gender", "sexes": ["Female", "Male"], "connu": "How did you hear about FIFTHA?", "canaux": ["Social media", "WhatsApp", "My school or company", "A friend or colleague", "Press", "Official letter", "Other"], "t_jours": "Days attending", "jours": ["Thursday 27", "Friday 28", "Saturday 29"], "message": "Message",
   "consent": "I agree that my details are used to handle my request and contact me about FIFTHA. See", "consent_lettre": "I agree to receive FIFTHA news by e-mail.",
   "image": "I allow my image (forum photos and videos) to be used in FIFTHA materials. (optional)",
   "envoyer": "Send my request", "abonner": "Subscribe", "ok": "Thank you, your request has been recorded. Reference:", "ko": "Sending failed. Please check the fields or write to info.fiftha@gmail.com."},
@@ -181,7 +181,7 @@ EN = {
   "t_kit": "Feature FIFTHA on your website", "kit": "Paste this code on your site: the banner links to the official website.", "copier": "Copy the code", "copie": "Code copied ✓"},
  "bilan": {"titre": "FIFTHA 2026", "chapo": "1st edition, 13–15 May 2026 in Abidjan: “Training differently to meet the changes in the African tourism market”.",
   "chiffres": [("500+", "delegates"), ("8", "countries"), ("15", "panellists"), ("3", "panels"), ("8+", "schools"), ("4", "recommendations")],
-  "pays": "Côte d'Ivoire · Benin · Burkina Faso · Cameroon · Congo · France · Mali · Togo", "t_galerie": "Gallery",
+  "pays": "Côte d'Ivoire · Benin · Burkina Faso · Cameroon · Congo · France · Mali · Togo", "t_galerie": "Gallery", "t_affiches": "First edition posters", "t_videos": "Videos",
   "t_jours": "Three highlights", "journees": [("13 May · Abidjan", "Official opening, keynote by Ms Hamida REZEG and three panels."), ("14 May · Yamoussoukro", "Basilica of Our Lady of Peace, sacred crocodile lake, hotels and hotel school."), ("15 May · Abidjan", "Networking, institutional meetings and agreement on a 2nd edition.")],
   "t_panels": "What the panels told us", "panels": [("Financing training", "Relevant but rarely used public-private models; impact investment remains an opportunity."), ("Reinventing teaching", "People come before technology; work-study helps employment; digital skills are expected."), ("Training mobile talent", "Formalise school-employer links and remove barriers to mobility.")],
   "t_reco": "The Abidjan Declaration", "reco": [("Regional finance", "Create a dedicated hospitality training vehicle within WAEMU."), ("A dialogue body", "Co-design skills frameworks in Côte d'Ivoire."), ("Fund where needed", "Equipment, trainers, attractiveness of careers."), ("International partnership", "Hotel school twinning, teacher exchanges, mobility.")],
@@ -192,11 +192,39 @@ EN = {
   "carte": "Open the map", "visa_b": "Request an invitation"},
  "presse": {"titre": "Press and media kit", "chapo": "Journalists, partners, schools: spread the word about FIFTHA 2027.", "t_comm": "At a glance",
   "communique": "The 2nd FIFTHA, International Forum on Tourism and Hospitality Training in Africa, will be held on 27–29 May 2027 at the Hôtel Président in Yamoussoukro, under the patronage of the Minister of Tourism and Leisure. Organised by AMFORHT and Cabinet CECFP, it targets 800 delegates from 12 countries around the theme “African gastronomy and cultural tourism, drivers of development and identity”.",
-  "t_kit": "Official visuals", "visuels": ["Poster", "Square post", "Story / WhatsApp status", "Web banner"], "telecharger": "Download", "logo": "Download the FIFTHA logo", "accred": "Request accreditation"},
+  "t_kit": "Official visuals", "visuels": ["Africa flyer", "Forum flyer", "Poster", "Square post", "Story / WhatsApp status", "Web banner"], "telecharger": "Download", "logo": "Download the FIFTHA logo", "accred": "Request accreditation"},
  "badge": {"titre": "I'll be there!", "chapo": "Create your visual and share it.", "visuel": "I'LL BE THERE", "dates": "27 – 29 MAY 2027 · YAMOUSSOUKRO",
   "nom": "Your name", "role": "Your role or organisation", "photo": "Your photo (optional)", "telecharger": "Download my visual", "partager": "Share", "prive": "Your photo stays on your device: it is neither uploaded nor stored."},
  "liens": {"chapo": "The whole forum on one page.", "l": ["Register", "Programme", "Create my “I'll be there” visual", "Become a partner", "Register my school", "Relive 2026", "Getting to Yamoussoukro"], "qr": "Scan to open the website"},
  "confid": {"titre": "Privacy", "chapo": "How your data is handled on the FIFTHA website.",
   "sections": [("Data controller", "FIFTHA General Commissioner's Office, info.fiftha@gmail.com."), ("Data collected", "What you enter in the forms. No advertising, no third-party trackers, no analytics cookies."), ("Purpose", "Managing registrations, partnership requests, accreditation and FIFTHA information."), ("Recipients", "The FIFTHA organising team. Your data is not sold."), ("Retention", "No longer than 12 months after the forum, unless you ask for deletion sooner."), ("Your rights", "Access, correction, objection and deletion: write to info.fiftha@gmail.com. Ivorian law no. 2013-450 on personal data protection applies; the authority is ARTCI.")]},
 }
+# ---------------------------------------------------------------- actualités et revue de presse
+# Ajouter un article : une entrée dans chacune des deux listes « articles » (même « slug »).
+# Ajouter une coupure de presse : (média, date, titre, résumé, lien ou "").
+_LIBERTE_FR = ("Liberté, n° 319", "20 mai 2026", "Pari gagné pour Mathieu Dati et l'Amforht", "Article de JC ADOPO consacré à la 1ʳᵉ édition du FIFTHA.", "")
+FR["meta"]["actu"] = ("Actualités et revue de presse | FIFTHA 2027", "Les nouvelles du FIFTHA 2027 et les articles parus sur le forum.")
+EN["meta"]["actu"] = ("News and press coverage | FIFTHA 2027", "FIFTHA 2027 news and press articles about the forum.")
+FR["actu"] = {"titre": "Actualités", "chapo": "Les nouvelles du forum et ce que la presse en dit.", "lire": "Lire", "voir": "Consulter", "retour": "Toutes les actualités", "auteur": "Commissariat Général du FIFTHA",
+ "t_revue": "Revue de presse", "envoyer": "Journalistes : signalez-nous vos articles à info.fiftha@gmail.com.",
+ "revue": [_LIBERTE_FR, ("AMFORHT", "2026", "FIFTHA 2026", "La fiche de la 1ʳᵉ édition sur le site de l'Association mondiale pour la formation hôtelière et touristique.", "https://www.amforht.org/agenda/fiftha-2026")],
+ "articles": [
+  {"slug": "yamoussoukro-2027", "iso": "2027-01-02", "date": "2 janvier 2027", "titre": "Cap sur Yamoussoukro, du 27 au 29 mai 2027", "chapo": "La 2ᵉ édition du FIFTHA se tiendra à l'Hôtel Président.",
+   "texte": ["Après Abidjan en 2026, le FIFTHA s'installe à Yamoussoukro, ville retenue par le Conseil d'Administration de l'AMFORHT.", "Placée sous le Patronage de Monsieur le Ministre du Tourisme et des Loisirs, cette édition vise 800 participants venus de 12 pays autour du thème « La gastronomie et le tourisme culturel africain, leviers de développement et d'identité ».", "Au programme : conférences, panels, démonstrations de chefs, concours culinaire inter-écoles, espace emploi et stages, et Trophées FIFTHA."]},
+  {"slug": "gastronomie-tourisme-culturel", "iso": "2027-01-02", "date": "2 janvier 2027", "titre": "Gastronomie et tourisme culturel : le thème de 2027", "chapo": "Un patrimoine à valoriser, des métiers à former.",
+   "texte": ["La gastronomie et la culture africaines sont des leviers d'attractivité encore sous-exploités. La 2ᵉ édition du FIFTHA les place au cœur de ses travaux.", "Le secteur manque de candidats formés : la FENITOURCI recense plus de 16 000 emplois vacants. Former aux métiers de bouche et de l'accueil, c'est répondre à la fois à l'enjeu de l'emploi et à celui de l'identité.", "Les travaux doivent aboutir à la Déclaration de Yamoussoukro."]},
+  {"slug": "bilan-2026", "iso": "2026-05-15", "date": "Mai 2026", "titre": "FIFTHA 2026 : plus de 500 participants à Abidjan", "chapo": "Huit pays réunis et une Déclaration en quatre recommandations.",
+   "texte": ["Du 13 au 15 mai 2026, la 1ʳᵉ édition a réuni écoles, employeurs, financeurs et pouvoirs publics autour de la formation touristique et hôtelière.", "Trois panels ont porté sur le financement de la formation, la pédagogie et la mobilité des talents. La journée du 14 mai a conduit les participants à Yamoussoukro.", "La Déclaration d'Abidjan 2026 formule quatre recommandations que la 2ᵉ édition doit suivre."]},
+ ]}
+EN["actu"] = {"titre": "News", "chapo": "Forum news and press coverage.", "lire": "Read", "voir": "View", "retour": "All news", "auteur": "FIFTHA General Commissioner's Office",
+ "t_revue": "Press coverage", "envoyer": "Journalists: send us your articles at info.fiftha@gmail.com.",
+ "revue": [("Liberté, no. 319", "20 May 2026", "Pari gagné pour Mathieu Dati et l'Amforht", "Article in French by JC ADOPO on the first FIFTHA.", ""), ("AMFORHT", "2026", "FIFTHA 2026", "The first edition on the website of the World Association for Hospitality and Tourism Training.", "https://www.amforht.org/agenda/fiftha-2026")],
+ "articles": [
+  {"slug": "yamoussoukro-2027", "iso": "2027-01-02", "date": "2 January 2027", "titre": "Next stop Yamoussoukro, 27–29 May 2027", "chapo": "The 2nd FIFTHA will be held at the Hôtel Président.",
+   "texte": ["After Abidjan in 2026, FIFTHA moves to Yamoussoukro, the city chosen by the AMFORHT Board.", "Under the patronage of the Minister of Tourism and Leisure, this edition targets 800 delegates from 12 countries around “African gastronomy and cultural tourism, drivers of development and identity”.", "On the programme: keynotes, panels, chef demonstrations, an inter-school culinary competition, a jobs and internships area and the FIFTHA Awards."]},
+  {"slug": "gastronomie-tourisme-culturel", "iso": "2027-01-02", "date": "2 January 2027", "titre": "Gastronomy and cultural tourism: the 2027 theme", "chapo": "Heritage to promote, professions to train for.",
+   "texte": ["African gastronomy and culture are still under-used drivers of attractiveness. The 2nd FIFTHA puts them at the heart of its work.", "The sector lacks trained candidates: FENITOURCI reports over 16,000 vacancies. Training for food and hospitality professions answers both the jobs and the identity challenge.", "The work is expected to lead to the Yamoussoukro Declaration."]},
+  {"slug": "bilan-2026", "iso": "2026-05-15", "date": "May 2026", "titre": "FIFTHA 2026: over 500 delegates in Abidjan", "chapo": "Eight countries and a four-point Declaration.",
+   "texte": ["From 13 to 15 May 2026, the first edition brought together schools, employers, funders and governments around tourism and hospitality training.", "Three panels covered training finance, teaching and talent mobility. On 14 May delegates visited Yamoussoukro.", "The 2026 Abidjan Declaration makes four recommendations for the 2nd edition to follow up."]},
+ ]}
 T = {"fr": FR, "en": EN}

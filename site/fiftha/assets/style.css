@@ -97,10 +97,12 @@ blockquote{margin:0;font-size:1.4rem;max-width:60ch}blockquote footer{font-size:
 .colonnes{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .logo-pied{background:#fff;border-radius:14px;padding:12px}
 .flottant{display:none}
-@media (max-width:980px){
+@media (max-width:1180px){
  .burger{display:block}
  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:20px;border-bottom:1px solid var(--trait)}
  .menu.ouvert{display:flex}.menu ul{flex-direction:column;align-items:center}
+}
+@media (max-width:980px){
  .duo{grid-template-columns:1fr}.trois,.quatre,.partenaires,.colonnes{grid-template-columns:1fr 1fr}
  .chiffres{grid-template-columns:repeat(3,1fr)}.frise{grid-template-columns:1fr}
 }
@@ -111,3 +113,15 @@ blockquote{margin:0;font-size:1.4rem;max-width:60ch}blockquote footer{font-size:
  .flottant{display:block;position:fixed;left:16px;right:16px;bottom:12px;z-index:30;background:var(--orange-f);color:#fff;text-align:center;padding:12px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px #0005}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.afrique{width:100%;border-radius:32px;border:6px solid #fff;box-shadow:0 30px 60px #0007}
+.article{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.revue{list-style:none;padding:0;display:grid;gap:14px}.revue li{background:#fff;border:1px solid var(--trait);border-left:5px solid var(--orange);border-radius:12px;padding:18px}
+video{width:100%;border-radius:12px;background:#000}
+/* Salle des documents : consultation à l'écran uniquement */
+.lecteur{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;max-width:900px;margin:auto}
+.feuille{position:relative;margin-bottom:18px;box-shadow:0 6px 24px #0f2d3d33;min-height:200px}
+.feuille img{display:block;width:100%;pointer-events:none;-webkit-user-drag:none}
+.feuille::after{content:"";position:absolute;inset:0}
+.floute .lecteur{filter:blur(18px)}
+.fichiers{list-style:none;padding:0;display:grid;gap:12px}.fichiers li{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--trait);border-radius:12px;padding:16px}
+@media print{.lecteur,.feuille{display:none!important}}

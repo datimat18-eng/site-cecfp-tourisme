@@ -25,6 +25,18 @@ def ecrire(chemin, texte):
         f.write(texte)
 
 
+def videos():
+    """Copie les .mp4 déposés dans photos/ et renvoie leurs noms."""
+    import shutil
+    src = os.path.join(ICI, "photos")
+    sorties = []
+    for i, n in enumerate(sorted(f for f in os.listdir(src) if f.lower().endswith(".mp4")), 1):
+        os.makedirs(os.path.join(OUT, "assets", "photos"), exist_ok=True)
+        shutil.copyfile(os.path.join(src, n), os.path.join(OUT, "assets", "photos", f"video-{i:02d}.mp4"))
+        sorties.append(f"video-{i:02d}.mp4")
+    return sorties
+
+
 def photos():
     """Traite les photos déposées (orientation, netteté, contraste) et renvoie leurs noms."""
     src = os.path.join(ICI, "photos")
@@ -58,6 +70,10 @@ def lien(lang, page, ancre=""):
 def a(lang, page, texte, classe="", ancre=""):
     c = f' class="{classe}"' if classe else ""
     return f'<a{c} href="{lien(lang, page, ancre)}">{texte}</a>'
+
+
+def documents(lang):
+    return CHEMIN + "documents/" + ("?lang=en" if lang == "en" else "")
 
 
 def partage(lang):
@@ -99,9 +115,11 @@ def page(lang, cle, slug, corps, extra_ld=None, noindex=False):
     t = T[lang]
     titre, desc = t["meta"][cle]
     autre = "en" if lang == "fr" else "fr"
+    actif = "actualites" if slug.startswith("actualites/") else slug
     nav = "".join(
-        f'<li><a href="{lien(lang, s)}"{" aria-current=page" if s == slug else ""}>{t["nav"][k]}</a></li>'
+        f'<li><a href="{lien(lang, s)}"{" aria-current=page" if s == actif else ""}>{t["nav"][k]}</a></li>'
         for k, s in NAV)
+    nav += f'<li><a href="{documents(lang)}">{t["nav"]["documents"]}</a></li>'
     ld = [jsonld(lang)] + ([extra_ld] if extra_ld else [])
     ld = "".join('<script type="application/ld+json">%s</script>\n' %
                  json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") for x in ld)
@@ -158,7 +176,7 @@ def page(lang, cle, slug, corps, extra_ld=None, noindex=False):
       <a href="tel:+2250707650645">+225 07 07 65 06 45</a><br><a href="tel:+2250768260168">+225 07 68 26 01 68</a><br>
       <a href="mailto:info.fiftha@gmail.com">info.fiftha@gmail.com</a><br>
       <a href="https://wa.me/2250707650645" target="_blank" rel="noopener noreferrer">WhatsApp</a></p></div>
-    <div><h2>{t["explorer"]}</h2><p>{"<br>".join(a(lang, s, t["nav"][k]) for k, s in NAV)}<br>
+    <div><h2>{t["explorer"]}</h2><p>{"<br>".join(a(lang, s, t["nav"][k]) for k, s in NAV)}<br><a href="{documents(lang)}">{t["nav"]["documents"]}</a><br>
       {a(lang, "jy-serai", t["nav"]["badge"])}<br>{a(lang, "liens", t["nav"]["liens"])}<br>{a(lang, "confidentialite", t["nav"]["confid"])}</p></div>
     <div><h2>{t["porteurs"]}</h2><p><a href="https://www.amforht.org/" target="_blank" rel="noopener noreferrer">AMFORHT</a><br>
       <a href="https://www.cecfp-tourisme.com/">Cabinet CECFP</a></p><p class="petit">{t["patronage"]}</p></div>
@@ -225,7 +243,7 @@ def accueil(lang):
 <div class="rebours" data-cible="2027-05-27T09:00:00Z" data-fini="{h["fini"]}" aria-label="{h["rebours"]}">
 <div><b data-u="j">–</b><span>{h["u"][0]}</span></div><div><b data-u="h">–</b><span>{h["u"][1]}</span></div><div><b data-u="m">–</b><span>{h["u"][2]}</span></div><div><b data-u="s">–</b><span>{h["u"][3]}</span></div></div>
 <p class="agenda"><a href="{e(agenda_google(lang))}" target="_blank" rel="noopener noreferrer">{h["google"]}</a> · <a href="{CHEMIN}fiftha-2027.ics" download>{h["ics"]}</a></p></div>
-<div class="visuel"><img src="{CHEMIN}assets/img/heros.svg" alt="{h["alt"]}" width="560" height="560" fetchpriority="high"></div>
+<div class="visuel"><img class="afrique" src="{CHEMIN}assets/img/afrique.jpg" alt="{h["alt"]}" width="860" height="580" fetchpriority="high"></div>
 </div></section>'''
     q, ld = faq(lang)
     corps = (hero
@@ -233,6 +251,7 @@ def accueil(lang):
              + bloc(f'<p class="grand">{h["bref"]}</p>' + cartes(h["pourquoi"], "quatre"), h["t_pourquoi"], h["s_pourquoi"])
              + bloc(cartes(h["publics"], "trois") , h["t_publics"], h["s_publics"], "teinte")
              + bloc(programme(lang) + f'<p class="centre">{a(lang, "programme", h["voir_prog"], "bouton")}</p>', h["t_prog"], h["s_prog"])
+             + bloc(cartes_articles(lang) + f'<p class="centre">{a(lang, "actualites", h["voir_actu"], "bouton")}</p>', h["t_actu"])
              + bloc('<ol class="frise">' + "".join(f"<li><b>{d}</b><span>{x}</span></li>" for d, x in t["calendrier"]) + "</ol>", h["t_cal"], "", "sombre")
              + bloc(partenaires(lang) + f'<p class="centre">{a(lang, "partenaires", h["voir_part"], "bouton")}</p>', h["t_part"], h["s_part"])
              + bloc(q, h["t_faq"], "", "teinte", "faq")
@@ -294,6 +313,8 @@ def page_inscription(lang):
 {champ("sujet", f["sujet"], pour="intervenant")}
 {champ("candidats", f["candidats"], "number", pour="ecole", extra='min="1" max="50"')}
 {champ("passeport", f["passeport"], pour="invitation")}
+<label data-pour="participant"><span>{f["sexe"]}</span><select name="sexe"><option value="">—</option>{"".join(f"<option>{x}</option>" for x in f["sexes"])}</select></label>
+<label><span>{f["connu"]}</span><select name="connu"><option value="">—</option>{"".join(f"<option>{x}</option>" for x in f["canaux"])}</select></label>
 <fieldset class="large" data-pour="participant"><legend>{f["t_jours"]}</legend>{jours}</fieldset>
 <div class="large">{champ("message", f["message"], "textarea")}</div>
 <label class="case large"><input type="checkbox" name="consentement" value="oui" required><span>{f["consent"]} {a(lang, "confidentialite", t["nav"]["confid"])}.</span></label>
@@ -320,15 +341,24 @@ def page_partenaires(lang):
     page(lang, "partenaires", "partenaires", corps)
 
 
-def page_bilan(lang, galerie):
+def page_bilan(lang, galerie, films):
     p = T[lang]["bilan"]
     g = ""
     if galerie:
         g = bloc('<div class="galerie">' + "".join(
             f'<a href="{CHEMIN}assets/photos/{n}" data-zoom><img src="{CHEMIN}assets/photos/{n}" alt="FIFTHA 2026" loading="lazy"></a>'
             for n in galerie) + "</div>", p["t_galerie"])
+    if films:
+        g += bloc('<div class="grille trois">' + "".join(
+            f'<video controls preload="metadata" playsinline src="{CHEMIN}assets/photos/{n}"></video>' for n in films)
+            + "</div>", p["t_videos"])
+    # Affiches officielles déjà en ligne sur le site du Cabinet (dossier /assets/).
+    affiches = '<div class="grille quatre">' + "".join(
+        f'<figure class="carte"><a href="/assets/affiche-fiftha-2026-{k}.jpg"><img src="/assets/affiche-fiftha-2026-{k}.jpg" '
+        f'alt="{p["t_affiches"]} FIFTHA 2026" width="{w}" height="{h}" loading="lazy"></a></figure>'
+        for k, w, h in (("theme", 1200, 1200), ("b", 853, 1280), ("c", 1200, 800), ("a", 933, 1400))) + "</div>"
     corps = (tete(p["titre"], p["chapo"]) + bloc(chiffres(p["chiffres"]) + f'<p class="centre">{p["pays"]}</p>', classe="serre")
-             + g + bloc(cartes(p["journees"]), p["t_jours"])
+             + bloc(affiches, p["t_affiches"]) + g + bloc(cartes(p["journees"]), p["t_jours"])
              + bloc(cartes(p["panels"]), p["t_panels"], "", "teinte")
              + bloc(cartes(p["reco"], "quatre"), p["t_reco"])
              + bloc(f'<blockquote><p>{p["citation"]}</p><footer>{p["auteur"]}</footer></blockquote>', classe="sombre"))
@@ -346,7 +376,7 @@ def page_infos(lang):
 
 def page_presse(lang):
     t = T[lang]; p = t["presse"]
-    visuels = [("affiche", 1080, 1350), ("carre", 1080, 1080), ("story", 1080, 1920), ("banniere", 728, 180)]
+    visuels = [("afrique", 1080, 1350), ("salle", 1080, 1350), ("affiche", 1080, 1350), ("carre", 1080, 1080), ("story", 1080, 1920), ("banniere", 728, 180)]
     kit = '<div class="grille quatre">' + "".join(
         f'<figure class="carte"><img src="{CHEMIN}assets/kit/{n}-{lang}.png" alt="{p["visuels"][i]}" width="{w}" height="{h}" loading="lazy">'
         f'<figcaption>{p["visuels"][i]}<br><a href="{CHEMIN}assets/kit/{n}-{lang}.png" download>{p["telecharger"]}</a></figcaption></figure>'
@@ -388,9 +418,36 @@ def page_confid(lang):
     page(lang, "confid", "confidentialite", corps)
 
 
+def cartes_articles(lang):
+    p = T[lang]["actu"]
+    return '<div class="grille trois">' + "".join(
+        f'<article class="carte article"><p class="sur">{x["date"]}</p><h3>{x["titre"]}</h3><p>{x["chapo"]}</p>'
+        f'{a(lang, "actualites/" + x["slug"], p["lire"], "bouton petitb")}</article>' for x in p["articles"]) + "</div>"
+
+
+def pages_actualites(lang):
+    p = T[lang]["actu"]
+    revue = '<ul class="revue">' + "".join(
+        f'<li><p class="sur">{m} · {d}</p><h3>{titre}</h3><p>{resume}</p>'
+        + (f'<a href="{e(u)}" target="_blank" rel="noopener noreferrer">{p["voir"]}</a>' if u else "") + "</li>"
+        for m, d, titre, resume, u in p["revue"]) + "</ul>"
+    corps = (tete(p["titre"], p["chapo"]) + bloc(cartes_articles(lang))
+             + bloc(revue + f'<p class="note">{p["envoyer"]}</p>', p["t_revue"], "", "teinte"))
+    page(lang, "actu", "actualites", corps)
+    for x in p["articles"]:
+        texte = "".join(f"<p>{par}</p>" for par in x["texte"])
+        corps = (tete(x["titre"], x["chapo"]) + bloc(f'<p class="sur">{x["date"]} · {p["auteur"]}</p>{texte}'
+                 + partage(lang) + f'<p class="centre">{a(lang, "actualites", p["retour"], "bouton clair")}</p>', classe="etroit"))
+        ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": x["titre"],
+              "datePublished": x["iso"], "image": [BASE + f"assets/img/og-{lang}.jpg"],
+              "author": {"@type": "Organization", "name": "FIFTHA"}}
+        page(lang, "actu", "actualites/" + x["slug"], corps, ld)
+
+
 # ---------------------------------------------------------------- fichiers annexes
 def annexes():
-    slugs = ["", "programme", "inscription", "partenaires", "edition-2026", "infos-pratiques", "presse", "jy-serai", "liens", "confidentialite"]
+    slugs = ["", "programme", "inscription", "partenaires", "edition-2026", "infos-pratiques", "presse", "jy-serai", "liens", "confidentialite", "actualites"]
+    slugs += ["actualites/" + x["slug"] for x in FR["actu"]["articles"]]
     urls = "".join(
         f'  <url><loc>{url(l, s)}</loc>'
         f'<xhtml:link rel="alternate" hreflang="fr" href="{url("fr", s)}"/>'
@@ -421,9 +478,10 @@ def version():
 if __name__ == "__main__":
     VERSION = version()
     galerie = photos()
+    films = videos()
     annexes()
     for lang in ("fr", "en"):
         accueil(lang); page_programme(lang); page_inscription(lang); page_partenaires(lang)
-        page_bilan(lang, galerie); page_infos(lang); page_presse(lang); page_badge(lang)
-        page_liens(lang); page_confid(lang)
+        page_bilan(lang, galerie, films); page_infos(lang); page_presse(lang); page_badge(lang)
+        page_liens(lang); page_confid(lang); pages_actualites(lang)
     print("Site FIFTHA fabriqué dans", OUT)
